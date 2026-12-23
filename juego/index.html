@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Invokus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Almendra:wght@700&display=swap">
+<link rel="stylesheet" href="css/carta.css?v=202612230041">
+<link rel="stylesheet" href="css/juego.css?v=202612230041">
+</head>
+<body>
+<div class="lejos"></div>
+<main class="campo" id="campo">
+ <img class="fondo" src="../imagenes/escenarios/santuario.jpg" alt="">
+ <div class="relampagos" id="relampagos"></div>
+ <div class="circulo"><i></i><i></i></div>
+ <canvas class="fx" id="fx" width="1344" height="756"></canvas>
+ <div class="niebla" id="niebla"></div>
+ <div class="velo" id="velo"></div><div class="velo peligro" id="peligro"></div>
+ <div id="mesa"></div>
+ <canvas class="fx" id="fx2" width="1344" height="756" style="z-index:19"></canvas>
+ <div class="mano" id="manoRival" style="top:93px"></div>
+ <div class="mano propia" id="mano" style="top:696px"></div>
+ <section class="panel-j" id="pRival"></section>
+ <section class="panel-j" id="pMio"></section>
+ <div class="barra" id="barra"></div>
+ <div class="fases" id="fases"></div>
+<p class="faltan" id="faltan" hidden></p>
+ <div class="utiles"><button class="boton" id="bAuto" aria-pressed="false">Auto</button><button class="boton" id="bHistorial">Historial</button><button class="boton" id="bVel">Velocidad ×1</button><button class="boton" id="bElementos">Elementos</button><button class="boton" id="bAjustes">Ajustes</button><button class="boton" id="bSalir">Salir</button></div>
+ <div class="banda" id="banda" role="status"></div>
+ <div class="peticion" id="peticion" hidden></div>
+ <div class="vista" id="vista"></div>
+ <div class="ventana" id="ventana" hidden></div>
+</main>
+<div class="portada" id="portada"></div>
+<div class="girar"><p>Gira tu teléfono para jugar.<br>El campo se ve en horizontal.</p></div>
+<script src="js/cartas.js?v=202612230041"></script>
+<script src="js/carta.js?v=202612230041"></script>
+<script src="js/motor.js?v=202612230041"></script>
+<script src="js/rival.js?v=202612230041"></script>
+<script src="js/mazos.js?v=202612230041"></script>
+<script src="js/sonidos-archivos.js?v=202612230041"></script>
+<script src="js/musica.js?v=202612230041"></script>
+<script src="js/sonido.js?v=202612230041"></script>
+<script src="js/ambiente.js?v=202612230041"></script>
+<script src="js/pantalla.js?v=202612230041"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+/* Pantalla del duelo: dibuja el estado del motor, anima lo que pasa y pide las decisiones */
+const campo=$('campo'),mesa=$('mesa'),{def:defi,esMon,esRel,buscar}=Motor;
+let ajustes={musica:.5,efectos:.7,batalla:'completa'};try{Object.assign(ajustes,JSON.parse(localStorage.getItem('invokus.ajustes')||'{}'))}catch{}
+Sonido.volumen(ajustes);const suena=(...a)=>Sonido.suena(...a);
+/* Sonido de todos los botones del menú y la interfaz. Las cartas no lo usan. El primer toque espera a que el audio despierte */
+let tocado=false;document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.disabled||b.matches('.pieza,.opcion-c,.naipe'))return;if(tocado)suena('clic');else{tocado=true;setTimeout(suena,220,'clic')}},{capture:true});
+let vel=1,auto=false,sinAvisos=false,E=null,partida=0,piezas=new Map(),espero=null,sel=null,diario=[],eleccion={mazo:'dragones',rival:'azar',rareza:'mezcla'};
+const espera=ms=>new Promise(r=>setTimeout(r,ms/vel));
+/* Con la pestaña oculta el navegador detiene las animaciones: el reloj evita que el duelo se quede esperando */
+const anima=(el,k,ms,easing='ease-out')=>Promise.race([el.animate(k,{duration:ms/vel,easing}).finished.catch(()=>{}),espera(ms+60*vel)]);
+const ficha=(c,k)=>{const d=document.createElement('div');d.className='ficha';d.style.setProperty('--k',k);d.append(c?mini(defi(c),c.r):miniReverso());return d};
+const K=[71/138*1.04,66/138*1.04]; // tamaño de las cartas del campo: propio y rival
+const carta=(c,e)=>{const k=crear(defi(c),c.r);k.style.setProperty('--e',e);return k};
+const nombre=id=>{const c=buscar(E,id);return c?c.n:piezas.get(id)?.c.n||'Carta'};
+const quien=p=>p===0?'Tú':'Rival';
+
+/* Casillas pintadas en la ilustración: 0 es el jugador, 1 el rival */
+const CAS=[
+ {m:{y:485,w:71,h:88,x:[455,564,671,778,886]},a:{y:588,w:71,h:90,x:[452,561,671,780,891]}},
+ {m:{y:282,w:66,h:79,x:[469,571,672,773,875]},a:{y:194,w:63,h:74,x:[475,574,672,770,868]}}];
+const PILAS=[{mazo:{x:1003,y:483,w:76,h:90},tumba:{x:341,y:483,w:76,h:90}},{mazo:{x:985,y:282,w:69,h:80},tumba:{x:360,y:282,w:70,h:80}}];
+const PANEL=[{x:230,y:688},{x:1114,y:60}];
+
+/* ---------- Estados ---------- */
+const ESTADO={
+ Furia:['M12 3C14 8 19 10 17 16A5 5 0 0 1 7 16C6 12 10 10 12 3Z','+50 % de ATK.'],Frenesí:['M4 20L20 4M20 11V4H13M6 6L18 18','+50 % de probabilidad de crítico.'],
+ Contraataque:['M4 12A8 8 0 1 0 8 5M8 1V6H13','Si sobrevive a un ataque, devuelve daño igual a su ATK.'],Regeneración:['M12 5V19M5 12H19','Cura 10 % de su HP máximo al final de cada turno.'],
+ Luz:['M12 2V6M12 18V22M2 12H6M18 12H22M12 9A3 3 0 1 0 12 15A3 3 0 1 0 12 9','No sufre desventaja de elemento y causa 10 % más de daño.'],Protección:['M12 2V22M6 8H18','Protección Sagrada: no puede recibir Maldiciones nuevas.'],
+ Escudo:['M12 3L20 6V12C20 17 16 20 12 22C8 20 4 17 4 12V6Z','Escudo Sagrado: absorbe ataques sin recibir daño.'],Sigilo:['M3 12C7 6 17 6 21 12C17 18 7 18 3 12M5 20L19 4','No puede recibir ataques.'],
+ Provocación:['M12 3V14M12 19V20','Los enemigos solo pueden atacarlo a él.'],Gélida:['M12 2V22M3 7L21 17M21 7L3 17','Al ser atacado, 50 % de probabilidad de congelar al atacante.'],
+ Aturdimiento:['M12 3L14 9H21L15 13L17 20L12 16L7 20L9 13L3 9H10Z','No puede atacar.'],Quemadura:['M12 3C14 8 19 10 17 16A5 5 0 0 1 7 16C6 12 10 10 12 3Z','Pierde 10 % de su HP máximo al inicio del turno de su dueño.'],
+ Veneno:['M12 3C16 9 19 12 19 16A7 7 0 0 1 5 16C5 12 8 9 12 3Z','Pierde 5 % de su HP máximo por acumulado al inicio del turno de su dueño.'],Debilidad:['M12 4V20M6 14L12 20L18 14','Recibe 50 % más de daño.'],
+ Congelación:['M12 2V22M3 7L21 17M21 7L3 17','No puede atacar y recibe 20 % más de daño. Un ataque rompe el hielo.'],Incitar:['M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M12 8V16M8 12H16','Solo puede atacar a quien lo incitó.'],
+ Huesos:['M7 7L17 17M5 9A2 2 0 1 1 9 5M19 15A2 2 0 1 1 15 19','Cada contador cura 5 % de su HP máximo al final de cada turno.'],
+ Semillas:['M12 21V11M12 11C12 6 8 4 4 4C4 9 7 11 12 11M12 14C12 10 15 8 20 8C20 12 17 14 12 14','Al inicio de tu batalla se consumen todas: 1 ataque adicional por cada una.']};
+const chapa=(k,mal,n)=>`<span class="estado${mal?' mal':''}"><svg viewBox="0 0 24 24"><path d="${ESTADO[k][0]}"/></svg>${n?`<b>${n}</b>`:''}</span>`;
+const CONTADOR=['Huesos','Semillas'];
+function estados(c){const f=c.f,l=[];if(!f||!f.auras)return l;for(const k in f.mald)l.push([k,true,f.mald[k].n]);for(const k in f.auras)l.push([k,false,f.auras[k].n]);if(!f.auras.Provocación&&esMon(c)&&f.atkB&&Motor.provoca(E,c))l.push(['Provocación',false]);if(f.huesos)l.unshift(['Huesos',false,f.huesos]);if(f.semillas)l.unshift(['Semillas',false,f.semillas]);return l}
+
+/* ---------- Piezas del campo ---------- */
+const sitio=c=>{const G=CAS[c.f.de][esMon(c)?'m':'a'];return {x:G.x[c.f.pos],y:G.y,w:G.w}};
+function pieza(c){const s=sitio(c),caja=document.createElement('div'),b=document.createElement('button'),e=s.w/138*1.04,k=mini(defi(c),c.r);
+ caja.style.cssText=`position:absolute;left:${s.x}px;top:${s.y}px;z-index:${c.f.de?2:3}`;b.className='pieza';b.setAttribute('aria-label',c.n);
+ const z=document.createElement('i');z.className='zona';z.style.cssText=`width:${138*e}px;height:${184*e}px`;k.style.setProperty('--k',e);
+ const es=document.createElement('div');es.className='estados';es.style.cssText=`left:${-69*e}px;top:${-92*e}px;width:${138*e}px;height:${184*e}px`;
+ const hi=document.createElement('div');hi.className='hielo';hi.hidden=true;hi.style.cssText=`width:${150*e}px;height:${200*e}px`;
+ hi.innerHTML='<svg viewBox="0 0 150 200" width="100%" height="100%"><path d="M20 4L70 0L132 8L148 60L144 150L126 196L60 200L14 188L2 120L6 44Z" fill="#9fe4ff" fill-opacity=".38" stroke="#e6f9ff" stroke-width="4"/><path d="M20 4L58 62L6 44M58 62L132 8M58 62L88 128L148 60M88 128L144 150M88 128L60 200M88 128L2 120L58 62" fill="none" stroke="#f2fcff" stroke-opacity=".75" stroke-width="2.5"/></svg>';
+ b.append(z,k,hi,es);caja.append(b);const p={c,el:b,caja,es,hi,x:s.x,y:s.y,de:c.f.de,color:defi(c).color,atk:0,hp:0};
+ b.onclick=ev=>tocarCampo(p,ev);b.onmouseenter=()=>{ver(p.c);ligar(p,true)};b.onmouseleave=()=>ligar(p,false);
+ b.onfocus=()=>b.matches(':focus-visible')&&ver(p.c);
+ piezas.set(c.id,p);mesa.append(caja);valores(p);return p}
+function ligar(p,si){document.querySelectorAll('.ligada').forEach(x=>x.classList.remove('ligada'));if(!si||!p.c.f)return;
+ if(p.c.f.port)piezas.get(p.c.f.port)?.el.classList.add('ligada');else if(esMon(p.c))Motor.equipadas(E,p.c).forEach(a=>piezas.get(a.id)?.el.classList.add('ligada'))}
+function valores(p){const c=p.c;if(!esMon(c)||!c.f)return;const f=c.f,a=Motor.atk(E,c),h=Motor.hp(E,c),mx=Motor.hpMax(E,c),A=p.el.querySelector('.v-atk'),V=p.el.querySelector('.v-hp');
+ A.textContent=a;A.classList.toggle('sube',a>f.atkB);V.textContent=h;V.classList.toggle('baja',h<mx);V.classList.toggle('sube',h>=mx&&mx>f.hpB);
+ const l=estados(c),col=(x,lado)=>{const v=x.length>5?x.slice(0,4):x;return `<div class="col ${lado}">${v.map(([k,m,n])=>chapa(k,m,n)).join('')}${x.length>5?`<span class="estado mas">+${x.length-4}</span>`:''}</div>`};
+ p.es.innerHTML=col(l.filter(x=>CONTADOR.includes(x[0])),'izq')+col(l.filter(x=>!CONTADOR.includes(x[0])),'der');p.hi.hidden=!f.mald.Congelación;
+ const cl=p.el.classList;cl.toggle('sigilo',!!f.auras.Sigilo);cl.toggle('escudo',!!f.auras.Escudo);cl.toggle('prov',Motor.provoca(E,c))}
+function sincronizar(){const vivos=new Set();for(const j of E.j)for(const c of [...j.m,...j.a])if(c){vivos.add(c.id);const p=piezas.get(c.id);if(!p)pieza(c);else{const s=sitio(c);if(s.x!==p.x||s.y!==p.y){p.caja.remove();piezas.delete(c.id);pieza(c)}else valores(p)}}
+ for(const [id,p] of piezas)if(!vivos.has(id)){piezas.delete(id);p.caja.style.pointerEvents='none';anima(p.el,[{opacity:1},{opacity:0,transform:'scale(.8)'}],240).then(()=>p.caja.remove())}}
+
+/* ---------- Elementos: a quién vence cada uno y quién lo vence ---------- */
+const fuerte=e=>Motor.VENTAJA[e],debil=e=>Object.keys(Motor.VENTAJA).filter(x=>Motor.VENTAJA[x].includes(e));
+const simbolo=e=>`<span class="elemento" title="${e}" style="--c:${COLOR[e]}"><svg viewBox="13 13 40 40" role="img" aria-label="${e}"><g fill="none" stroke="var(--c)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${ICONO[e]}</g></svg><span>${e}</span></span>`;
+$('bElementos').onclick=()=>{if(!$('ventana').hidden)return;const d=document.createElement('div');d.className='elementos-v';
+ d.innerHTML=`<table><thead><tr><th>Elemento</th><th class="bien">Causa 50 % más a</th><th class="mal">Recibe 50 % más de</th></tr></thead><tbody>${Object.keys(Motor.VENTAJA).map(e=>`<tr><th>${simbolo(e)}</th><td>${fuerte(e).map(simbolo).join('')}</td><td>${debil(e).map(simbolo).join('')}</td></tr>`).join('')}</tbody></table><p>Si atacas a un elemento de la última columna, tu ataque causa 50 % menos. Luz y Oscuridad son la excepción: ambas se causan 50 % más.</p>`;
+ ventana('Elementos',d,[['Cerrar',cerrar,true]])};
+
+/* ---------- Panel fijo de la izquierda: conserva la última carta señalada ---------- */
+let vista={c:null,firma:''};
+function ver(c){vista.c=c;refrescarVista()}
+function refrescarVista(){const v=$('vista'),c=vista.c;if(!c){if(vista.firma!=='-'){vista.firma='-';const d=document.createElement('div');d.className='vacia';d.append(ficha(null,1.05));d.insertAdjacentHTML('beforeend','<p>Pasa el cursor sobre una carta para leerla aquí.</p>');v.replaceChildren(d)}return}
+ const l=estados(c),f=c.f&&esMon(c)?c.f:null,a=f&&Motor.atk(E,c),h=f&&Motor.hp(E,c),mx=f&&Motor.hpMax(E,c),rs=f?Motor.equipadas(E,c).map(x=>x.n):[],port=c.f?.port&&nombre(c.f.port),firma=[c.id,c.r,a,h,mx,rs,port,l].join('|');
+ if(firma===vista.firma)return;const misma=vista.firma.startsWith(c.id+'|');vista.firma=firma;if(!misma){const k=carta(c,.7);v.replaceChildren(k);ajustar(k)}else v.querySelector('ul.ahora')?.remove();
+ let t='';if(f)t+=`<li class="valores"><span>${ESPADA}<b>${a}</b></span><span>${CORAZON}<b>${h}</b> de ${mx}</span></li>`;const el=esMon(c)&&Motor.elem(c);if(el)t+=`<li class="rel-el${l.length?' corto':''}"><div><b class="bien">Fuerte contra</b>${fuerte(el).map(simbolo).join('')}</div><div><b class="mal">Débil contra</b>${debil(el).map(simbolo).join('')}</div></li>`;if(rs.length)t+=`<li class="simple">Reliquias: ${rs.join(', ')}</li>`;if(port)t+=`<li class="simple">Equipada a ${port}</li>`;
+ t+=l.map(([k,m,n])=>`<li>${chapa(k,m)}<span><b>${k}${n?' ×'+n:''}.</b> ${ESTADO[k][1]}</span></li>`).join('');if(t){const u=document.createElement('ul');u.className='ahora';u.innerHTML=t;v.append(u)}}
+
+/* ---------- Pilas, manos y paneles ---------- */
+const LAPIDA='<svg viewBox="0 0 48 60" fill="none" stroke="#a9b6c2" stroke-width="2.5" stroke-linejoin="round"><path d="M9 52V24A15 15 0 0 1 39 24V52ZM4 52H44M24 18V38M17 25H31"/></svg>';
+let firmaP='';
+function pilas(){const usables=espero?.q==='accion'?new Set(espero.ops.map(o=>o.id)):new Set();
+ const firma=E.j.map(j=>j.mazo.length+'/'+j.tumba.map(c=>c.id)).join('|')+[...usables].join();if(firma===firmaP&&mesa.querySelector('.pila'))return;firmaP=firma;
+ mesa.querySelectorAll('.pila').forEach(x=>x.remove());
+ E.j.forEach((j,p)=>{for(const t of ['mazo','tumba']){const q=PILAS[p][t],d=document.createElement(t==='tumba'?'button':'div'),l=j[t];d.className='pila '+t;d.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;
+  const k0=K[p],puesta=(c,dy)=>{const k=ficha(c,k0);k.style.left=(q.w-138*k0)/2+'px';k.style.top=(q.h-184*k0)/2-dy+'px';d.append(k)};
+  if(t==='mazo')for(let i=0;i<Math.min(4,Math.ceil(l.length/5));i++)puesta(null,i*2.5);
+  else{d.innerHTML=LAPIDA;d.setAttribute('aria-label',`Cementerio ${p?'rival':'propio'}: ${l.length} cartas`);d.onclick=()=>verTumba(p);
+   if(p===0&&l.some(c=>usables.has(c.id))){d.classList.add('efecto');d.insertAdjacentHTML('beforeend',INSIGNIA)}}
+  d.insertAdjacentHTML('beforeend',`<span>${l.length}</span>`);mesa.append(d)}})}
+let firmaM='';
+const INSIGNIA='<i class="insignia-ef" title="Puedes activar un efecto"><svg viewBox="0 0 24 24"><path d="M13 2L5 13.500H11L9.500 22L19 9.500H12.500Z"/></svg></i>';
+function manos(){const j=E.j[0],ops=espero?.q==='accion'?espero.ops:[];const firma=j.mano.map(c=>c.id+ops.some(o=>o.id===c.id)).join()+'|'+E.j[1].mano.length;if(firma===firmaM)return;firmaM=firma;
+ const abanico=(cont,n,k,hacer,paso,giro)=>{cont.replaceChildren();for(let i=0;i<n;i++){const t=i-(n-1)/2,b=hacer(i);b.classList.add('naipe');b.style.left=-69*k+'px';b.style.top=-92*k+'px';b.style.zIndex=i;b.style.setProperty('--mx',t*paso+'px');b.style.transform=giro(t);cont.append(b)}};
+ const n=j.mano.length,paso=Math.min(84,560/Math.max(1,n));
+ abanico($('mano'),n,K[0],i=>{const c=j.mano[i],b=document.createElement('button');b.append(ficha(c,K[0]));b.dataset.id=c.id;b.setAttribute('aria-label',c.n);if(ops.some(o=>o.id===c.id))b.classList.add('jugable');if(ops.some(o=>o.id===c.id&&o.t==='hab')){b.classList.add('efecto');b.insertAdjacentHTML('beforeend',INSIGNIA)}
+  b.onclick=ev=>tocarMano(c,b,ev);b.onmouseenter=()=>ver(c);b.onfocus=()=>b.matches(':focus-visible')&&ver(c);return b},paso,t=>`translate(${t*paso}px,${t*t*1.2}px) rotate(${t*1.6}deg)`);
+ const m=E.j[1].mano.length,pr=Math.min(74,430/Math.max(1,m));abanico($('manoRival'),m,K[1],()=>{const b=document.createElement('div');b.append(ficha(null,K[1]));return b},pr,t=>`translate(${t*pr}px,${-t*t*1.2}px) rotate(${-t*1.6}deg)`)}
+const GOTA=llama('').match(/<svg[\s\S]*<\/svg>/)[0];
+let firmaJ=['',''];
+/* Paneles con marco de dragón. El nombre y el retrato saldrán de la cuenta cuando exista; por ahora, el monstruo principal del mazo */
+let perfiles=[{nick:'Jugador',foto:''},{nick:'Rival',foto:''}];
+function armarPaneles(){[['pMio',0],['pRival',1]].forEach(([id,p])=>{const f=perfiles[p],d=$(id);d.innerHTML=`<div class="lamina"><div class="retrato"><img alt=""></div><img class="marco-d" src="../imagenes/interfaz/panel-${p?'rival':'jugador'}.webp" alt=""><h2><span></span></h2><div class="corazon">${CORAZON}</div><b class="n-hp"></b><div class="vida"><u></u><i></i><s></s></div><div class="manas">${Array.from({length:10},()=>GOTA).join('')}</div><b class="n-mana"></b><div class="veneno" hidden></div></div>`;
+ const q=d.querySelector('.retrato img');q.src=f.foto;q.style.objectPosition=`50% ${f.foco??0}%`;const n=d.querySelector('h2 span');n.textContent=f.nick;let z=58;while(n.offsetWidth>n.parentNode.clientWidth&&z>26)n.style.fontSize=--z+'px'})}
+/* Baja el número de HP al ritmo del sonido; al subir cambia de golpe */
+function contarHP(b,fin){clearInterval(b.reloj);const ini=+b.textContent||0;if(fin>=ini||vel>10){b.textContent=fin;return}const {k,paso}=Sonido.conteo(ini-fin,vel);let i=0;b.classList.add('bajando');b.reloj=setInterval(()=>{i++;b.textContent=i>=k?fin:Math.round(ini+(fin-ini)*i/k);if(i>=k){clearInterval(b.reloj);b.classList.remove('bajando')}},paso*1000)}
+function paneles(){[['pMio',0],['pRival',1]].forEach(([id,p])=>{const d=$(id),j=E.j[p],f=[j.hp,j.mana,j.veneno].join();if(!d.firstChild)armarPaneles();d.classList.toggle('turno',E.turno===p&&E.fase!=='inicio');if(firmaJ[p]===f)return;firmaJ[p]=f;const q=x=>d.querySelector(x),v=j.veneno?j.veneno*20:0;
+ contarHP(q('.n-hp'),j.hp);q('.n-mana').textContent=j.mana+'/10';for(const e of ['i','u'])q('.vida '+e).style.width=j.hp/10+'%';q('.vida s').style.cssText=`left:${Math.max(0,j.hp-v)/10}%;width:${Math.min(v,j.hp)/10}%`;d.querySelectorAll('.manas svg').forEach((g,i)=>g.classList.toggle('no',i>=j.mana));
+ const w=q('.veneno');w.hidden=!v;w.textContent='Veneno ×'+j.veneno;w.title=`${v} de daño por turno`});
+ $('peligro').classList.toggle('on',E.j[0].hp<=250&&E.j[0].hp>0)}
+const FASES={inicio:'Inicio',principal1:'Principal 1',batalla:'Batalla',principal2:'Principal 2',final:'Final'};
+function fases(){$('barra').innerHTML=`<strong>Turno ${E.num}: ${E.turno?'rival':'tuyo'}</strong>`+Object.entries(FASES).map(([k,t])=>`<span class="${k===E.fase?'si':''}">${t}</span>`).join('');$('barra').classList.toggle('rival',E.turno===1);
+ const d=$('fases');d.replaceChildren();if(espero?.q!=='accion')return;const pon=(txt,f,cl='')=>{const b=document.createElement('button');b.className='boton '+cl;b.textContent=txt;b.onclick=()=>{f()};d.append(b)};
+ const h=t=>espero.ops.find(o=>o.t===t),ef=conEfecto();if(ef.length)pon(`Efectos disponibles (${ef.length})`,verEfectos,'dorado');
+ if(h('batalla'))pon('Ir a batalla',()=>responde(h('batalla')),'fuerte');if(h('principal2'))pon('Terminar batalla',()=>pasar(h('principal2')),espero.ops.some(o=>o.t==='atacar')?'':'fuerte');if(h('fin'))pon('Terminar turno',()=>pasar(h('fin')),h('batalla')?'':'fuerte')}
+const conEfecto=()=>espero?.q==='accion'?[...new Set(espero.ops.filter(o=>o.t==='hab').map(o=>o.id))].map(id=>buscar(E,id)):[];
+function verEfectos(){soltar();const l=document.createElement('div');l.className='lista';for(const c of conEfecto()){const n=naipe(c,.8,donde(c)||'Tu mano');n.onclick=()=>menu(c,espero.ops.filter(o=>o.id===c.id));l.append(n)}ventana('Efectos que puedes activar',l,[['Cerrar',cerrar]])}
+/* Avisa antes de pasar si quedan ataques o efectos fuertes sin usar */
+function pasar(x){const lista=Motor.mons(E,0).filter(m=>Motor.puedeAtacar(E,m)&&(Motor.objetivos(E,m).length||!Motor.mons(E,1).length)),n=E.num>=3&&(E.fase==='principal1'||E.fase==='batalla')?lista.length:0;
+ const ef=x.t==='fin'?new Set(espero.ops.filter(o=>['huesos','marea','corriente','despertar','abismo','sembrar','reensamblar'].includes(o.h)).map(o=>o.id)).size:0;if(sinAvisos||!n&&!ef)return responde(x);
+ const d=document.createElement('p');d.textContent=[n?(n>1?`${n} monstruos todavía pueden atacar.`:`${lista[0].n} todavía puede atacar.`):'',ef?(ef>1?`Tienes ${ef} efectos sin usar.`:'Tienes un efecto sin usar.'):''].filter(Boolean).join(' ');
+ ventana(x.t==='fin'?'¿Terminar tu turno?':'¿Terminar la batalla?',d,[['No volver a avisar',()=>{sinAvisos=true;responde(x)}],['Seguir jugando',cerrar],['Terminar',()=>responde(x),true]])}
+function todo(){refrescarVista();sincronizar();pilas();manos();paneles();fases();marcar()}
+
+/* ---------- Efectos visuales ---------- */
+function numero(x,y,t,clase=''){const e=document.createElement('div');e.className='num '+clase;e.textContent=t;e.style.cssText=`left:${x}px;top:${y}px`;campo.append(e);
+ anima(e,[{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:'translate(-50%,-70%) scale(1.15)',opacity:1,offset:.2},{transform:'translate(-50%,-190%)',opacity:0}],1250).then(()=>e.remove())}
+let pisos={};
+function texto(id,t,color){const p=piezas.get(id);if(!p)return;const n=pisos[id]=(pisos[id]||0)+1;setTimeout(()=>pisos[id]--,650/vel);const e=document.createElement('div');e.className='txt';e.textContent=t;e.style.cssText=`left:${p.x}px;top:${p.y-14-n*18}px;color:${color}`;campo.append(e);
+ anima(e,[{opacity:0,transform:'translate(-50%,0)'},{opacity:1,transform:'translate(-50%,-50%)',offset:.2},{opacity:1,transform:'translate(-50%,-80%)',offset:.7},{opacity:0,transform:'translate(-50%,-160%)'}],1300).then(()=>e.remove())}
+function sacudir(){campo.classList.remove('golpe');void campo.offsetWidth;campo.classList.add('golpe')}
+function banda(t,ms=900){const b=$('banda');b.textContent=t;return anima(b,[{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],ms)}
+async function mostrar(c,txt,ms=1150){const d=document.createElement('div');d.className='muestra';const k=carta(c,.62);d.append(k);if(txt)d.insertAdjacentHTML('beforeend',`<p>${txt}</p>`);campo.append(d);ajustar(k);
+ const t='translate(-50%,-50%)';await anima(d,[{opacity:0,transform:t+' scale(.7)'},{opacity:1,transform:t,offset:.16},{opacity:1,transform:t,offset:.86},{opacity:0,transform:t+' scale(.9)'}],ms);d.remove()}
+async function volar(c,a,b,ms=300){const d=document.createElement('div');d.className='vuela';d.append(ficha(c,K[0]));campo.append(d);const o=q=>`translate(${q.x-69*K[0]}px,${q.y-92*K[0]}px)`;await anima(d,[{transform:o(a)},{transform:o(b)}],ms,'cubic-bezier(.3,.1,.3,1)');d.remove()}
+const manoXY=p=>p?{x:672,y:90}:{x:672,y:696};
+
+/* ---------- Batalla: las dos cartas en grande; la tuya siempre a la izquierda ---------- */
+let escena=null,ultimoAtaque={id:null,n:0};
+const GRIETAS='<svg class="grietas" viewBox="0 0 200 345"><path d="M96 0L108 46L82 92L118 140L74 190L112 236L88 290L104 345M108 46L160 70L200 58M82 92L30 104L0 96M118 140L172 158L200 190M74 190L28 214L0 262M112 236L158 262L186 312" fill="none"/></svg>';
+const MITAD=['polygon(0 0,100% 0,100% 40%,78% 46%,62% 41%,46% 53%,30% 50%,0 62%)','polygon(100% 40%,78% 46%,62% 41%,46% 53%,30% 50%,0 62%,0 100%,100% 100%)'];
+async function abrirEscena(v){const a=buscar(E,v.a),t=buscar(E,v.t);if(!a?.f||!t?.f)return;const rep=ultimoAtaque.id===v.a?++ultimoAtaque.n:(ultimoAtaque={id:v.a,n:0}).n;const ri=ajustes.batalla==='rapida'||rep?.5:1;
+ const d=document.createElement('div');d.className='escena';const lado={};for(const c of [a,t]){const q=document.createElement('div'),k=carta(c,.5),at=c===a;q.className='luchador '+(c.f.de?'der':'izq');q.append(k);const m=Motor.hpMax(E,c),h=Motor.hp(E,c);
+  q.insertAdjacentHTML('beforeend',`<div class="datos-l">${ESPADA}<b>${Motor.atk(E,c)}</b>${CORAZON}<b class="hp-l">${h}</b></div><div class="barra-l"><u style="width:${h/m*100}%"></u><i style="width:${h/m*100}%"></i></div>`);d.append(q);lado[at?'a':'t']=q}
+ d.insertAdjacentHTML('beforeend','<div class="vs">VS</div><div class="rotulo"></div>');campo.append(d);d.querySelectorAll('.carta').forEach(ajustar);const s=a.f.de?-1:1;escena={d,a:lado.a,t:lado.t,idA:v.a,idT:v.t,s,ri,hpMax:Motor.hpMax(E,t),vence:setTimeout(cerrarEscena,9000)};
+ suena('duelo');const w=ri;anima(d.querySelector('.vs'),[{transform:'translate(-50%,-50%) scale(2.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],300*w);
+ anima(d,[{opacity:0},{opacity:1}],160*w);anima(lado.a,[{transform:`translateX(${-s*260}px)`},{transform:'none'}],300*w);await anima(lado.t,[{transform:`translateX(${s*260}px)`},{transform:'none'}],300*w);await espera(260*w)}
+async function embestida(){const {a,d,s,ri}=escena;await anima(a,[{transform:'none'},{transform:`translateX(${-s*34}px) rotate(${-s*3}deg)`,offset:.45},{transform:`translateX(${s*165}px) rotate(${s*4}deg) scale(1.05)`}],260*ri,'ease-in');
+ const j=document.createElement('div');j.className='corte';d.append(j);anima(j,[{transform:`translate(-50%,-50%) rotate(${s*-38}deg) scaleX(0)`,opacity:1},{transform:`translate(-50%,-50%) rotate(${s*-38}deg) scaleX(1)`,opacity:1,offset:.4},{transform:`translate(-50%,-50%) rotate(${s*-38}deg) scaleX(1.1) scaleY(.1)`,opacity:0}],320*Math.max(ri,.7)).then(()=>j.remove());j.style.left=escena.t.classList.contains('der')?'874px':'544px';
+ anima(a,[{transform:`translateX(${s*165}px) rotate(${s*4}deg) scale(1.05)`},{transform:'none'}],280*ri)}
+async function golpeEscena(v,c){const e=escena;await embestida();if(escena!==e)return;const {d,t,ri,hpMax}=e,muere=!!c?.f?.letal,h=muere?0:c?.f?Motor.hp(E,c):0,salva=muere&&Motor.salvaciones(E,c).length,R=d.querySelector('.rotulo'),x=t.classList.contains('der')?874:544;
+ suena(v.crit?'critico':'golpe');t.querySelector('.hp-l').textContent=h;t.querySelector('.barra-l i').style.width=h/hpMax*100+'%';setTimeout(()=>{t.querySelector('.barra-l u').style.width=h/hpMax*100+'%'},180/vel);
+ chispas(x,300,v.crit?'#ffd35a':'#ff8f6b',v.crit?90:44,v.crit?9:6);if(v.crit){sacudir();destello=1}numero(x,235,'-'+v.n,'grande '+(v.crit?'crit':''));
+ R.textContent=[v.crit?'¡Golpe crítico!':'',v.rel>0?'Ventaja':v.rel<0?'Resistencia':''].filter(Boolean).join(' · ');R.className='rotulo '+(v.rel<0&&!v.crit?'mal':'');if(R.textContent)anima(R,[{transform:'translateX(-50%) scale(1.7)',opacity:0},{transform:'translateX(-50%)',opacity:1}],180);
+ const k=t.querySelector('.carta');k.insertAdjacentHTML('beforeend',GRIETAS);t.classList.add(h/hpMax<.5?'mucho':'poco');await anima(t,[{transform:`translateX(${e.s*26}px) rotate(${e.s*4}deg)`,filter:'brightness(2.6)'},{transform:'none',filter:'none'}],240*ri);
+ if(muere&&!salva){suena('romper');R.textContent='Destruido';R.className='rotulo mal';const m=MITAD.map((p,i)=>{const q=document.createElement('div');q.className='mitad';const f=k.cloneNode(true);f.style.clipPath=p;q.append(f);t.append(q);return anima(q,[{transform:'none',opacity:1},{transform:`translate(${(i?18:-14)*e.s}px,${i?150:-46}px) rotate(${(i?16:-13)*e.s}deg)`,opacity:0}],620*Math.max(ri,.7),'cubic-bezier(.3,0,.8,.6)')});k.style.visibility='hidden';t.querySelector('.datos-l').style.opacity=t.querySelector('.barra-l').style.opacity=0;await Promise.all(m);t.style.visibility='hidden'}
+ else await espera(430*ri);await cerrarEscena()}
+async function cerrarEscena(){const e=escena;if(!e)return;escena=null;clearTimeout(e.vence);await anima(e.d,[{opacity:1},{opacity:0}],180*e.ri);e.d.remove()}
+function placaDano(j,n){const d=document.createElement('div');d.className='placa-hp '+(j?'rival':'');d.textContent=`-${n} HP`;campo.append(d);anima(d,[{transform:'translateX('+(j?60:-60)+'px)',opacity:0},{transform:'none',opacity:1,offset:.12},{transform:'none',opacity:1,offset:.82},{opacity:0}],1700).then(()=>d.remove())}
+
+/* ---------- Lo que pasa en el duelo ---------- */
+const apunta=t=>{diario.push(t);if(diario.length>400)diario.shift()};
+const ROJO='#ff9b9b',ORO='#ffe59a',LILA='#eeb4ff',VERDE='#8ff0b0';
+async function pasa(v){if(escena&&!(v.c===escena.idT&&['dano','escudo'].includes(v.ev))&&!['mana','aura'].includes(v.ev))await cerrarEscena();const P=v.c&&piezas.get(v.c),c=v.c&&buscar(E,v.c);
+ const SON={moneda:'moneda',robar:'carta',curaJ:'cura',cura:'cura',crece:'cura',equipar:'equipar',hechizo:'hechizo',habilidad:'efecto',efecto:'efecto',hueso:'toque',semilla:'toque',inmune:'escudo',romper:'hielo',salvado:'escudo',destruirR:'romper',sacrificar:'maldicion',aMano:'carta',aMazo:'carta',descartar:'carta',moler:'carta',revelar:'hechizo',recuperar:'carta',alMazo:'carta',limpiar:'mejora',disipar:'maldicion',venenoJ:'veneno'};
+ if(SON[v.ev])suena(SON[v.ev]);if(v.ev==='turno')suena(v.j?'turnoRival':'turno');if(v.ev==='aura'&&v.nueva)suena('aura');if(v.ev==='maldicion'&&v.nueva)suena(v.k==='Congelación'?'hielo':v.k==='Veneno'?'veneno':v.k==='Quemadura'?'fuego':'maldicion');if(v.ev==='mana'&&v.n>0)suena('mana');if(v.ev==='danoJ'){suena(v.tipo==='veneno'?'veneno':v.crit?'critico':'herida');suena('hp',{n:v.n,v:vel},.05)}if(v.ev==='pagoHP')suena('hp',{n:v.n,v:vel});if(v.ev==='invocar'||v.ev==='revivir')suena(v.ev==='revivir'?'revivir':defi(c).costo>6?'granInvocar':'invocar');
+ if(v.ev==='fase'){Sonido.guerra(v.f==='batalla');if(v.f==='batalla')suena('batalla')}
+ switch(v.ev){
+ case 'moneda':{const m=document.createElement('div');m.className='moneda';m.innerHTML=GOTA;campo.append(m);await anima(m,[{transform:'translateY(60px) rotateX(0) scale(.6)',opacity:0},{transform:'translateY(-150px) rotateX(1080deg) scale(1.15)',opacity:1,offset:.5},{transform:'rotateX(2160deg)',opacity:1}],1300,'ease-in-out');await espera(150);m.remove();await banda(v.j?'Empieza el rival con 8 de mana':'Empiezas tú con 8 de mana',1200);break}
+ case 'manos':todo();break;
+ case 'turno':diario.push('#'+`Turno ${v.n}: ${v.j?'rival':'tuyo'}`);todo();await banda(v.j?'Turno del rival':'Tu turno',850);break;
+ case 'fase':todo();if(v.f==='batalla')await banda('Fase de batalla',650);break;
+ case 'mana':{paneles();const q=PANEL[v.j];numero(q.x+(v.j?60:75),q.y+20,(v.n>0?'+':'')+v.n,v.n>0?'cura':'');break}
+ case 'robar':pilas();await volar(v.j?null:c,PILAS[v.j].mazo,manoXY(v.j),320);todo();break;
+ case 'sinMazo':await banda(v.j?'El rival se quedó sin cartas':'Te quedaste sin cartas',1300);break;
+ case 'danoJ':{paneles();placaDano(v.j,v.n);const q=PANEL[v.j];numero(q.x,q.y,v.n,(v.crit?'crit ':'')+(v.tipo==='veneno'?'veneno':''));apunta(`${v.j?'El rival recibe':'Recibes'} ${v.n} de daño${v.crit?' crítico':''}${v.tipo==='veneno'?' de Veneno':''}.`);chispas(q.x,q.y,'#ff5a6a',v.crit?70:30,v.crit?7:4);if(v.crit||v.n>=100){sacudir()}await anima($(v.j?'pRival':'pMio'),[{transform:'translateX(-8px)'},{transform:'translateX(7px)'},{transform:'none'}],260);await espera(120);break}
+ case 'pagoHP':paneles();numero(PANEL[v.j].x,PANEL[v.j].y,'-'+v.n);break;
+ case 'curaJ':paneles();numero(PANEL[v.j].x,PANEL[v.j].y,'+'+v.n,'cura');apunta(`${v.j?'El rival recupera':'Recuperas'} ${v.n} HP.`);break;
+ case 'venenoJ':paneles();apunta(`${v.j?'El rival recibe':'Recibes'} 1 Veneno.`);break;
+ case 'limpiarJ':paneles();break;
+ case 'invocar':case 'revivir':{const grande=v.ev==='invocar'&&defi(c).costo>6;apunta(`${quien(v.j)}: ${v.ev==='invocar'?'invoca a':'revive a'} ${c.n}.`);if(grande){$('velo').classList.add('on');await espera(420)}todo();const p=piezas.get(v.c);onda(p.x,p.y,p.color,grande);
+  if(v.ev==='revivir')await anima(p.el,[{transform:'translateY(40px) scale(.6)',opacity:0,filter:'brightness(3)'},{transform:'none',opacity:1,filter:'none'}],560);
+  else await anima(p.el,[{transform:`translateY(${v.j?-90:150}px) scale(2.1)`,opacity:0},{transform:`translateY(${v.j?-30:40}px) scale(1.5)`,opacity:1,offset:.55},{transform:'none',opacity:1}],grande?760:470,'cubic-bezier(.5,0,.7,1)');
+  chispas(p.x,p.y+20,p.color,grande?70:30,grande?6:4);if(grande){sacudir();destello=1;setTimeout(()=>$('velo').classList.remove('on'),420)}await espera(110);break}
+ case 'equipar':{apunta(`${quien(v.j)}: equipa ${c.n} a ${nombre(v.a)}.`);if(v.j)await mostrar(c,'Equipada a '+nombre(v.a),950);todo();const p=piezas.get(v.c),m=piezas.get(v.a);onda(p.x,p.y,p.color);if(m){chispas(m.x,m.y,p.color,26,3);onda(m.x,m.y,p.color)}await anima(p.el,[{transform:'scale(1.7)',opacity:0},{transform:'none',opacity:1}],330);break}
+ case 'hechizo':{apunta(`${quien(v.j)}: activa ${c.n} (${RAREZAS[v.modo]}).`);todo();const p=piezas.get(v.c);onda(p.x,p.y,p.color,true);destello=.6;await mostrar(c,'',v.j?1300:650);break}
+ case 'hechizoFin':todo();await espera(150);break;
+ case 'habilidad':case 'efecto':{if(v.ev==='habilidad')apunta(`${quien(v.j)}: usa el efecto de ${nombre(v.c)}.`);if(P){onda(P.x,P.y,P.color);texto(v.c,'Efecto',ORO);await espera(v.ev==='habilidad'?420:260)}else if(c&&v.ev==='habilidad')await mostrar(c,v.j?'Efecto del rival':'',v.j?1100:600);break}
+ case 'ataque':{const a=piezas.get(v.a);if(!a)break;const t=v.t?piezas.get(v.t):PANEL[v.j];if(!t)break;a.caja.style.zIndex=9;if(v.t&&!ultimoAtaque.id)ultimoAtaque.n=0;const dx=(t.x-a.x)*.8,dy=(t.y-a.y)*.8;apunta(`${nombre(v.a)} ataca ${v.t?'a '+nombre(v.t):v.j?'al rival':'a tus HP'}.`);
+  if(v.t&&ajustes.batalla!=='nada'){const l=document.createElement('div');l.className='rayo-l';const L=Math.hypot(t.x-a.x,t.y-a.y);l.style.cssText=`left:${a.x}px;top:${a.y}px;width:${L}px;transform:rotate(${Math.atan2(t.y-a.y,t.x-a.x)}rad)`;campo.append(l);await anima(l,[{clipPath:'inset(-9px 100% -9px 0)'},{clipPath:'inset(-9px 0 -9px 0)'}],190);await abrirEscena(v);l.remove();a.caja.style.zIndex=a.de?2:3;break}
+  suena('duelo');
+  await anima(a.el,[{transform:'none'},{transform:`translate(${-dx*.1}px,${-dy*.14}px) scale(1.12)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(1.08)`}],400,'ease-in');anima(a.el,[{transform:`translate(${dx}px,${dy}px) scale(1.08)`},{transform:'none'}],300).then(()=>a.caja.style.zIndex=a.de?2:3);break}
+ case 'dano':{if(!P)break;const enEscena=escena&&v.c===escena.idT&&v.tipo==='ataque';if(enEscena){apunta(`${nombre(v.c)} recibe ${v.n} de daño${v.crit?' crítico':''}.`);await golpeEscena(v,c);valores(P);if(c?.f?.letal)P.el.querySelector('.v-hp').textContent=0;break}suena(v.tipo==='veneno'?'veneno':v.tipo==='quemadura'?'fuego':v.crit?'critico':'golpe');valores(P);if(c?.f?.letal){P.el.querySelector('.v-hp').textContent=0}const cl=v.tipo==='veneno'?'veneno':v.tipo==='quemadura'?'quemadura':'';numero(P.x,P.y-14,v.n,(v.crit?'crit ':'')+cl);if(v.rel)texto(v.c,v.rel>0?'Ventaja':'Resistencia',v.rel>0?VERDE:ROJO);
+  apunta(`${nombre(v.c)} recibe ${v.n} de daño${v.crit?' crítico':''}${cl?' de '+(cl==='veneno'?'Veneno':'Quemadura'):''}.`);chispas(P.x,P.y,cl==='veneno'?'#c6e82f':cl?'#ff7a3d':v.crit?'#ffd35a':'#ff8f6b',v.crit?80:28,v.crit?8:4);if(v.crit){sacudir();destello=1}await anima(P.el,[{filter:'brightness(3)'},{filter:'none'}],250);await espera(130);break}
+ case 'cura':if(P){valores(P);numero(P.x,P.y-14,'+'+v.n,'cura');await espera(170)}break;
+ case 'crece':if(P){valores(P);texto(v.c,`+${v.n} HP máximo`,VERDE);await espera(170)}break;
+ case 'semilla':if(P){valores(P);texto(v.c,'+1 Semilla',VERDE);await espera(170)}break;
+ case 'hueso':if(P){valores(P);texto(v.c,'+1 Hueso',ORO)}break;
+ case 'aura':if(P){valores(P);if(v.nueva){texto(v.c,v.k,ORO);chispas(P.x,P.y,'#ffd35a',12,2);await espera(170)}}break;
+ case 'maldicion':if(P){valores(P);if(v.nueva){texto(v.c,v.k,LILA);chispas(P.x,P.y,'#c65bff',14,2);apunta(`${nombre(v.c)} recibe ${v.k}.`);await espera(220)}}break;
+ case 'inmune':texto(v.c,'Inmune','#dfe6ea');await espera(150);break;
+ case 'limpiar':case 'disipar':if(P){valores(P);texto(v.c,`Pierde ${v.k}`,'#dfe6ea');await espera(190)}break;
+ case 'romper':if(P){valores(P);chispas(P.x,P.y,'#bfefff',44,5)}break;
+ case 'escudo':if(P){suena('escudo');if(escena){await embestida();const R=escena?.d.querySelector('.rotulo');if(R){R.textContent='Escudo Sagrado';suena('escudo');const t=escena.t;t.classList.add('protegido');await espera(520*escena.ri);await cerrarEscena()}}valores(P);texto(v.c,'Absorbido',ORO);onda(P.x,P.y,'#ffd35a');await espera(260)}break;
+ case 'contra':texto(v.c,'Contraataque',ORO);await espera(230);break;
+ case 'salvado':todo();texto(v.c,'Evita la destrucción',ORO);if(P)onda(P.x,P.y,'#ffd35a');await espera(400);break;
+ case 'destruir':case 'destruirR':case 'sacrificar':{apunta(`${P?.c.n||nombre(v.c)} ${v.ev==='sacrificar'?'es sacrificado':'es destruido'}.`);if(P){piezas.delete(v.c);if(v.ev==='destruir'&&ajustes.batalla==='nada')suena('romper');chispas(P.x,P.y,P.color,46,4);await anima(P.el,[{opacity:1,filter:'brightness(1)'},{opacity:0,filter:'brightness(4)',transform:v.ev==='sacrificar'?'translateY(-40px) scale(.8)':'scale(1.15)'}],340);P.caja.remove()}todo();break}
+ case 'reliquiaFuera':todo();break;
+ case 'aMano':case 'aMazo':apunta(`${P?.c.n} vuelve ${v.ev==='aMano'?'a la mano':'al mazo'} de su dueño.`);if(P){piezas.delete(v.c);P.caja.remove();await volar(c&&!c.dueno?c:null,P,v.ev==='aMano'?manoXY(v.j):PILAS[v.j].mazo,420)}todo();break;
+ case 'descartar':case 'moler':apunta(`${quien(v.j)}: ${v.ev==='moler'?'envía al cementerio':'descarta'} ${c.n}.`);await volar(c,v.ev==='moler'?PILAS[v.j].mazo:manoXY(v.j),PILAS[v.j].tumba,360);todo();break;
+ case 'revelar':apunta(`${quien(v.j)}: revela ${c.n}.`);await mostrar(c,'Revelada al robar',1200);todo();break;
+ case 'recuperar':apunta(`${quien(v.j)}: agrega ${c.n} a la mano.`);if(v.j)await mostrar(c,'El rival la agrega a su mano',950);todo();break;
+ case 'alMazo':apunta(`${c.n} vuelve al mazo.`);todo();break;
+ case 'cambiar':todo();break;
+ case 'finTurno':todo();break;
+ case 'fin':todo();await espera(500);final(v.gana);break;
+ }
+ /* Su Provocación depende del HP de los demás */
+ if(['dano','cura','crece'].includes(v.ev))for(const p of piezas.values())if(p.c.n==='Nautilus')valores(p)}
+
+/* ---------- Decisiones ---------- */
+let resolver=null;
+function preguntar(q){espero=q;const pr=new Promise(r=>resolver=r);
+ if(q.q==='accion')todo();
+ else if(q.q==='elegir'){const cs=q.ops.map(id=>buscar(E,id));if(q.max===1&&cs.every(c=>c.f&&piezas.has(c.id)))peticion(q.motivo+(q.min?'':' (opcional)'),q.min?null:'No usar',()=>responde([]));else ventanaCartas(q,cs)}
+ else ventanaOpcion(q);
+ marcar();return pr}
+function responde(x){const r=resolver;if(!r)return;ultimoAtaque={id:null,n:0};resolver=null;espero=null;sel=null;$('peticion').hidden=true;$('ventana').hidden=true;marcar();r(x)}
+function peticion(t,boton,f){const d=$('peticion');d.hidden=false;d.innerHTML='<span></span>';d.firstChild.textContent=t;if(boton){const b=document.createElement('button');b.className='boton';b.textContent=boton;b.onclick=f;d.append(b)}}
+function soltar(){sel=null;$('peticion').hidden=true;document.querySelectorAll('.tomada').forEach(x=>x.classList.remove('tomada'));marcar()}
+/* En tu batalla, cada monstruo dice si falta por atacar, si ya atacó o si no puede. No depende de espero, así no parpadea durante las animaciones */
+function estadoAtaque(c){if(!E||E.fin||E.turno!==0||E.fase!=='batalla'||!c.f||c.f.de!==0||!esMon(c))return null;const f=c.f;
+ if(Motor.puedeAtacar(E,c)&&(Motor.objetivos(E,c).length||!Motor.mons(E,1).length))return ['listo',Motor.ataquesDe(E,c)-f.ataques];return f.ataques?['ataco']:['nopuede']}
+function marcarAtaques(){let faltan=0,hay=false;for(const p of piezas.values()){const e=estadoAtaque(p.c),cl=p.el.classList,k=e?e.join():'';if(e){hay=true;if(e[0]==='listo')faltan++}
+  if(p.ataque===k)continue;p.ataque=k;p.el.querySelector('.turno-at')?.remove();for(const x of ['listo','ataco','nopuede'])cl.toggle(x,e?.[0]===x);if(!e)continue;
+  p.el.insertAdjacentHTML('beforeend',`<span class="turno-at">${e[0]==='listo'?ESPADA+(e[1]>1?`<b>×${e[1]}</b>`:''):e[0]==='ataco'?'Ya atacó':'No puede'}</span>`)}
+ const n=$('faltan');n.hidden=!hay;n.innerHTML=faltan?`${ESPADA}<b>${faltan}</b> por atacar`:'Nadie más puede atacar';n.classList.toggle('cero',!faltan)}
+/* Resalta lo que se puede tocar en este momento */
+function marcar(){marcarAtaques();campo.querySelectorAll('.pronostico').forEach(x=>x.remove());
+ const ops=espero?.q==='accion'?espero.ops:[],en=espero?.q==='elegir'&&!$('peticion').hidden?new Set(espero.ops):null;
+ for(const [id,p] of piezas){const cl=p.el.classList;cl.remove('activa','elegida','objetivo','aliado','efecto');p.el.querySelector('.insignia-ef')?.remove();
+  if(en){if(en.has(id))cl.add(p.de?'objetivo':'aliado')}
+  else if(sel){if(sel.id===id)cl.add('elegida');const o=sel.ops.find(o=>o.a===id);if(o){cl.add(sel.t==='atacar'?'objetivo':'aliado');if(sel.t==='atacar')pronostico(sel.c,p)}}
+  else if(ops.some(o=>o.id===id)){if(ops.some(o=>o.id===id&&o.t==='hab')){cl.add('efecto');p.el.insertAdjacentHTML('beforeend',INSIGNIA)}else cl.add('activa')}}}
+function pronostico(a,p){const d=document.createElement('div'),r0=Motor.relacion(Motor.elem(a),Motor.elem(p.c)),r=r0>0&&p.c.f.auras.Luz||r0<0&&a.f.auras.Luz?0:r0,n=Math.round(Motor.atk(E,a)*Motor.factor(E,a,p.c,false)+1e-9);d.className='pronostico'+(r>0?' bien':r<0?' mal':'');
+ const esc=p.c.f.auras.Escudo;if(esc)d.className='pronostico';d.innerHTML=`<b>${esc?'Escudo':n}</b>${!esc&&n>=Motor.hp(E,p.c)?'<em>Destruye</em>':''}${r&&!esc?`<span>${r>0?'Ventaja +50 %':'Resiste −50 %'}</span>`:''}`;p.el.append(d)}
+const dedo=(ev,id)=>{if(ev.pointerType!=='touch'||dedo.id===id){dedo.id=null;return false}dedo.id=id;return true}; // en táctil, el primer toque solo muestra la carta
+function tocarMano(c,b,ev){suena('toque');if(dedo(ev,c.id)){ver(c);return}if(espero?.q!=='accion')return;const ops=espero.ops.filter(o=>o.id===c.id);if(sel?.id===c.id)return soltar();soltar();
+ if(!ops.length){b.animate([{marginLeft:0},{marginLeft:'-7px'},{marginLeft:'7px'},{marginLeft:0}],260);return porQueNo(c)}
+ if(esRel(c)){b.classList.add('tomada');if(ops.length===1&&Motor.mons(E,0).length===1)return responde(ops[0]);sel={id:c.id,c,t:'equipar',ops};peticion(`¿A quién equipas ${c.n}?`,'Cancelar',soltar);return marcar()}
+ if(ops.length===1&&ops[0].t==='invocar')return responde(ops[0]);menu(c,ops)}
+function porQueNo(c){const j=E.j[0],d=defi(c);let t='No puedes jugarla ahora.';if(E.fase==='batalla')t='Las cartas se juegan en las fases principales.';else if(j.mana<d.costo)t=`Necesitas ${d.costo} de mana y tienes ${j.mana}.`;
+ else if(esMon(c)&&!j.m.includes(null))t='No tienes casillas de monstruo libres.';else if(!esMon(c)&&!j.a.includes(null))t='No tienes casillas libres en la segunda fila.';else if(esRel(c))t='Necesitas un monstruo para equiparla.';else if(!esMon(c))t='Ninguno de sus efectos se puede usar ahora.';
+ peticion(t,null);clearTimeout(porQueNo.t);porQueNo.t=setTimeout(()=>{if(!sel&&espero?.q==='accion')$('peticion').hidden=true},1900)}
+function tocarCampo(p,ev){const id=p.c.id;if(!espero){if(ev.pointerType==='touch')ver(p.c);return}
+ if(espero.q==='elegir'){if(!$('peticion').hidden&&espero.ops.includes(id))responde([id]);return}
+ if(espero.q!=='accion')return;
+ if(sel){const o=sel.ops.find(o=>o.a===id);if(o)return responde(o);const era=sel.id===id;soltar();if(era)return}
+ const ops=espero.ops.filter(o=>o.id===id);if(!ops.length){if(ev.pointerType==='touch')ver(p.c);return}
+ const at=ops.filter(o=>o.t==='atacar');if(!at.length)return menu(p.c,ops);
+ if(at[0].a==='azar'||at[0].a==='J')return responde(at[0]); // sin monstruos rivales, el ataque directo sale solo
+ sel={id,c:p.c,t:'atacar',ops:at};const todos=at.find(o=>o.a==='todos');peticion('Elige a quién atacar.',todos?'Atacar a todos':'Cancelar',todos?()=>responde(todos):soltar);marcar()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&espero?.q==='accion'){$('ventana').hidden=true;soltar()}});
+
+/* ---------- Ventanas ---------- */
+function ventana(titulo,cuerpo,botones){const v=$('ventana'),d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('div');h.textContent=titulo;p.className='pie-v';
+ for(const [t,f,fuerte] of botones){const b=document.createElement('button');b.className='boton'+(fuerte?' fuerte':'');b.textContent=t;b.onclick=()=>{f()};p.append(b)}
+ d.append(h,cuerpo,p);v.className='ventana'+(cuerpo.querySelector('.opcion-c,.menu')||cuerpo.matches('.menu')?'':' centro');v.replaceChildren(d);v.hidden=false;return {pie:p,d}}
+const cerrar=()=>{$('ventana').hidden=true};
+function naipe(c,e,pie){const b=document.createElement('button');b.className='opcion-c';b.append(ficha(c,e));b.onmouseenter=()=>ver(c);b.onfocus=()=>ver(c);b.insertAdjacentHTML('beforeend',`<strong>${c.n==='Yagumaki el Castigo'?'Yagumaki':c.n}</strong>`);if(pie)b.insertAdjacentHTML('beforeend',`<small>${pie}</small>`);return b}
+const donde=c=>c.f?(c.f.de?'Campo rival':'Tu campo'):E.j[0].mano.includes(c)?'':E.j[0].mazo.includes(c)?'Tu mazo':E.j[0].tumba.includes(c)?'Tu cementerio':'Cementerio rival';
+function ventanaCartas(q,cs){const l=document.createElement('div');l.className='lista';const el=new Set();let ok;
+ const pinta=()=>{ok.disabled=el.size<Math.max(1,q.min);ok.textContent=q.max>1?`Confirmar (${el.size}/${q.max})`:'Confirmar'};
+ for(const c of cs){const b=naipe(c,.8,donde(c));b.onclick=()=>{if(el.has(c.id))el.delete(c.id);else{if(q.max===1){el.clear();l.querySelectorAll('.si').forEach(x=>x.classList.remove('si'))}if(el.size<q.max)el.add(c.id)}b.classList.toggle('si',el.has(c.id));pinta()};l.append(b)}
+ const bs=[];if(q.min===0)bs.push(['No usar',()=>responde([])]);bs.push(['Confirmar',()=>responde([...el]),true]);const v=ventana(q.motivo,l,bs);ok=v.pie.lastChild;pinta()}
+function ventanaOpcion(q){const c=q.c&&buscar(E,q.c);const d=document.createElement('div');if(c)ver(c);
+ const m=document.createElement('div');m.className='menu';for(const o of q.q==='si'?[{v:true,t:'Sí'},{v:false,t:'No'}]:q.ops){const b=document.createElement('button');b.className='boton';b.innerHTML='<b></b>';b.firstChild.textContent=o.t;b.onclick=()=>responde(o.v);m.append(b)}
+ if(m.children.length>6)m.style.gridTemplateColumns='1fr 1fr';d.append(m);ventana(q.texto,d,[])}
+const HAB={reensamblar:['Devolver 2 Reliquias a tu mazo y recuperarlo',3],sembrar:['Enviar la carta superior de tu mazo al cementerio: +1 Semilla',3],abismo:['Devolver 2 monstruos a tu mazo e invocarlo',3],buscar:['Descartar para buscar',1],cambio:['Descartar para robar 1 carta',0],resurgir:['Descartarlo con otro de Agua e invocar del cementerio',3],doble:['Descartar un Hechizo y atacar 2 veces',0],huesos:['Consumir 5 Huesos y revivir',2],marea:['Pagar 5 de mana y revivir',3],corriente:['Devolver una carta rival al mazo',3],despertar:['Sacrificar 2 e invocarla',3],retorno:['Volver al mazo y robar 2',2],reciclar:['Sacrificar un monstruo y volver al mazo',1]};
+const MODO={normal:'Invocar',mitad:'Invocar con la mitad de ATK y HP',gratis:'Invocar sin pagar mana',sacrificio:'Sacrificar un monstruo de Agua e invocar'};
+const limpio=t=>(t||'').replace(/\*\*/g,'');
+function menu(c,ops){const ef=defi(c).efectos,d=document.createElement('div');ver(c);const m=document.createElement('div');m.className='menu';
+ for(const o of ops){const b=document.createElement('button');b.className='boton';const [t,x]=o.t==='invocar'?[`${MODO[o.modo]} (${o.costo} de mana)`,'']:o.t==='hechizo'?[`${RAREZAS[o.modo]} (${o.costo} de mana)`,ef[o.modo]]:[HAB[o.h][0],ef[HAB[o.h][1]]];
+  b.innerHTML='<b></b><span></span>';b.firstChild.textContent=t;b.lastChild.textContent=limpio(x);if(!x)b.lastChild.remove();b.onclick=()=>responde(o);m.append(b)}
+ d.append(m);ventana(esMon(c)||c.f?c.n:`${c.n}: elige 1 efecto`,d,[['Cancelar',()=>{cerrar();soltar()}]])}
+function verTumba(p){if($('ventana').hidden===false||espero&&espero.q!=='accion')return;const l=document.createElement('div');l.className='lista';const cs=E.j[p].tumba.slice().reverse();
+ if(!cs.length)l.textContent='Todavía no hay cartas aquí.';for(const c of cs){const o=p===0&&espero?.ops.filter(o=>o.id===c.id)||[];const n=naipe(c,.8,o.length?'Usar su efecto':'');if(o.length){n.classList.add('si');n.onclick=()=>menu(c,o)}else{n.classList.add('quieta')}l.append(n)}
+ ventana(p?'Cementerio rival':'Tu cementerio',l,[['Cerrar',cerrar]])}
+$('bHistorial').onclick=()=>{if(!$('ventana').hidden||!E)return;const d=document.createElement('div');d.className='historial';for(const t of diario){const p=document.createElement('p');if(t[0]==='#'){p.className='t';p.textContent=t.slice(1)}else p.textContent=t;d.append(p)}ventana('Historial del duelo',d,[['Cerrar',cerrar]]);d.scrollTop=d.scrollHeight};
+$('bVel').onclick=e=>{vel=vel===1?2:vel===2?4:1;e.target.textContent='Velocidad ×'+vel};
+$('bAuto').onclick=()=>{auto=!auto;pintaAuto();if(auto&&espero&&resolver){const q=espero;setTimeout(()=>{if(auto&&espero===q)responde(Rival.contestar(E,q,{muestras:3}))},250)}};
+function pintaAuto(){$('bAuto').setAttribute('aria-pressed',auto);$('bAuto').textContent=auto?'Auto: activado':'Auto'}
+const guardar=()=>{try{localStorage.setItem('invokus.ajustes',JSON.stringify(ajustes))}catch{}Sonido.volumen(ajustes)};
+$('bAjustes').onclick=()=>{if(!$('ventana').hidden)return;const d=document.createElement('div');d.className='ajustes-v';
+ for(const [k,t] of [['musica','Música'],['efectos','Efectos de sonido']]){const l=document.createElement('label');l.innerHTML=`<span>${t}</span><input type="range" min="0" max="1" step=".05" value="${ajustes[k]}"><b>${Math.round(ajustes[k]*100)} %</b>`;l.children[1].oninput=e=>{ajustes[k]=+e.target.value;l.children[2].textContent=Math.round(ajustes[k]*100)+' %';guardar()};l.children[1].onchange=()=>k==='efectos'&&suena('golpe');d.append(l)}
+ const f=document.createElement('div');f.className='fila';f.innerHTML='<span>Animación de batalla</span><div class="seg">'+[['completa','Completa'],['rapida','Rápida'],['nada','Sin animación']].map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')+'</div>';const p=()=>f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ajustes.batalla));f.querySelectorAll('button').forEach(b=>b.onclick=()=>{ajustes.batalla=b.dataset.v;guardar();p()});p();d.append(f);ventana('Ajustes',d,[['Listo',cerrar,true]])};
+$('bSalir').onclick=()=>{if(espero&&espero.q!=='accion'||!$('ventana').hidden)return;const d=document.createElement('p');d.textContent='Perderás el avance de este duelo.';ventana('¿Salir al menú?',d,[['Seguir jugando',cerrar],['Salir',portada,true]])};
+/* Pantalla final: ocupa todo el campo y queda centrada. g: 0 victoria, 1 derrota, -1 empate */
+function final(g){Sonido.guerra(false);Sonido.escena('final');suena(g===0?'victoria':'derrota');const [yo,el]=E.j,f=perfiles[0],v=$('ventana'),d=document.createElement('div');
+ const porque=g<0?'Ambos cayeron al mismo tiempo':g===0?(el.hp>0?'El rival se quedó sin cartas':'Derrotaste al rival'):(yo.hp>0?'Te quedaste sin cartas':'El rival te derrotó');
+ const runas=Array.from({length:24},(_,k)=>`<path transform="rotate(${k*15} 200 200) translate(200 22) scale(1.05)" d="${RUNAS[(k*5)%RUNAS.length]}"/>`).join('');
+ const brasas=Array.from({length:g===0?34:16},()=>`<i style="left:${Math.random()*100}%;--t:${(3+Math.random()*4).toFixed(1)}s;--r:-${(Math.random()*7).toFixed(1)}s;--l:${(3+Math.random()*6).toFixed(0)}px;--x:${(Math.random()*120-60).toFixed(0)}px"></i>`).join('');
+ d.className='resultado';d.innerHTML=`<div class="rayos"></div><div class="brasas">${brasas}</div>
+ <div class="emblema"><svg viewBox="0 0 400 400" fill="none"><g class="gira"><circle cx="200" cy="200" r="190" stroke-width="2"/><circle cx="200" cy="200" r="156" stroke-width="2"/><g stroke-width="2.2">${runas}</g></g><circle cx="200" cy="200" r="143" stroke-width="9"/><path d="M200 34l13 20-13 20-13-20ZM200 326l13 20-13 20-13-20ZM34 200l20-13 20 13-20 13ZM326 200l20-13 20 13-20 13Z" fill="currentColor"/></svg><img alt="" src="${f.foto}" style="object-position:50% ${f.foco??0}%"></div>
+ <h3><span>${g<0?'Empate':g===0?'¡Victoria!':'Derrota'}</span></h3><p class="adorno">${porque}</p>
+ <dl><div><dt>Tu HP</dt><dd>${CORAZON}${yo.hp}</dd></div><div><dt>Turnos</dt><dd>${E.num}</dd></div><div><dt>HP del rival</dt><dd>${CORAZON}${el.hp}</dd></div></dl><div class="pie-v"></div>`;
+ for(const [t,h,fuerte] of [['Ver el campo',()=>{cerrar();peticion('El duelo terminó.','Volver al menú',portada)}],['Otro duelo',()=>comenzar(),true],['Cambiar de mazo',portada]]){const b=document.createElement('button');b.className='boton'+(fuerte?' fuerte':'');b.textContent=t;b.onclick=()=>{h()};d.lastChild.append(b)}
+ v.className='ventana final '+(g<0?'empate':g===0?'gana':'pierde');v.replaceChildren(d);v.hidden=false}
+
+/* ---------- Portada e inicio ---------- */
+function portada(){Sonido.escena('menu');partida++;E=null;espero=resolver=sel=null;document.body.classList.remove('duelo');$('peticion').hidden=$('ventana').hidden=true;const P=$('portada');P.hidden=false;
+ const foto=n=>CARTAS.find(c=>c.nombre===n).img,mz=Mazos.MAZOS;
+ P.innerHTML=`<div><h1>Invokus</h1><section><h2>Elige tu mazo</h2><div class="mazos">${mz.map(m=>`<button class="mazo-o" data-k="mazo" data-v="${m.id}"><div class="trio">${[2,0,1].map((i,k)=>`<img alt="" src="${foto(m.cartas[i][0])}" style="--d:${[-1,1,0][k]}">`).join('')}</div><strong>${m.nombre}</strong><span>${m.lema}</span></button>`).join('')}</div></section>
+ <div class="ajustes"><section><h2>Mazo del rival</h2><div class="seg">${[{id:'azar',nombre:'Al azar'},...mz].map(m=>`<button data-k="rival" data-v="${m.id}">${m.nombre}</button>`).join('')}</div></section>
+ <section><h2>Rareza de las cartas</h2><div class="seg">${[['mezcla','Mezcladas'],['0','Comunes'],['1','Raras'],['2','Doradas'],['3','Secretas']].map(([v,t])=>`<button data-k="rareza" data-v="${v}">${t}</button>`).join('')}</div></section><button class="boton fuerte" id="bJugar">Comenzar duelo</button></div></div>`;
+ const pinta=()=>P.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',eleccion[b.dataset.k]===b.dataset.v));P.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{eleccion[b.dataset.k]=b.dataset.v;pinta()});pinta();$('bJugar').onclick=()=>comenzar()}
+function comenzar(sem){Sonido.escena('duelo');const yo=++partida;sem=typeof sem==='number'?sem:Math.floor(Math.random()*2**31);const mz=Mazos.MAZOS,a=mz.find(m=>m.id===eleccion.mazo),b=mz.find(m=>m.id===eleccion.rival)||mz[Math.floor(Math.random()*mz.length)];
+ E=Motor.crear([Mazos.lista(a,eleccion.rareza),Mazos.lista(b,eleccion.rareza)],sem);piezas.clear();mesa.replaceChildren();diario=[];sinAvisos=false;escena?.d.remove();escena=null;campo.querySelectorAll('.escena,.vuela,.muestra').forEach(x=>x.remove());vista={c:null,firma:''};pintaAuto();firmaP=firmaM='';firmaJ=['',''];const cara=m=>{const c=CARTAS.find(c=>c.nombre===m.cartas[0][0]);return {foto:c.img,foco:FOCO[c.nombre]??50}};perfiles=[{nick:'Jugador',...cara(a)},{nick:'Rival',...cara(b)}];armarPaneles();espero=resolver=sel=null;$('portada').hidden=$('ventana').hidden=$('peticion').hidden=true;document.body.classList.add('duelo');todo();
+ return correrDuelo(yo)}
+async function correrDuelo(yo){const gen=Motor.partida(E);let r=gen.next();
+ while(!r.done){if(yo!==partida)return;const v=r.value;let x;if(v.q&&escena&&v.j===0&&!auto)await cerrarEscena();
+  if(!v.q)await pasa(v);
+  else if(v.j===1){if(v.q==='accion')await espera(420);if(yo!==partida)return;x=Rival.contestar(E,v,{muestras:3})}
+  else if(auto){todo();if(v.q==='accion')await espera(420);if(yo!==partida)return;x=auto?Rival.contestar(E,v,{muestras:3}):await preguntar(v)}
+  else x=await preguntar(v);
+  if(yo!==partida)return;r=gen.next(x)}}
+function escalar(){const e=Math.min(innerWidth/1344,innerHeight/756);campo.style.transform=`scale(${e}) translate(-50%,-50%)`}
+addEventListener('resize',escalar);escalar();portada();requestAnimationFrame(cuadro);
+document.fonts.ready.then(()=>document.querySelectorAll('.carta:not(.dorso)').forEach(ajustar));

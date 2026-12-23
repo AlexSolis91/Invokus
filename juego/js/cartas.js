@@ -1,0 +1,434 @@
+// Generado por herramientas/generar-cartas.js a partir de docs/. No editar a mano.
+const CARTAS=[
+ {
+  "nombre": "Kogarashi",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/kogarashi.jpg",
+  "raza": "Humano",
+  "clase": "Asesino",
+  "elemento": "Rayo",
+  "atk": 52,
+  "hp": 135,
+  "efectos": [
+   "Al ser invocado, genera 1 de mana y tiene 50 % de probabilidad de aplicar Aturdimiento a un enemigo aleatorio.",
+   "Gana 10 % de ATK por cada monstruo en el campo enemigo.",
+   "Los enemigos con Maldiciones de Control reciben 50 % más de daño de Kogarashi.",
+   "La primera vez que el rival invoca un monstruo en cada turno, 50 % de probabilidad de aplicar Aturdimiento a un enemigo aleatorio. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Volcanus",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/volcanus.jpg",
+  "raza": "Dragón",
+  "clase": "Guardián",
+  "elemento": "Fuego",
+  "atk": 23,
+  "hp": 360,
+  "efectos": [
+   "Al ser invocado, y la primera vez que recibe un ataque en cada turno, aplica Incitar a hasta 2 enemigos aleatorios.",
+   "Cuando recibe daño de un ataque, aplica Quemadura al atacante por 2 turnos.",
+   "Cuando un enemigo recibe daño de Quemadura, Volcanus aumenta su HP máximo y recupera HP, ambos en 10 % de su HP base (36). Máximo 3 veces por turno y hasta +100 % de HP máximo.",
+   "Cuando otro Dragón es invocado en tu campo, recibe Aura de Furia y Aura de Sigilo por 1 turno."
+  ]
+ },
+ {
+  "nombre": "Arcana",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/arcana.jpg",
+  "raza": "Humano",
+  "clase": "Mago",
+  "elemento": "Oscuridad",
+  "atk": 77,
+  "hp": 120,
+  "efectos": [
+   "Una vez por turno, puedes descartar un Hechizo de tu mano para que Arcana pueda atacar 2 veces este turno.",
+   "Gana 15 % de probabilidad de crítico por cada Reliquia que tenga equipada.",
+   "Al final de tu turno, puedes pagar 2 de mana para recuperar un Hechizo o una Reliquia de tu cementerio a tu mano.",
+   "Una vez por turno, cuando Arcana acierta un golpe crítico, ataca una vez a cada enemigo en el campo. Estos ataques no pueden ser críticos."
+  ]
+ },
+ {
+  "nombre": "Barakus",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/barakus.jpg",
+  "raza": "Bestia",
+  "clase": "Berserker",
+  "elemento": "Tierra",
+  "atk": 70,
+  "hp": 110,
+  "efectos": [
+   "Cuando ataca a un enemigo con Provocación o de clase Guardián, causa 25 % del daño infligido a los demás enemigos.",
+   "Gana 5 % de ATK por cada monstruo de Tierra en ambos campos (se cuenta a sí mismo).",
+   "Cuando es destruido y enviado al cementerio, devuelve a tu mazo otro monstruo de Tierra aleatorio de tu cementerio, revuelve el mazo y roba 1 carta.",
+   "Una vez por turno, cuando destruye a un enemigo con su ataque, equípale una Reliquia de tu cementerio o mazo, a tu elección, sin pagar su costo."
+  ]
+ },
+ {
+  "nombre": "Yagumaki el Castigo",
+  "tipo": "monstruo",
+  "costo": 1,
+  "img": "../imagenes/monstruos/yagumaki.jpg",
+  "raza": "Demonio",
+  "clase": "Espectro",
+  "elemento": "Oscuridad",
+  "atk": 32,
+  "hp": 115,
+  "efectos": [
+   "Al ser invocado, limpia una Maldición de un aliado a tu elección. Si ningún aliado tiene Maldiciones, uno recupera 10 % de su HP máximo.",
+   "Cuando es destruido, genera 2 de mana.",
+   "Cuando la robas de tu mazo en tu turno, puedes revelarla e invocarla sin pagar mana.",
+   "Mientras esté en tu cementerio, una vez por turno, cuando un enemigo ataca a uno de tus monstruos, puedes pagar 1 de mana para que ese aliado gane Aura de Furia y Aura de Contraataque hasta el final del turno."
+  ]
+ },
+ {
+  "nombre": "Azekiel",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/azekiel.jpg",
+  "raza": "Humano",
+  "clase": "Paladín",
+  "elemento": "Luz",
+  "atk": 35,
+  "hp": 545,
+  "efectos": [
+   "Puedes invocarlo por la mitad de su costo, con la mitad de su ATK y HP. Al ser invocado, revive un monstruo de tu cementerio con 50 % de su HP; si pagaste la mitad, debe ser de costo 4 o menos.",
+   "Puedes descartarlo de tu mano para agregar de tu mazo a tu mano otro monstruo de clase Paladín o elemento Luz que no sea Azekiel.",
+   "Los monstruos que revive reciben Aura de Protección Sagrada por 2 turnos y Aura de Escudo Sagrado.",
+   "Si pagaste su costo completo, al inicio de cada fase de batalla rival revive un monstruo aleatorio de tu cementerio con 50 % de su HP. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Karonte",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/karonte.jpg",
+  "raza": "No Muerto",
+  "clase": "Nigromante",
+  "elemento": "Oscuridad",
+  "atk": 56,
+  "hp": 175,
+  "efectos": [
+   "Al ser invocado, invoca hasta 2 Esqueletos de 25 / 50. Cuando un Esqueleto aliado es destruido, Karonte gana 1 contador de Huesos.",
+   "Cuando un monstruo de cualquier campo que no sea Esqueleto es destruido y enviado al cementerio, invoca un Esqueleto. Cada Esqueleto aliado invocado le da 5 % de ATK y HP máximo, hasta +100 %.",
+   "Una vez por turno, en tu turno, puedes consumir 5 Huesos para revivir en tu campo un monstruo de cualquier cementerio con 100 % de su HP, Aura de Furia y Aura de Frenesí por 2 turnos.",
+   "Una vez por turno, si Karonte fuera a ser destruido, destruye un Esqueleto aliado en su lugar. Karonte queda con 50 % de su HP máximo y recuperas una carta a tu elección de tu cementerio a tu mano."
+  ]
+ },
+ {
+  "nombre": "Roruk",
+  "tipo": "monstruo",
+  "costo": 1,
+  "img": "../imagenes/monstruos/roruk.jpg",
+  "raza": "Espíritu",
+  "clase": "Mago",
+  "elemento": "Natura",
+  "atk": 32,
+  "hp": 115,
+  "efectos": [
+   "Al final de tu turno, recuperas 5 % de tus HP de jugador por cada monstruo Natura en tu campo, hasta 15 %. No se acumula con otras copias.",
+   "Al final de tu turno, aplica Aura de Regeneración por 2 turnos a los 2 aliados con menor porcentaje de HP.",
+   "Una vez por turno, cuando un aliado Natura causa daño a los HP del jugador rival, devuelve a tu mazo un Hechizo o Reliquia a tu elección de tu cementerio, revuelve el mazo y roba 1 carta.",
+   "Cuando es destruido y enviado al cementerio, limpia 1 Maldición de cada aliado y destruye una carta aleatoria del campo rival, monstruo o Reliquia."
+  ]
+ },
+ {
+  "nombre": "Nagunko",
+  "tipo": "monstruo",
+  "costo": 0,
+  "img": "../imagenes/monstruos/nagunko.jpg",
+  "raza": "Reptil",
+  "clase": "Guerrero",
+  "elemento": "Veneno",
+  "atk": 24,
+  "hp": 92,
+  "efectos": [
+   "Cuando causa daño con un ataque, aplica 1 Veneno al objetivo, monstruo o jugador.",
+   "Cuando un enemigo recibe daño de Veneno, generas 1 de mana, máximo 2 por turno. No se acumula con otras copias.",
+   "Cuando es destruido, activa de inmediato el daño de todos los Venenos enemigos, sin gastarlos.",
+   "Cuando un enemigo recibe daño de Veneno, hay 10 % de probabilidad de activar uno de estos efectos, cada uno una vez por turno y sin acumularse entre copias. **Desde el cementerio**: revive con 100 % de su HP. **Desde la mano**: se descarta e invoca un monstruo de Veneno aleatorio de tu mazo sin pagar mana."
+  ]
+ },
+ {
+  "nombre": "Erenmus",
+  "tipo": "monstruo",
+  "costo": 2,
+  "img": "../imagenes/monstruos/erenmus.jpg",
+  "raza": "Elfo",
+  "clase": "Paladín",
+  "elemento": "Luz",
+  "atk": 62,
+  "hp": 100,
+  "efectos": [
+   "Al atacar, golpea 2 veces a enemigos aleatorios con 70 % de su ATK. Cada golpe tiene 50 % de probabilidad de dar Aura de Luz a un aliado aleatorio que no la tenga.",
+   "Al ser invocado, puedes descartar 2 cartas para robar 2. Si lo hiciste, cuando Erenmus sea destruido descartas 1 carta; si no puedes, recibes 100 de daño.",
+   "Al inicio de tu fase de batalla, declara un elemento. Cuando Erenmus golpea a un enemigo de ese elemento, el jugador rival recibe el mismo daño.",
+   "Causa daño doble a Enanos, Nigromantes y Magos."
+  ]
+ },
+ {
+  "nombre": "Drakocias",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/drakocias.jpg",
+  "raza": "Dragón",
+  "clase": "Ancestral",
+  "elemento": "Hielo",
+  "atk": 79,
+  "hp": 200,
+  "efectos": [
+   "Al ser invocada, aplica Congelación a todos los enemigos por 2 turnos.",
+   "Al final del turno rival, destruye un monstruo enemigo congelado aleatorio. No se acumula con otras copias.",
+   "Cuando destruye a un enemigo con su ataque, aplica Congelación por 2 turnos a otro enemigo aleatorio. Si ya estaba congelado, lo destruye.",
+   "Una vez por turno, en tu turno, si está en tu cementerio, puedes sacrificar 2 monstruos de Hielo o Dragones de tu campo para invocarla sin pagar mana."
+  ]
+ },
+ {
+  "nombre": "Kobaltion",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/kobaltion.jpg",
+  "raza": "Dragón",
+  "clase": "Ancestral",
+  "elemento": "Rayo",
+  "atk": 45,
+  "hp": 160,
+  "efectos": [
+   "Puedes descartarlo de tu mano para robar 1 carta.",
+   "Cuando recibe una Maldición, genera 1 de mana. Cuando recibe un Aura, envía 1 carta a tu elección de tu mazo al cementerio. Máximo 2 veces cada una por turno.",
+   "Cuando destruye a un enemigo, genera 3 de mana.",
+   "Una vez por turno, si otro aliado Dragón o de Rayo que no sea Kobaltion fuera a ser destruido, puedes revelar esta carta en tu mano. Ese monstruo vuelve a tu mano y Kobaltion se invoca sin pagar mana, con Aura de Furia y Maldición de Debilidad por 2 turnos."
+  ]
+ },
+ {
+  "nombre": "Oceanus",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/oceanus.jpg",
+  "raza": "Tritón",
+  "clase": "Segador",
+  "elemento": "Agua",
+  "atk": 84,
+  "hp": 135,
+  "efectos": [
+   "Al inicio de tu turno, puedes descartar 1 carta para devolver un monstruo o Reliquia del campo rival a la mano de su dueño.",
+   "Gana 10 de ATK y 25 de HP máximo por cada monstruo de Agua en ambos cementerios, máximo 8.",
+   "Una vez por turno, en tu turno, si está en tu cementerio, puedes enviar 2 monstruos de Agua de tu mano al cementerio. Oceanus vuelve a tu mazo, lo revuelves y robas 2 cartas. Los monstruos de Agua robados se invocan sin pagar mana.",
+   "Una vez por turno, paga 5 de mana para revivir en tu campo un monstruo de Agua de cualquier cementerio con 100 % de su HP. Si lo haces, todos tus monstruos ganan Aura de Frenesí por 2 turnos."
+  ]
+ },
+ {
+  "nombre": "Gamasil",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/gamasil.jpg",
+  "raza": "Naga",
+  "clase": "Berserker",
+  "elemento": "Agua",
+  "atk": 78,
+  "hp": 180,
+  "efectos": [
+   "Cuando un monstruo es enviado de tu campo o mano al cementerio, un monstruo aleatorio de tu campo gana Aura de Furia y Aura de Contraataque hasta el final del turno siguiente.",
+   "Una vez por turno, si en tu cementerio hay exactamente 3 monstruos de Agua, puedes invocar esta carta de tu mano sin pagar mana.",
+   "Una vez por turno, cuando inflige daño con un ataque, puedes robar 1 carta. Si es un monstruo de Agua que no sea Gamasil, puedes invocarlo sin pagar mana.",
+   "Hasta 2 veces por turno, en tu turno, puedes devolver a tu mazo un monstruo de Agua de tu cementerio para devolver una carta del campo rival al mazo de su dueño. Ambos mazos se revuelven. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Celotus",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/celotus.jpg",
+  "raza": "Dragón",
+  "clase": "Ancestral",
+  "elemento": "Agua",
+  "atk": 41,
+  "hp": 145,
+  "efectos": [
+   "Una vez por turno, cuando es destruido y enviado al cementerio, puedes recuperar a tu mano un monstruo de Agua de tu cementerio que no sea Celotus.",
+   "Al ser invocado, genera 1 de mana por cada monstruo de Agua en tu campo.",
+   "Una vez por turno, si está en tu cementerio cuando un monstruo de Agua de tu campo que no sea Celotus es destruido y enviado al cementerio, puedes descartar un monstruo de Agua para invocar a Celotus sin pagar mana.",
+   "Una vez por turno, en tu turno, puedes descartar de tu mano a Celotus y otro monstruo de Agua para invocar de tu cementerio un monstruo de Agua que no sea Celotus, sin pagar mana."
+  ]
+ },
+ {
+  "nombre": "Nautilus",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/nautilus.jpg",
+  "raza": "Tritón",
+  "clase": "Guardián",
+  "elemento": "Agua",
+  "atk": 30,
+  "hp": 470,
+  "efectos": [
+   "Mientras haya en tu campo otro monstruo con menos HP que Nautilus, tiene Provocación.",
+   "Puedes sacrificar un monstruo de Agua de costo 4 o más de tu campo para invocar a Nautilus de tu mano sin pagar mana.",
+   "Cuando otro monstruo de tu campo recibe daño, Nautilus recupera 15 % de su HP máximo. Máximo 2 veces por turno.",
+   "Una vez por turno, en tu turno, si está en tu cementerio, no tienes monstruos en tu campo y el rival tiene 2 o más, puedes devolver a tu mazo 2 monstruos de tu cementerio que no sean Nautilus para invocarlo sin pagar mana. Por cada monstruo de Agua devuelto así, devuelve una carta del campo rival a la mano de su dueño."
+  ]
+ },
+ {
+  "nombre": "Radagorn",
+  "tipo": "monstruo",
+  "costo": 9,
+  "img": "../imagenes/monstruos/radagorn.jpg",
+  "raza": "Dragón",
+  "clase": "Ancestral",
+  "elemento": "Natura",
+  "atk": 89,
+  "hp": 205,
+  "efectos": [
+   "Al final del turno rival, por cada monstruo en el campo rival, recupera 7 % de su HP máximo y gana 25 % de ATK hasta el final de tu próximo turno.",
+   "Cuando tú o un monstruo de tu campo recuperan HP, genera 1 de mana.",
+   "Cuando el rival invoca un monstruo de costo 4 o menos, Radagorn acumula 1 Semilla, máximo 5. Al inicio de tu fase de batalla las consume todas y gana 1 ataque adicional por cada una. Si consumió 2 o más este turno, el daño que cause a un monstruo también lo recibe el jugador rival.",
+   "Hasta 2 veces por turno, en tu turno, puedes enviar la carta superior de tu mazo al cementerio para acumular 1 Semilla. Si al hacerlo tiene 3 o más, puedes consumir las que quieras: gana 50 de ATK por cada una hasta el final del turno."
+  ]
+ },
+ {
+  "nombre": "Mekatronidas",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/mekatronidas.jpg",
+  "raza": "Autómata",
+  "clase": "Guerrero",
+  "elemento": "Acero",
+  "atk": 77,
+  "hp": 120,
+  "efectos": [
+   "Al ser invocado, causa 100 de daño en 5 impactos de 20, cada uno a un enemigo aleatorio (puede repetir sobre un enemigo).",
+   "Una vez por turno, cuando otro monstruo de cualquier campo es destruido, puedes devolver a Mekatronidas de tu campo a tu mano. Si lo haces, agrega una Reliquia a tu elección de tu mazo a tu mano.",
+   "Puede atacar 1 vez más por turno por cada Reliquia que tenga equipada.",
+   "Una vez por turno, en tu turno, si está en tu cementerio, puedes devolver a tu mazo 2 Reliquias de tu cementerio para recuperarlo a tu mano y generar 4 de mana."
+  ]
+ },
+ {
+  "nombre": "Magnastorm",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/magnastorm.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK, más 5 de ATK por cada monstruo en el campo rival.",
+   "Si el portador es de Fuego y hay 2 o más enemigos, puede atacar a todos a la vez. El 150 % de su ATK se reparte en partes iguales entre ellos.",
+   "Al inicio de tu fase de batalla, si el portador tiene una Maldición, puedes consumirla. Si lo haces, todos sus ataques de este turno son críticos.",
+   "Una vez por partida, si esta carta está en tu cementerio cuando uno de tus monstruos es destruido, puedes equiparla a otro monstruo de tu campo sin pagar mana. Si lo haces, generas 5 de mana."
+  ]
+ },
+ {
+  "nombre": "Squegox",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/squegox.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK. Cuando destruye a un enemigo con su ataque, generas 2 de mana. Máximo 2 veces por turno.",
+   "Cuando el portador causa daño a un enemigo con un ataque, tiene 60 % de probabilidad de aplicarle Aturdimiento.",
+   "Si el portador fuera a ser destruido, puedes destruir esta carta en su lugar. El portador se cura 30 % de su HP máximo.",
+   "Al final de tu fase de batalla, si el rival controla 2 o más monstruos con Aturdimiento, puedes robar 3 cartas y luego descartar 1. Si descartas una Reliquia o un Hechizo, destruyes un monstruo rival a tu elección."
+  ]
+ },
+ {
+  "nombre": "Frostward",
+  "tipo": "reliquia",
+  "costo": 5,
+  "img": "../imagenes/reliquias/frostward.jpg",
+  "efectos": [
+   "El portador recibe 25 % menos de daño. La primera vez que recibe un ataque en cada turno, aplica Congelación al atacante por 2 turnos.",
+   "Mientras el portador tenga menos de 50 % de su HP, sus ataques aplican Congelación al objetivo por 1 turno.",
+   "Cuando un enemigo recibe Congelación por cualquier medio, el portador se cura 15 % de su HP máximo. Máximo 2 veces por turno.",
+   "Al inicio del turno rival, el portador gana Aura de Provocación y Aura Gélida hasta el final de ese turno."
+  ]
+ },
+ {
+  "nombre": "Fuerza Nebular",
+  "tipo": "reliquia",
+  "costo": 1,
+  "img": "../imagenes/reliquias/fuerza-nebular.jpg",
+  "efectos": [
+   "El portador gana 20 % de probabilidad de golpe crítico.",
+   "Si esta carta es descartada de tu mano al cementerio, puedes equiparla a un monstruo de tu campo sin pagar mana. Si lo haces, robas 1 carta.",
+   "Cuando el portador acierta un golpe crítico, generas 2 de mana. Máximo 2 veces por turno.",
+   "Una vez por turno, cuando el portador acierta un golpe crítico, puede atacar 2 veces directamente al jugador rival con 50 % de su ATK. Estos ataques no pueden ser críticos."
+  ]
+ },
+ {
+  "nombre": "Necromantis",
+  "tipo": "hechizo",
+  "costo": 1,
+  "img": "../imagenes/hechizos/necromantis.jpg",
+  "efectos": [
+   "Roba 2 cartas y luego descarta 1.",
+   "Sacrifica 100 de tus HP para generar 3 de mana.",
+   "Equipa a un monstruo de tu campo hasta 2 Reliquias de cualquier cementerio. Al final del turno son destruidas y generas 2 de mana por cada una.",
+   "Revive en tu campo un monstruo de cualquier cementerio con 100 % de su HP. Al final del turno es destruido y recuperas HP igual al 50 % de su HP máximo, hasta 200."
+  ]
+ },
+ {
+  "nombre": "Cáliz de la Vida",
+  "tipo": "hechizo",
+  "costo": 1,
+  "img": "../imagenes/hechizos/caliz-de-la-vida.jpg",
+  "efectos": [
+   "Limpia todas las Maldiciones de un monstruo de tu campo. Por cada tipo de Maldición limpiada, todos tus monstruos se curan 20 % de su HP máximo, hasta 60 %.",
+   "Tus monstruos con menos de 50 % de su HP ganan Aura de Regeneración por 3 turnos.",
+   "Recuperas 150 HP. Luego puedes devolver 1 carta de tu mano a tu mazo, revolverlo y robar 1 carta.",
+   "Solo si tienes menos de 20 % de tus HP: roba 3 cartas. Los monstruos robados se invocan sin pagar mana y las demás cartas van al cementerio."
+  ]
+ },
+ {
+  "nombre": "Megatormenta",
+  "tipo": "hechizo",
+  "costo": 3,
+  "img": "../imagenes/hechizos/megatormenta.jpg",
+  "efectos": [
+   "Destruye hasta 2 Reliquias de cualquier campo. Generas 1 de mana por cada una.",
+   "**Desde el cementerio**, una vez por turno, en tu turno: sacrifica un monstruo de tu campo para devolver esta carta a tu mazo y revolverlo. Luego robas 1 carta y generas 2 de mana.",
+   "Disipa todas las Auras de los monstruos rivales. El rival pierde 1 de mana por cada una, hasta 3.",
+   "**Al robarla en tu turno**: puedes revelarla, pagar 2 de mana y enviarla al cementerio para destruir un monstruo rival a tu elección."
+  ]
+ },
+ {
+  "nombre": "Espíritu Yamikai",
+  "tipo": "hechizo",
+  "costo": 4,
+  "img": "../imagenes/hechizos/espiritu-yamikai.jpg",
+  "efectos": [
+   "Causa 140 de daño a un monstruo rival.",
+   "Causa 60 de daño a todos los monstruos rivales.",
+   "Invoca hasta 2 Dragones Espectrales de 50 / 90.",
+   "Causa 150 de daño al jugador rival, más 40 por cada Dragón en tu campo."
+  ]
+ }
+];
+const GENERADOS=[
+ {
+  "nombre": "Esqueleto",
+  "tipo": "monstruo",
+  "costo": 0,
+  "img": "../imagenes/generados/esqueleto.jpg",
+  "raza": "No Muerto",
+  "clase": "sin clase",
+  "elemento": "Oscuridad",
+  "atk": 25,
+  "hp": 50,
+  "efectos": [],
+  "generado": true
+ },
+ {
+  "nombre": "Dragón Espectral",
+  "tipo": "monstruo",
+  "costo": 0,
+  "img": "../imagenes/generados/dragon-espectral.jpg",
+  "raza": "Dragón",
+  "clase": "sin clase",
+  "elemento": "Agua",
+  "atk": 50,
+  "hp": 90,
+  "efectos": [],
+  "generado": true
+ }
+];
+if(typeof module!=="undefined")module.exports={CARTAS,GENERADOS};

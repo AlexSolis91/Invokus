@@ -1,0 +1,106 @@
+/* Diseño de las cartas de Invokus, compartido por las muestras */
+@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+.carta,.carta *,.mini,.mini *{box-sizing:border-box;margin:0}
+/* ---------- Carta: se dibuja a 400x690 y se escala con --e ---------- */
+.carta{--e:1;width:calc(400px*var(--e));height:calc(690px*var(--e));perspective:1400px;position:relative}
+.lienzo{width:400px;height:690px;transform-origin:0 0;transform:scale(var(--e));position:absolute}
+.inclina{position:absolute;inset:0;transform:rotateX(calc(var(--iy,0)*1deg)) rotateY(calc(var(--ix,0)*1deg));transition:transform .18s ease-out}
+.halo{position:absolute;inset:6px;border-radius:30px;background:var(--metal);filter:blur(26px);opacity:0}
+.cara{position:absolute;inset:0;clip-path:var(--fuera);background:#0b0d11;isolation:isolate;overflow:hidden}
+.arte{position:absolute;left:0;top:0;width:400px;height:400px;object-fit:cover}
+.arte-luz,.foil,.brillo{position:absolute;pointer-events:none}
+.arte-luz{inset:0 0 auto;height:400px;background:linear-gradient(#0009,#0000 22%)}
+.foil{inset:0 0 auto;height:400px;opacity:0}
+.panel{position:absolute;inset:0}
+.runas{transform-origin:200px 855px;animation:rotar 240s linear infinite}
+@keyframes rotar{to{transform:rotate(360deg)}}
+
+.nombre{position:absolute;left:84px;right:84px;top:366px;height:38px;display:grid;place-items:center;font:700 33px/1 "Almendra",serif;white-space:nowrap}
+.nombre span{background:var(--tinta);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 4px 4px}
+.linea{position:absolute;left:78px;right:78px;top:405px;text-align:center;font-size:14px;line-height:1;color:#c3c8cf;white-space:nowrap}
+.linea b{color:var(--c);font-weight:800}
+.linea i{font-style:normal;color:#626a75;margin:0 5px}
+.ico{width:29px;height:29px;overflow:visible;display:block}
+.dato{position:absolute;top:365px;width:74px;height:63px;gap:3px;padding-bottom:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1b2027}
+.dato strong,.mini .pie{font-variant-numeric:lining-nums}
+.dato strong{font:800 27px/1 "Alegreya Sans",sans-serif;color:#fff}
+.atk{left:9px;clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%);padding-right:8px}
+.hp{right:9px;clip-path:polygon(18% 0,100% 0,100% 100%,18% 100%,0 50%);padding-left:8px}
+
+.efectos{position:absolute;left:24px;right:24px;top:436px;bottom:26px;display:flex;flex-direction:column;justify-content:center;gap:.55em;font-size:var(--t,19px);line-height:1.2;list-style:none;padding:0;color:#f0ede6}
+.hechizo .efectos{left:34px;right:32px;bottom:36px}
+.efectos li{display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:start}
+.efectos svg{width:24px;height:24px;margin-top:-1px}
+.efectos em{font-style:normal;font-weight:800;color:var(--c)}
+
+.marco,.marco-osc{position:absolute;inset:0;pointer-events:none}
+.marco-osc{background:linear-gradient(135deg,#2b313a,#0d0f13 30%,#232932 55%,#0a0c0f 80%,#2b313a);clip-path:var(--banda)}
+.marco{background:var(--metal);background-size:var(--tam,100% 100%);clip-path:var(--filo)}
+
+.brillo{inset:-10%;opacity:0;background:linear-gradient(105deg,#0000 42%,#fff8 49%,#fffc 50%,#fff8 51%,#0000 58%);mix-blend-mode:soft-light;transform:translateX(-100%)}
+.chispa{position:absolute;width:var(--d);height:var(--d);background:#fff;clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);opacity:0;pointer-events:none}
+
+.insignia{position:absolute;top:-9px;width:66px;height:66px}
+.insignia svg{position:absolute;inset:0;width:100%;height:100%}
+.elem{right:-9px}
+.mana{--m:80px;position:absolute;left:-17px;top:-32px;width:var(--m);height:calc(var(--m)*1.32);filter:drop-shadow(0 0 9px #1f8bffb0)}
+.mana svg{width:100%;height:100%;overflow:visible;display:block}
+.mana strong{position:absolute;left:0;right:0;top:66%;transform:translateY(-50%);text-align:center;font:800 calc(var(--m)*.44)/1 "Alegreya Sans",sans-serif;font-variant-numeric:lining-nums;letter-spacing:-.03em;color:#fff;text-shadow:0 1px 3px #020a24}
+.fuego{transform-origin:50px 130px;animation:arder 2.6s ease-in-out infinite alternate}
+@keyframes arder{0%{transform:none}35%{transform:scaleY(1.035) skewX(1.2deg)}70%{transform:scaleY(.985) skewX(-1.4deg)}100%{transform:scaleY(1.025)}}
+
+/* ---------- Rarezas ---------- */
+.r1{--metal:var(--c);--tinta:linear-gradient(#fff,#d9dde3)}
+.r2{--metal:linear-gradient(135deg,#79838f,#fafcfe 9%,#a3adb9 20%,#fafcfe 29%,#a3adb9 40%,#79838f 50%,#fafcfe 59%,#a3adb9 70%,#fafcfe 79%,#a3adb9 90%,#79838f);--tam:560px 560px;--tinta:linear-gradient(100deg,#aab4c0,#fff 25%,#97a2af 50%,#fff 75%,#aab4c0)}
+.r3{--metal:linear-gradient(135deg,#94610f,#fff0ae 9%,#d2952a 20%,#fff0ae 29%,#d2952a 40%,#94610f 50%,#fff0ae 59%,#d2952a 70%,#fff0ae 79%,#d2952a 90%,#94610f);--tam:560px 560px;--tinta:linear-gradient(100deg,#d99a2b,#fff3bf 25%,#d1921f 50%,#fff3bf 75%,#d99a2b)}
+.r4{--metal:conic-gradient(from var(--giro),#ff5f8f,#ffc25c,#f6ff8a,#63f0a4,#5fd2ff,#9a80ff,#ff7be3,#ff5f8f);--tinta:linear-gradient(100deg,#ff9fbd,#ffe3a1 20%,#b5ffd0 40%,#a5e2ff 60%,#d3bfff 80%,#ff9fbd)}
+.r4 .marco,.r4 .halo,.r4 .borde{background:conic-gradient(from var(--giro),#ff5f8f,#ffc25c,#f6ff8a,#63f0a4,#5fd2ff,#9a80ff,#ff7be3,#ff5f8f);animation:giro 7s linear infinite}
+@keyframes giro{to{--giro:360deg}}
+.r2 .halo{opacity:.2}.r3 .halo{opacity:.42}.r4 .halo{opacity:.62}
+.r2 .marco,.r3 .marco{animation:metal 6s linear infinite}
+@keyframes metal{from{background-position:0 0}to{background-position:560px 0}}
+.r2 .nombre span,.r3 .nombre span,.r4 .nombre span{animation:tinta 5s linear infinite}
+@keyframes tinta{to{background-position:-183% 0}}
+.r2 .brillo{opacity:.75;animation:pasar 5s ease-in-out infinite}
+.r3 .brillo{opacity:1;animation:pasar 4s ease-in-out infinite}
+.r4 .brillo{opacity:1;animation:pasar 3.4s ease-in-out infinite}
+@keyframes pasar{0%,35%{transform:translateX(-75%)}85%,100%{transform:translateX(75%)}}
+.r3 .dato{background:linear-gradient(160deg,#5b3d0e,#2a1c08)}
+.r3 .linea i{color:#a87f35}
+.r3 .marco-osc{background:linear-gradient(135deg,#4a3210,#140d04 30%,#3d290d 55%,#120b03 80%,#4a3210)}
+.mini.r3 .pie{background:linear-gradient(100deg,#2a1b07,#6b4814 50%,#2a1b07)}.mini.r3 .pie small{color:#f0cf86}
+.r4 .foil{opacity:.5;mix-blend-mode:overlay;background:linear-gradient(135deg,#ff4d86 0%,#ffd15a 10%,#5cf5a0 20%,#4fc3ff 30%,#a56bff 40%,#ff4d86 50%,#ffd15a 60%,#5cf5a0 70%,#4fc3ff 80%,#a56bff 90%,#ff4d86 100%);background-size:400px 400px;animation:prisma 14s linear infinite}
+@keyframes prisma{to{background-position:-400px 0}}
+.r3 .chispa,.r4 .chispa{animation:titilar var(--v) ease-in-out var(--r) infinite}
+.r3 .chispa{background:#ffeeb0}
+@keyframes titilar{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0)}85%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+.sello .apagado{stroke:#59616c}
+.sello.on .enc{animation:encender .5s calc(var(--n)*.16s) both}
+@keyframes encender{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+.sello g{transform-box:fill-box;transform-origin:center}
+
+/* ---------- Vista del campo ---------- */
+.mini{width:138px;height:184px;position:relative;--corte:polygon(12px 0,126px 0,138px 12px,138px 172px,126px 184px,12px 184px,0 172px,0 12px)}
+.mini .halo{inset:2px;filter:blur(12px);border-radius:10px}
+.mini .borde{position:absolute;inset:0;clip-path:var(--corte);background:var(--metal);background-size:var(--tam,100% 100%)}
+.mini.r2 .borde,.mini.r3 .borde{animation:metal 6s linear infinite}
+.mini .dentro{position:absolute;inset:3px;clip-path:polygon(11px 0,121px 0,132px 11px,132px 167px,121px 178px,11px 178px,0 167px,0 11px);background:#0b0d11;isolation:isolate;overflow:hidden}
+.mini img{width:100%;height:150px;object-fit:cover;display:block}
+.mini .foil{height:150px}
+.mini .pie{position:absolute;left:0;right:0;bottom:0;height:32px;background:#10141a;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:800;font-size:19px;line-height:1}
+.mini .pie span{display:flex;align-items:baseline;gap:4px}.mini .pie .ico{width:19px;height:19px;align-self:center}
+.mini .pie.solo{justify-content:center;font:700 19px/1 "Almendra",serif}
+.mini .mana{--m:48px;left:-14px;top:-20px}.mini .fuego{animation:none}
+.rombo{position:absolute;right:9px;top:9px;width:15px;height:15px;transform:rotate(45deg);background:var(--metal);border:2px solid #0b0d11}
+.r1 .rombo{display:none}
+.mini .pie.solo{font-size:17px;white-space:nowrap;padding:0 4px}
+.mini .elem{left:auto;right:-9px;top:-9px;width:38px;height:38px}
+.dorso .mana{--m:130px;left:135px;top:252px;--metal:#000}.dorso .fuego{animation:none}.dorso .marco{background:linear-gradient(135deg,#8fd8ff,#2468b8 50%,#8fd8ff)}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.brillo{display:none}.r3 .chispa,.r4 .chispa{opacity:.7}}
+
+.mini.dorsito .borde{background:#4d8fc4}
+.mini.dorsito .mana{left:43px;top:58px;--m:52px}
+/* Carta reducida suelta: ocupa su tamaño real según --k */
+.ficha{position:relative;width:calc(138px*var(--k));height:calc(184px*var(--k));flex:none}
+.ficha>.mini{position:absolute;left:0;top:0;transform:scale(var(--k));transform-origin:0 0}
