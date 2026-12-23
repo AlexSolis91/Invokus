@@ -5,7 +5,7 @@ const COLOR={Fuego:'#ff7a3d',Agua:'#4aa8ff',Tierra:'#d9a55c',Aire:'#c4f1e4',Hiel
 const W=400,H=690;
 /* Altura del dibujo que se muestra al recortarlo (0 = borde superior, 50 = centro), para que el personaje se aprecie bien */
 /* Altura del encuadre en %, o [horizontal, vertical] */
-const FOCO={Mekatronidas:14,'Dragón Espectral':[14,100],Esqueleto:0,Arcana:0,Azekiel:8,Erenmus:0,Gamasil:10,Karonte:9,Kogarashi:4,Nagunko:2,Oceanus:8,Roruk:4,Volcanus:22,'Yagumaki el Castigo':10};
+const FOCO={Tsunagor:4,Morvenox:[50,22],Zahrakan:12,Fulgoroth:18,Rapaxia:12,Mekatronidas:14,'Dragón Espectral':[14,100],Esqueleto:0,Arcana:0,Azekiel:8,Erenmus:0,Gamasil:10,Karonte:9,Kogarashi:4,Nagunko:2,Oceanus:8,Roruk:4,Volcanus:22,'Yagumaki el Castigo':10};
 const foco=c=>{const [x,y]=[FOCO[c.nombre]??50].flat().length>1?FOCO[c.nombre]:[50,FOCO[c.nombre]??50];return `object-position:${x}% ${y}%`};
 
 /* Contorno: esquinas cortadas en monstruos, cóncavas en reliquias */
@@ -66,7 +66,7 @@ function llama(costo){const i='l'+(++uid);return `<div class="mana"><svg viewBox
 function insignia(r){const id='m'+(++uid),p=PARADAS[r];
  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${p.map((c,i)=>`<stop offset="${i/(p.length-1)}" style="stop-color:${c}"/>`).join('')}</linearGradient></defs>`+anillo(id)}
 
-const resaltar=t=>t.replace(/ %/g,'\u00a0%').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/Auras? de (?:Protección Sagrada|Escudo Sagrado|\p{Lu}\p{L}+)|Aura Gélida|Congelación|Aturdimiento|Incitar|Quemadura|Debilidad/gu,'<em>$&</em>');
+const resaltar=t=>t.replace(/ %/g,'\u00a0%').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/Auras? de (?:Protección Sagrada|Escudo Sagrado|\p{Lu}\p{L}+)|Aura (?:Gélida|Tóxica)|Congelación|Aturdimiento|Incitar|Quemadura|Debilidad|Sangrado|Confusión|Posesión|Agotamiento|Putrefacción|Silencio/gu,'<em>$&</em>');
 
 function crear(c,r){
  const t=c.tipo,el=document.createElement('article');

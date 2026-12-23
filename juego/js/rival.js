@@ -18,9 +18,11 @@ function valor(c){const d=def(c);return (esMon(c)?d.atk*.9+d.hp*.3:22+d.costo*11
 function valorM(E,m){const f=m.f,a=atk(E,m),h=hp(E,m),mx=hpMax(E,m);let v=a*(1+critico(E,m)/100)*1.1+Math.min(h,260)*.34+Math.max(0,h-260)*.15+(m.gen?0:8)+m.r*8;
  if(f.mald.Congelación)v-=a*.55+8;if(f.mald.Aturdimiento)v-=a*.45;if(f.mald.Debilidad)v-=12;if(f.mald.Quemadura)v-=mx*.05*f.mald.Quemadura.n;if(f.mald.Veneno)v-=mx*.05*f.mald.Veneno.n*.8;
  if(f.auras.Escudo)v+=14*f.auras.Escudo.n;if(f.auras.Regeneración)v+=6;if(f.auras.Protección)v+=5;if(f.auras.Sigilo)v+=12;if(f.auras.Provocación)v+=5;if(f.auras.Contraataque)v+=a*.3;
+ if(f.mald.Sangrado)v-=mx*.07;if(f.mald.Confusión)v-=a*.35+6;if(f.mald.Posesión)v-=a*.45+10;if(f.mald.Putrefacción)v-=6;if(f.mald.Silencio)v-=8+m.r*7;
+ for(const k of ['Fuego','Espinas','Tóxica','Gélida'])if(f.auras[k])v+=6;if(f.auras.Armadura)v+=f.auras.Armadura.n*.3;if(f.auras.Evasión)v+=8;if(f.auras.Asistencia)v+=a*.25;if(f.auras.Vampirismo)v+=a*.15;
  if(f.auras.Furia&&f.auras.Furia.exp<=E.num&&E.fase!=='batalla')v-=a*.25;
  for(const r of M.equipadas(E,m))v+=6+r.r*6+(r.n==='Frostward'?28:r.n==='Squegox'?12:4);
- v+=(f.huesos||0)*4+(f.semillas||0)*14;return Math.max(4,v)}
+ v+=(f.huesos||0)*4+(f.semillas||0)*14+(m.n==='Zahrakan'&&m.r>=3?(3-(f.deseos||'').length)*7:0);return Math.max(4,v)}
 function lado(E,p){const j=E.j[p];let v=0;for(const m of mons(E,p))v+=valorM(E,m);
  v+=j.hp*.32+(j.hp<300?(j.hp-300)*.35:0);v+=Math.min(j.mana,8)*7+Math.max(0,j.mana-8)*2;v+=Math.min(j.mano.length,7)*24;v-=j.veneno*22;if(j.mazo.length<4)v-=(4-j.mazo.length)*45;
  for(const c of j.tumba){if(c.r>=3&&['Yagumaki el Castigo','Magnastorm','Drakocias','Nagunko'].includes(c.n))v+=6}return v}
@@ -36,6 +38,9 @@ function responder(E,q){const p=q.j;
  switch(q.ia){
  case 'danar':{const riv=l.filter(c=>c.f&&c.f.de!==p);return ids(mejor(riv.length?riv:l,vc).slice(0,q.max))}
  case 'reliquiaRival':{const riv=l.filter(c=>c.f.de!==p);return ids(mejor(riv.length?riv:l,vc).slice(0,riv.length?q.max:q.min))}
+ case 'estallar':return ids(mejor(l,c=>{const d=hpMax(E,c)*.12*c.f.mald.Veneno.n,h=hp(E,c);return d>=h?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
+ case 'agotar':return ids(mejor(l,c=>atk(E,c)*(c.f.mald.Agotamiento||c.f.auras.Protección?.1:1)).slice(0,1));
+ case 'silenciar':{const v=c=>Object.keys(c.f.auras).length*14+(c.f.mald.Silencio?0:c.r*9+def(c).costo*3+(M.provoca(E,c)?12:0));const c=mejor(l,v)[0];return c&&v(c)>=24?[c.id]:[]}
  case 'dano140':return ids(mejor(l,c=>{const d=140*(1+(c.f.mald.Debilidad?.5:0)+(c.f.mald.Congelación?.2:0)),h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
  case 'aliado':return ids(mejor(l,c=>atk(E,c)*(1+(elem(c)==='Fuego'?.4:0))+Math.min(hp(E,c),200)*.2).slice(0,1));
  case 'herido':return ids(mejor(l,c=>hpMax(E,c)-hp(E,c)).slice(0,1));
@@ -60,7 +65,7 @@ function trasBatalla(E,p){if(E.fase!=='principal1'||E.num<3)return evaluar(E,p);
  E.fase='principal2';return evaluar(E,p)}
 /* Estimación sin copiar el duelo, para la batalla simulada */
 function rapido(E,x){const A=M.buscar(E,x.id);if(x.a==='J')return 50+atk(E,A);if(x.a==='azar')return 40;if(x.a==='todos')return 45+atk(E,A)*.6;
- const T=M.buscar(E,x.a),d=atk(E,A)*M.factor(E,A,T,false),h=hp(E,T),vt=valorM(E,T);if(T.f.auras.Escudo)return 6;
+ const T=M.buscar(E,x.a),d=atk(E,A)*M.factor(E,A,T,false),h=hp(E,T)+(T.f.auras.Armadura?T.f.auras.Armadura.n:0),vt=valorM(E,T);if(T.f.auras.Escudo)return 6;
  return (d>=h?60+vt:vt*.5*d/h+1)-(d>h*2?6:0)-(T.f.auras.Contraataque&&d<h?atk(E,T)*.4:0)}
 function decidir(E,q,{muestras=3,fuerza=1}={}){const p=E.turno,ops=q.ops,sem=(E.sem^0x5bd1e995)|0;
  if(ops.length===1)return ops[0];

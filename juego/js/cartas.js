@@ -307,6 +307,91 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Rapaxia",
+  "tipo": "monstruo",
+  "costo": 2,
+  "img": "../imagenes/monstruos/rapaxia.jpg",
+  "raza": "Ave",
+  "clase": "Asesino",
+  "elemento": "Aire",
+  "atk": 62,
+  "hp": 100,
+  "efectos": [
+   "Causa 30 % más de daño con sus ataques a los enemigos con menos de 50 % de su HP.",
+   "Una vez por turno, cuando destruye a un enemigo con su ataque, gana Aura de Sigilo por 1 turno y genera 1 de mana.",
+   "Sus ataques ignoran Provocación e Incitar. Una vez por turno, cuando otro monstruo de Aire es invocado en tu campo, Rapaxia puede atacar 1 vez más este turno.",
+   "Una vez por turno, cuando causa daño a un enemigo con un ataque, puedes arrebatarle una Reliquia a tu elección y equiparla a Rapaxia sin pagar mana. Si el enemigo no tiene Reliquias, robas 1 carta."
+  ]
+ },
+ {
+  "nombre": "Fulgoroth",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/fulgoroth.jpg",
+  "raza": "Humano",
+  "clase": "Mago",
+  "elemento": "Rayo",
+  "atk": 63,
+  "hp": 160,
+  "efectos": [
+   "Al ser invocado, aplica Confusión por 1 turno al enemigo con más ATK.",
+   "Cuando activas un Hechizo, aplica Agotamiento por 2 turnos a un enemigo a tu elección. Máximo 2 veces por turno.",
+   "Cuando causa daño a un enemigo con un ataque, un rayo salta a hasta 2 enemigos más al azar y les causa 50 % de ese daño.",
+   "Una vez por turno, al inicio de tu fase de batalla, puedes pagar 2 de mana y elegir un enemigo: disipa todas sus Auras y le aplica Silencio por 1 turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Zahrakan",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/zahrakan.jpg",
+  "raza": "Genio",
+  "clase": "Guerrero",
+  "elemento": "Aire",
+  "atk": 70,
+  "hp": 190,
+  "efectos": [
+   "Al ser invocado, gana Aura de Evasión por 2 turnos.",
+   "Cuando un monstruo de tu campo esquiva un golpe, el atacante recibe daño igual al 50 % del ATK de Zahrakan. Máximo 2 veces por turno.",
+   "Su primer ataque de cada turno ignora Evasión, Escudo Sagrado y Armadura. Si destruye al enemigo, el daño sobrante lo recibe el jugador rival.",
+   "Una vez por turno, en tu turno, concede 1 Deseo; cada uno solo una vez mientras esté en el campo. **Fortuna**: robas 2 cartas. **Poder**: un aliado gana Aura de Furia y Aura de Vampirismo por 2 turnos. **Vida**: un aliado gana Aura de Vitalidad de 40 % y Aura de Evasión por 2 turnos."
+  ]
+ },
+ {
+  "nombre": "Morvenox",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/morvenox.jpg",
+  "raza": "Dragón",
+  "clase": "Segador",
+  "elemento": "Veneno",
+  "atk": 53,
+  "hp": 200,
+  "efectos": [
+   "Al ser invocado, aplica 2 Venenos a todos los enemigos.",
+   "Al final de tu turno, gana Aura Tóxica hasta el final del turno rival y aplica Putrefacción por 1 turno a los enemigos con 3 Venenos o más.",
+   "Sus ataques causan 15 % más de daño por cada Veneno del objetivo. Cuando destruye a un enemigo con su ataque, los Venenos de ese enemigo pasan a otro enemigo aleatorio.",
+   "Una vez por turno, en tu turno, puedes consumir todos los Venenos de un enemigo: pierde 12 % de su HP máximo por cada uno. Si es destruido, los demás enemigos y el jugador rival reciben 1 Veneno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Tsunagor",
+  "tipo": "monstruo",
+  "costo": 10,
+  "img": "../imagenes/monstruos/tsunagor.jpg",
+  "raza": "Kaiju",
+  "clase": "Berserker",
+  "elemento": "Agua",
+  "atk": 100,
+  "hp": 270,
+  "efectos": [
+   "No puede recibir Maldiciones de Control.",
+   "Al final de tu turno, gana Aura de Armadura equivalente al 25 % de su HP máximo hasta el final del turno rival.",
+   "Cuando destruye a un enemigo con su ataque, puede atacar 1 vez más este turno. Máximo 2 veces por turno.",
+   "Al ser invocado, si pagaste su costo completo, devuelve a la mano de su dueño todos los monstruos rivales de costo 4 o menos y causa 100 de daño a los demás."
+  ]
+ },
+ {
   "nombre": "Magnastorm",
   "tipo": "reliquia",
   "costo": 2,
