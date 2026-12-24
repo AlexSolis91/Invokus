@@ -732,6 +732,91 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Castor el Nórdico",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/castor-el-nordico.jpg",
+  "raza": "Humano",
+  "clase": "Guerrero",
+  "elemento": "Tierra",
+  "atk": 58,
+  "hp": 155,
+  "efectos": [
+   "Gana 10 de ATK por cada monstruo en ambos campos.",
+   "Cuando destruye a un enemigo con su ataque, recupera 20 % de su HP máximo.",
+   "Grito de guerra: al ser invocado, tus demás monstruos ganan Aura de Furia hasta el final del turno.",
+   "Si hay 5 monstruos o más en ambos campos, ataca 1 vez más por turno y sus ataques aplican Aturdimiento."
+  ]
+ },
+ {
+  "nombre": "Hrimgar",
+  "tipo": "monstruo",
+  "costo": 2,
+  "img": "../imagenes/monstruos/hrimgar.jpg",
+  "raza": "Humano",
+  "clase": "Guerrero",
+  "elemento": "Hielo",
+  "atk": 62,
+  "hp": 100,
+  "efectos": [
+   "Al ser destruido y enviado al cementerio, aplica Congelación a hasta 2 enemigos al azar por 2 turnos.",
+   "Los enemigos que congela al ser destruido también reciben 40 de daño.",
+   "Cuando causa daño a un enemigo con un ataque, tiene 50 % de probabilidad de aplicarle Congelación por 1 turno.",
+   "Una vez por duelo, al inicio de tu turno, si está en tu cementerio y un enemigo tiene Congelación, puedes invocarlo sin pagar mana con 50 % de su HP."
+  ]
+ },
+ {
+  "nombre": "Magmarius",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/magmarius.jpg",
+  "raza": "Demonio",
+  "clase": "Berserker",
+  "elemento": "Fuego",
+  "atk": 76,
+  "hp": 205,
+  "efectos": [
+   "Cuando un aliado es destruido y enviado al cementerio, puedes revelar esta carta en tu mano e invocarla sin pagar mana. Si es invocada de esta forma, aplica Quemadura a todos los enemigos por 3 turnos.",
+   "Mientras esté en el campo, los enemigos con Quemadura no pueden recuperar HP.",
+   "Cuando destruye a un enemigo con su ataque, causa 60 de daño a los demás enemigos con Quemadura.",
+   "Al final de tu turno, la Quemadura de cada enemigo causa su daño una vez más, y Magmarius recupera 10 % de su HP máximo por cada uno."
+  ]
+ },
+ {
+  "nombre": "Musgarok",
+  "tipo": "monstruo",
+  "costo": 1,
+  "img": "../imagenes/monstruos/musgarok.jpg",
+  "raza": "Gólem",
+  "clase": "Guardián",
+  "elemento": "Natura",
+  "atk": 18,
+  "hp": 285,
+  "efectos": [
+   "Al ser invocado, aplica Aura de Armadura del 30 % al aliado con menos HP en el campo.",
+   "Al final de tu turno, gana Aura de Provocación hasta el final del turno rival.",
+   "Mientras tenga Aura de Provocación, recibe 25 % menos de daño.",
+   "Al final de tu turno, todos tus monstruos ganan Aura de Armadura del 20 % hasta el final del turno rival."
+  ]
+ },
+ {
+  "nombre": "Selendur",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/selendur.jpg",
+  "raza": "Humano",
+  "clase": "Mago",
+  "elemento": "Luz",
+  "atk": 56,
+  "hp": 168,
+  "efectos": [
+   "Al final de tu turno, si Selendur atacó en este turno, generas 2 de mana.",
+   "Una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Agotamiento por 2 turnos.",
+   "Al final de tu turno, tu monstruo con menor porcentaje de HP recupera 20 % de su HP máximo y limpias 1 de sus Maldiciones.",
+   "Una vez por turno, en tu turno, puedes pagar 2 de mana para aplicar Confusión por 1 turno a un enemigo y dar Aura de Escudo Sagrado a un aliado."
+  ]
+ },
+ {
   "nombre": "Magnastorm",
   "tipo": "reliquia",
   "costo": 2,
@@ -960,6 +1045,42 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Valkirius",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/valkirius.jpg",
+  "efectos": [
+   "El portador gana 20 % de ATK por cada monstruo del enemigo, pero al final del turno pierde 15 de HP.",
+   "Cuando el portador destruye a un enemigo con su ataque, recupera 40 HP.",
+   "Runas de sangre: al final de tu turno, cada enemigo recibe 30 de daño.",
+   "Al inicio de tu fase de batalla, si hay 3 enemigos o más, el portador ataca 1 vez más en este turno y sus ataques causan 25 % más de daño."
+  ]
+ },
+ {
+  "nombre": "Egidion",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/egidion.jpg",
+  "efectos": [
+   "1 vez por turno, el portador no recibe daño del primer ataque. Si el portador es destruido, devuelve esta carta a tu mazo y barájalo.",
+   "Cuando Egidion evita el daño de un ataque, el atacante recibe 40 de daño.",
+   "Cuando Egidion evita el daño de un ataque enemigo, aplica Aturdimiento al atacante hasta el final de su próximo turno.",
+   "Tres escudos: al final de tu turno, hasta 2 de tus demás monstruos, a tu elección, ganan Aura de Escudo Sagrado hasta el final del turno rival."
+  ]
+ },
+ {
+  "nombre": "Zodiarys",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/zodiarys.jpg",
+  "efectos": [
+   "Al inicio del turno del rival, el portador puede ganar Aura de Contraataque o Aura de Sigilo (solo 1 de las dos).",
+   "Si eliges Contraataque, el portador recibe 25 % menos de daño en ese turno. Si eliges Sigilo, recupera 15 % de su HP máximo.",
+   "Al inicio de tu turno, generas 1 de mana y el portador gana 15 de ATK hasta el final del turno.",
+   "Alineación: otro de tus monstruos, a tu elección, también puede ganar una de las dos Auras, con el beneficio de la Rara. El Contraataque que da Zodiarys causa 50 % más de daño."
+  ]
+ },
+ {
   "nombre": "Necromantis",
   "tipo": "hechizo",
   "costo": 1,
@@ -1053,6 +1174,30 @@ const CARTAS=[
    "Causa 150 de daño a todos los enemigos. Por cada uno que destruya, el jugador rival recibe 50 de daño.",
    "Destruye un monstruo de tu campo. Si lo haces, causa a todos los enemigos daño igual al HP máximo que tenía.",
    "Elige un enemigo: el jugador rival recibe daño directo igual al HP actual de ese monstruo, hasta 500."
+  ]
+ },
+ {
+  "nombre": "Oráculo del Destino",
+  "tipo": "hechizo",
+  "costo": 1,
+  "img": "../imagenes/hechizos/oraculo-del-destino.jpg",
+  "efectos": [
+   "Regresa 3 cartas de tu cementerio a tu mazo y luego barájalo y roba 1 carta.",
+   "Mira las 5 primeras cartas de tu mazo, agrega 1 a tu mano y baraja las demás en tu mazo.",
+   "Roba 3 cartas y luego descarta 1.",
+   "Busca 1 carta en tu mazo y agrégala a tu mano. En este turno cuesta 2 de mana menos. Luego baraja tu mazo."
+  ]
+ },
+ {
+  "nombre": "Mega Descarga",
+  "tipo": "hechizo",
+  "costo": 3,
+  "img": "../imagenes/hechizos/mega-descarga.jpg",
+  "efectos": [
+   "Destruye el monstruo del campo del rival con menos ATK.",
+   "Causa 160 de daño al enemigo con más ATK y le aplica Aturdimiento.",
+   "Causa 90 de daño a todos los enemigos y les aplica Aturdimiento.",
+   "Destruye los 2 enemigos con menos ATK. El jugador rival recibe 50 de daño por cada uno destruido."
   ]
  }
 ];

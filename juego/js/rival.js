@@ -22,8 +22,8 @@ function valorM(E,m){const f=m.f,a=atk(E,m),h=hp(E,m),mx=hpMax(E,m);let v=a*(1+c
  for(const k of ['Fuego','Espinas','Tóxica','Gélida'])if(f.auras[k])v+=6;if(f.auras.Armadura)v+=f.auras.Armadura.n*.3;if(f.auras.Evasión)v+=8;if(f.auras.Asistencia)v+=a*.25;if(f.auras.Vampirismo)v+=a*.15;
  if(f.auras.Furia&&f.auras.Furia.exp<=E.num&&E.fase!=='batalla')v-=a*.25;
  if(f.tinieblas)v-=f.tinieblas.n*(E.fase==='principal2'?.5:.8);
- for(const r of M.equipadas(E,m))v+=6+r.r*6+(r.n==='Frostward'?28:['Squegox','Malakrath','Verdanix'].includes(r.n)?12:r.n==='Zafragor'?r.f.cristales*3*(r.r>=2?1.6:1):['Chronaris','Lumenario','Grimnox','Astramor','Solferis'].includes(r.n)?14:4);
- v+=(f.huesos||0)*4+(f.semillas||0)*14+(f.estrellas||0)*7+(M.intocable(E,m)?12:0)+(m.n==='Vanargand'?(f.cadenas||0)*(m.r>=3?6:2):0)+(m.n==='Zahrakan'&&m.r>=3?(3-(f.deseos||'').length)*7:0);return Math.max(4,v)}
+ for(const r of M.equipadas(E,m))v+=6+r.r*6+(r.n==='Frostward'?28:r.n==='Egidion'?22:['Squegox','Malakrath','Verdanix'].includes(r.n)?12:r.n==='Zafragor'?r.f.cristales*3*(r.r>=2?1.6:1):['Chronaris','Lumenario','Grimnox','Astramor','Solferis','Zodiarys'].includes(r.n)?14:4);
+ v+=(f.huesos||0)*4+(f.semillas||0)*14+(f.estrellas||0)*7+(M.intocable(E,m)?12:0)+(m.n==='Selendur'&&f.ataques>0&&f.de===E.turno&&E.fase!=='final'?12:0)+(m.n==='Vanargand'?(f.cadenas||0)*(m.r>=3?6:2):0)+(m.n==='Zahrakan'&&m.r>=3?(3-(f.deseos||'').length)*7:0);return Math.max(4,v)}
 function lado(E,p){const j=E.j[p];let v=0;for(const m of mons(E,p))v+=valorM(E,m);
  v+=j.hp*.32+(j.hp<300?(j.hp-300)*.35:0);v+=Math.min(j.mana,8)*7+Math.max(0,j.mana-8)*2;v+=Math.min(j.mano.length,7)*24;v-=j.veneno*22;if(j.mazo.length<4)v-=(4-j.mazo.length)*45;
  for(const c of j.tumba){if(E.partida[c.id+':cruzada']===1)v+=valor(c)*.6;if(c.r>=3&&['Yagumaki el Castigo','Magnastorm','Drakocias','Nagunko'].includes(c.n))v+=6}return v}
@@ -53,6 +53,8 @@ function responder(E,q){const p=q.j;
  case 'ejercito':return ids(mejor(l,valor).slice(0,q.max).sort((a,b)=>(a.n==='Karonte')-(b.n==='Karonte')));
  case 'brasa':{const d=Math.max(0,...M.tiene(E,p,'Cinerath',1).map(c=>atk(E,c)))*.5;return ids(mejor(l,c=>hp(E,c)<=d?500+valorM(E,c):valorM(E,c)*d/hp(E,c)).slice(0,1))}
  case 'cenizas':return ids(l.slice(0,q.max));
+ case 'cubrir':return ids(mejor(l,c=>valorM(E,c)*(c.f.auras.Escudo?.3:1)).slice(0,q.max));
+ case 'jugar':return ids(mejor(l,jugable).slice(0,1));
  case 'manada':return ids(mejor(l,c=>atk(E,c)).slice(0,q.max));
  case 'ofrenda':{let b=l,bv=1e9;for(let k=1;k<1<<l.length;k++){const s=l.filter((_,i)=>k>>i&1);if(s.length<2||s.reduce((a,c)=>a+def(c).costo,0)<q.suma)continue;const v=s.reduce((a,c)=>a+20+jugable(c),0);if(v<bv){bv=v;b=s}}return ids(b)}
  case 'solar':return ids(mejor(l,c=>{const d=elem(c)==='Oscuridad'||M.noMuerto(c)?180:90,h=hp(E,c);return d>=h?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
