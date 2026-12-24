@@ -2,7 +2,7 @@
 const RAREZAS=['Común','Rara','Dorada','Secreta'];
 const COLOR={Fuego:'#ff7a3d',Agua:'#4aa8ff',Tierra:'#d9a55c',Aire:'#c4f1e4',Hielo:'#86dcff',Natura:'#4fd273',Veneno:'#c6e82f',Acero:'#b7c3d3',Rayo:'#ffe14a',Luz:'#fff2b8',Oscuridad:'#9a7dff',reliquia:'#4fe0bd',hechizo:'#e07bff'};
 [...CARTAS,...GENERADOS].forEach(c=>c.color=COLOR[c.elemento||c.tipo]);
-const W=400,H=690;
+const W=400,H=560;
 /* Altura del dibujo que se muestra al recortarlo (0 = borde superior, 50 = centro), para que el personaje se aprecie bien */
 /* Altura del encuadre en %, o [horizontal, vertical] */
 const FOCO={Dracodarkness:[30,100,42],'Tectodón':[60,62],Obsidrax:[50,12],Aldebrand:[50,4],Hirkanor:[62,18],Sylvaron:[50,10],Ventharis:[60,12],Astraeon:[70,6],Noctharion:[50,6],Ossarkan:[58,8],'Grand Pretorius':[45,12],'Bola de Fuego':88,Cinerath:10,Cernaris:10,'Pacto de Sangre y Muerte':34,Vanargand:25,Xenodactyl:55,Arkael:12,Petrauro:14,Ascuara:4,'Ignadón':8,Akravex:46,Tsunagor:4,Morvenox:[50,22],Zahrakan:12,Fulgoroth:18,Rapaxia:12,Mekatronidas:14,'Dragón Espectral':[14,100],Esqueleto:0,Arcana:0,Azekiel:8,Erenmus:0,Gamasil:10,Karonte:9,Kogarashi:4,Nagunko:2,Oceanus:8,Roruk:4,Volcanus:22,'Yagumaki el Castigo':10};
@@ -20,7 +20,7 @@ function contorno(tipo,i){
   return `M${c} ${i}H${W-c}L${W-i} ${c}V${H-c}L${W-c} ${H-i}H${c}L${i} ${H-c}V${c}Z`}
 const aro=(t,a,b)=>contorno(t,a)+contorno(t,b);
 
-const TONO=['var(--c)','#e4ebf2','#ffcf5a','url(#iris)'];
+const TONO=['#fff','#a9d4ff','#ffcf5a','url(#iris)'];
 const GLIFO=['M12 6V18','M12 6L17.4 15.4H6.6Z','M12 5.6L18.4 12L12 18.4L5.6 12Z','M12 4.6L14 10L19.4 12L14 14L12 19.4L10 14L4.6 12L10 10Z'];
 const sello=n=>`<circle cx="12" cy="12" r="10"/><path d="${GLIFO[n]}"/>`;
 const iris='<defs><linearGradient id="iris" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7ba6"/><stop offset=".35" stop-color="#ffe07a"/><stop offset=".65" stop-color="#6df0b0"/><stop offset="1" stop-color="#8fa8ff"/></linearGradient></defs>';
@@ -46,7 +46,7 @@ const ICONO={
  reliquia:'<path d="M33 17L46 24V37L33 50L20 37V24Z M33 25L39 32L33 41L27 32Z"/>'};
 const anillo=(id)=>`<circle cx="33" cy="33" r="29" fill="#0d1015" stroke="url(#${id})" stroke-width="3"/><circle cx="33" cy="33" r="23.5" fill="#1a1f27" stroke="var(--c)" stroke-opacity=".55"/>`+
  Array.from({length:12},(_,k)=>`<path transform="rotate(${k*30} 33 33)" d="M33 6.5V9" stroke="var(--c)" stroke-width="1.6"/>`).join('');
-const PARADAS=[['var(--c)','var(--c)'],['#fff','#7d8794'],['#fff0b5','#b0781a'],['#ff7ba6','#ffe07a','#6df0b0','#8fa8ff']];
+const PARADAS=[['#fff','#fff'],['#f4faff','#5f7796'],['#fff0b5','#b0781a'],['#ff7ba6','#ffe07a','#6df0b0','#8fa8ff']];
 const ESPADA='<svg class="ico" viewBox="0 0 24 24" role="img" aria-label="ATK"><g transform="rotate(45 12 12)" stroke="#150a04" stroke-width="1.1" stroke-linejoin="round"><path d="M12 -2.5L15 2V15H9V2Z" fill="#f4f7fb"/><path d="M12 -2.5L15 2V15H12Z" fill="#a9b6c6" stroke="none"/><path d="M5.5 14.5L18.5 14.5L17.3 17.6H6.7Z" fill="#ff9d3c"/><path d="M10.6 17.6H13.4V22.5H10.6Z" fill="#b8561c"/><circle cx="12" cy="24" r="2" fill="#ff9d3c"/></g></svg>';
 const CORAZON='<svg class="ico" viewBox="0 0 24 24" role="img" aria-label="HP"><path d="M12 22C4.5 16 1.5 12.4 1.5 8A5.6 5.6 0 0 1 12 5.4A5.6 5.6 0 0 1 22.5 8C22.5 12.4 19.500 16 12 22Z" fill="#f23a4e" stroke="#2a0409" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 22C19.500 16 22.500 12.400 22.500 8A5.600 5.600 0 0 0 18 2.700C20 9 17 16 12 22Z" fill="#a8142c"/><path d="M4.600 8.200A3 3 0 0 1 7.400 5.200" fill="none" stroke="#ffc2c9" stroke-width="1.800" stroke-linecap="round"/></svg>';
 let uid=0;
@@ -75,15 +75,15 @@ function crear(c,r){
  el.setAttribute('aria-label',`${c.nombre}, ${RAREZAS[r]}`);
  el.style.setProperty('--fuera',`path("${contorno(t,0)}")`);
  el.style.setProperty('--banda',`path(evenodd,"${aro(t,0,11)}")`);
- const g=r?4.5:2;
- el.style.setProperty('--filo',`path(evenodd,"${aro(t,0,r?3.5:1.5)}${aro(t,11-g,11)}")`);
+ const g=r?4.5:3;
+ el.style.setProperty('--filo',`path(evenodd,"${aro(t,0,r?3.5:3)}${aro(t,11-g,11)}")`);
  const x=[131,177,223,269],y=v=>855-Math.sqrt(520*520-(v-200)**2);
  const sellos=x.map((v,n)=>`<g class="sello ${n<=r?'on':''}" style="--n:${n}" transform="translate(${v-16} ${y(v)-16}) scale(1.333)"><circle cx="12" cy="12" r="12" fill="#0b0d11"/><g class="apagado" fill="none" stroke-width="1.3">${sello(n)}</g>${n<=r?`<g class="enc" fill="none" stroke="${TONO[n]}" stroke-width="2" style="filter:drop-shadow(0 0 3px ${n===3?'#fff':TONO[n]})">${sello(n)}</g>`:''}</g>`).join('');
  let ch='';for(let k=0;k<(r===3?22:r===2?14:0);k++)ch+=`<i class="chispa" style="left:${4+Math.random()*90}%;top:${3+Math.random()*(k%4?46:92)}%;--d:${8+Math.random()*13}px;--v:${2.4+Math.random()*3}s;--r:${-Math.random()*5}s"></i>`;
  el.innerHTML=`<div class="lienzo"><div class="inclina"><div class="halo"></div>
  <div class="cara">
   <img class="arte" src="${c.img}" style="${foco(c)}" alt=""><div class="arte-luz"></div><div class="foil"></div>
-  <svg class="panel" viewBox="0 0 400 690">${iris}
+  <div class="hoja"><svg class="panel" viewBox="0 0 400 860">${iris}
    ${r===2?ORO_BANDA:`<circle cx="200" cy="855" r="520" fill="#10141a"/><circle cx="200" cy="855" r="520" fill="var(--c)" fill-opacity=".05"/>`}
    <circle cx="200" cy="855" r="520" fill="none" stroke="${r===2?"#fff0b5":"var(--c)"}" stroke-width="2"/>
    ${r===2?ORO_FONDO:`<circle cx="200" cy="855" r="491" fill="#0c0f14" stroke="var(--c)" stroke-opacity=".4"/>`}
@@ -93,21 +93,31 @@ function crear(c,r){
   <div class="nombre"><span>${c.nombre}</span></div>
   <div class="linea">${t==='monstruo'?`<b>${c.elemento}</b><i>/</i>${c.raza}<i>/</i>${c.clase==='sin clase'?'Invocación':c.clase}`:t==='hechizo'?`<b>Hechizo</b>${c.efectos.slice(0,r+1).filter(e=>!e.startsWith('**')).length>1?'<i>/</i>Elige 1 efecto':''}`:'<b>Reliquia</b>'}</div>
   ${t==='monstruo'?`<div class="dato atk">${ESPADA}<strong>${c.atk}</strong></div><div class="dato hp">${CORAZON}<strong>${c.hp}</strong></div>`:''}
-  <ul class="efectos">${c.efectos.slice(0,r+1).map((e,n)=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="${TONO[n]}" stroke-width="1.8" role="img" aria-label="${RAREZAS[n]}">${sello(n)}</svg><span>${resaltar(e)}</span></li>`).join('')}</ul>
+  <ul class="efectos">${c.efectos.slice(0,r+1).map((e,n)=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="${TONO[n]}" stroke-width="1.8" role="img" aria-label="${RAREZAS[n]}">${sello(n)}</svg><span>${resaltar(e)}</span></li>`).join('')}</ul></div>
+  <button type="button" class="ver-ef" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L12 8L19 15"/></svg><span>Ver efectos</span></button>
   <div class="marco-osc"></div><div class="marco"></div><div class="brillo"></div>${ch}
  </div>
  ${llama(c.costo)}
  <div class="insignia elem"><svg viewBox="0 0 66 66">${insignia(r)}<g fill="none" stroke="var(--c)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONO[c.elemento||t]}</g></svg></div>
  </div></div>`;
+ el.querySelector('.ver-ef').addEventListener('click',e=>{e.stopPropagation();abrir(el)});
  el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();
   el.style.setProperty('--ix',((e.clientX-b.left)/b.width-.5)*18);el.style.setProperty('--iy',-((e.clientY-b.top)/b.height-.5)*14)});
  el.addEventListener('pointerleave',()=>{el.style.setProperty('--ix',0);el.style.setProperty('--iy',0)});
  return el}
 
+/* Sube o baja la hoja con el nombre para mostrar u ocultar los efectos */
+function abrir(el,si=!el.classList.contains('abierta')){el.classList.toggle('abierta',si);el.dispatchEvent(new CustomEvent('hoja',{bubbles:true,detail:si}));const b=el.querySelector('.ver-ef');b.setAttribute('aria-expanded',si);b.querySelector('span').textContent=si?'Ocultar efectos':'Ver efectos'}
+
+/* Carta sin hoja de efectos, para revelar o elegir */
+function fija(c,r){const k=crear(c,r);k.classList.add('fija');k.querySelector('.efectos').remove();k.querySelector('.ver-ef').remove();return k}
+
 /* Ajusta la letra para que nombre y efectos siempre quepan */
 function ajustar(el){
  const u=el.querySelector('.efectos');let f=20;
- do{u.style.setProperty('--t',f+'px');f-=.25}while(f>10&&[...u.children].reduce((s,l)=>s+l.offsetHeight,0)+(u.children.length-1)*f*.55>u.clientHeight);
+ if(u){do{u.style.setProperty('--t',f+'px');f-=.25}while(f>10&&[...u.children].reduce((s,l)=>s+l.offsetHeight,0)+(u.children.length-1)*f*.55>u.clientHeight);
+ /* La hoja sube solo lo que ocupan los efectos */
+ el.style.setProperty('--sube',Math.max(-284,496-438-[...u.children].reduce((s,l)=>s+l.offsetHeight,0)-(u.children.length-1)*(f+.25)*.55)+'px')}
  const n=el.querySelector('.nombre'),s=n.firstChild;let z=33;while(s.offsetWidth>n.clientWidth&&z>16)n.style.fontSize=--z+'px'}
 
 /* Formato reducido: dibujo, costo, elemento y valores */
@@ -118,7 +128,7 @@ function mini(c,r){const d=document.createElement('div');d.className='mini r'+(r
 function reverso(){const e=document.createElement('div');e.className='carta dorso';e.style.setProperty('--c','#4db4ff');
  e.style.setProperty('--fuera',`path("${contorno('monstruo',0)}")`);e.style.setProperty('--filo',`path(evenodd,"${aro('monstruo',0,6)}${aro('monstruo',18,22)}")`);
  const runas=Array.from({length:24},(_,k)=>`<path transform="rotate(${k*15} 200 345) translate(200 209) scale(1.500)" d="${RUNAS[(k*5)%RUNAS.length]}"/>`).join('');
- e.innerHTML=`<div class="lienzo"><div class="cara"><svg viewBox="0 0 400 690" width="400" height="690"><defs><radialGradient id="dor"><stop stop-color="#17467c"/><stop offset=".55" stop-color="#0c1c38"/><stop offset="1" stop-color="#070b16"/></radialGradient></defs><rect width="400" height="690" fill="url(#dor)"/><g fill="none" stroke="#5fc3ff" stroke-width="4"><circle cx="200" cy="345" r="156"/><circle cx="200" cy="345" r="116"/><path d="M200 229L300 403H100ZM200 461L100 287H300Z" stroke-opacity=".55" stroke-width="3"/><g stroke-width="2.500">${runas}</g><path d="M200 60V150M200 540V630M60 120L110 200M340 120L290 200M60 570L110 490M340 570L290 490" stroke-opacity=".4" stroke-width="3"/></g></svg><div class="marco"></div></div><div class="mana">${llama('').replace(/^<div class="mana">|<strong>.*$/g,'')}</div></div>`;return e}
+ e.innerHTML=`<div class="lienzo"><div class="cara"><svg viewBox="0 65 400 560" width="400" height="560"><defs><radialGradient id="dor"><stop stop-color="#17467c"/><stop offset=".55" stop-color="#0c1c38"/><stop offset="1" stop-color="#070b16"/></radialGradient></defs><rect width="400" height="690" fill="url(#dor)"/><g fill="none" stroke="#5fc3ff" stroke-width="4"><circle cx="200" cy="345" r="156"/><circle cx="200" cy="345" r="116"/><path d="M200 229L300 403H100ZM200 461L100 287H300Z" stroke-opacity=".55" stroke-width="3"/><g stroke-width="2.500">${runas}</g><path d="M200 60V150M200 540V630M60 120L110 200M340 120L290 200M60 570L110 490M340 570L290 490" stroke-opacity=".4" stroke-width="3"/></g></svg><div class="marco"></div></div><div class="mana">${llama('').replace(/^<div class="mana">|<strong>.*$/g,'')}</div></div>`;return e}
 
 /* Reverso con las medidas del formato reducido */
 function miniReverso(){const e=document.createElement('div');e.className='mini dorsito';

@@ -780,6 +780,186 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Zafragor",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/zafragor.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK. Al equiparse, Zafragor gana 1 Cristal, y otro cada vez que el portador causa daño a un enemigo con un ataque, hasta 5. Cada Cristal da 5 de ATK más.",
+   "Garra rompeauras: una vez por turno, antes de que el portador ataque a un enemigo, le quita 1 Aura a tu elección.",
+   "Agarre glacial: una vez por turno, en tu turno, puedes consumir 3 Cristales para causar 100 de daño a un enemigo y aplicarle Congelación por 2 turnos.",
+   "Con 5 Cristales, el portador ataca 1 vez más por turno. Si el portador es destruido, puedes equipar Zafragor a otro monstruo de tu campo sin pagar mana, con todos sus Cristales."
+  ]
+ },
+ {
+  "nombre": "Malakrath",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/malakrath.jpg",
+  "efectos": [
+   "El portador gana 30 de ATK. Al final de tu turno, pierde 10 % de su HP máximo, sin bajar de 1 HP.",
+   "Una vez por turno, cuando el portador causa daño a un enemigo con un ataque, le aplica Putrefacción por 2 turnos. El portador causa 20 % más de daño a los enemigos con Putrefacción.",
+   "Festín: cuando el portador destruye a un enemigo con su ataque, recupera 30 % de su HP máximo y el jugador rival pierde HP igual al 30 % del HP máximo del monstruo destruido.",
+   "Ojo del tirano: una vez por turno, en tu turno, puedes pagar 2 de mana para aplicar Posesión a un enemigo. En su próximo turno, atacará a uno de sus propios aliados."
+  ]
+ },
+ {
+  "nombre": "Verdanix",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/verdanix.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK. Cuando causa daño a un enemigo con un ataque, tú recuperas 30 HP y tu monstruo con menor porcentaje de HP recupera 10 % de su HP máximo. Máximo 2 veces por turno.",
+   "Al final de tu turno, el portador gana Aura de Evasión hasta el final del turno rival. Si es de Natura o Aire, otro aliado al azar también la gana.",
+   "Savia: en tu turno, cuando uno de tus monstruos recupera HP, generas 1 de mana. Máximo 2 veces por turno.",
+   "Danza de hojas: una vez por turno, después de que el portador ataque, lanza 3 hojas a enemigos al azar con 30 % de su ATK cada una. Si el portador es de Natura, lanza 5. Sin enemigos, van al jugador rival."
+  ]
+ },
+ {
+  "nombre": "Magmaryx",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/magmaryx.jpg",
+  "efectos": [
+   "El portador gana 15 de ATK. Cuando causa daño a un enemigo con un ataque, le aplica Quemadura por 2 turnos.",
+   "Los ataques del portador causan 25 % más de daño a los enemigos con Quemadura.",
+   "Latigazo: una vez por turno, cuando el portador causa daño a un enemigo con un ataque, otros 2 enemigos al azar reciben 50 % de ese daño y Quemadura por 2 turnos.",
+   "Erupción: una vez por turno, en tu turno, puedes pagar 2 de mana. Cada enemigo con Quemadura recibe daño igual al 25 % de su HP máximo y el jugador rival recibe 40 por cada uno."
+  ]
+ },
+ {
+  "nombre": "Voltaryon",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/voltaryon.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK y 15 % de probabilidad de golpe crítico.",
+   "Cuando el portador daña a un enemigo con un golpe crítico, el disco rebota: otro enemigo al azar recibe 60 % de ese daño. Si no hay otro, lo recibe el jugador rival. Máximo 2 veces por turno.",
+   "Una vez por turno, en tu turno, cuando el portador hace un golpe crítico, robas 1 carta.",
+   "El primer ataque del portador en cada uno de tus turnos es un golpe crítico seguro. Si daña a un enemigo, le aplica Aturdimiento."
+  ]
+ },
+ {
+  "nombre": "Umbrakar",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/umbrakar.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK. Una vez por turno, cuando causa daño a un enemigo con un ataque, le robas 1 de mana al rival.",
+   "Una vez por turno, cuando el portador causa daño a un enemigo con un ataque, le aplica Silencio por 1 turno.",
+   "Una vez por turno, cuando el portador destruye a un enemigo con su ataque, el rival descarta 1 carta al azar.",
+   "Tajo del vacío: una vez por turno, su ataque a un enemigo ignora Evasión, Escudo Sagrado y Armadura, y si lo destruye, el daño sobrante lo recibe el jugador rival."
+  ]
+ },
+ {
+  "nombre": "Hemorrath",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/hemorrath.jpg",
+  "efectos": [
+   "El portador gana 15 de ATK. Cuando causa daño a un enemigo con un ataque, le aplica Sangrado por 2 turnos.",
+   "Cuando el portador causa daño a un enemigo con un ataque, el portador y tú recuperan HP igual al 20 % de ese daño.",
+   "El portador gana 5 de ATK más por cada monstruo en ambos cementerios, hasta 50.",
+   "Ejecución: una vez por turno, si el ataque del portador deja a un enemigo con 30 % de su HP máximo o menos, lo destruye."
+  ]
+ },
+ {
+  "nombre": "Solferis",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/solferis.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK. Al final de tu turno, gana Aura de Fuego hasta el final del turno rival.",
+   "Al final de tu turno, el portador recupera 15 % de su HP máximo y limpias 1 de sus Maldiciones.",
+   "Renacer: si el portador fuera a ser destruido, puedes destruir esta carta en su lugar. El portador recupera 50 % de su HP máximo.",
+   "Al renacer, causa 100 de daño a todos los enemigos y les aplica Quemadura por 2 turnos. La primera vez en cada duelo, Solferis no es destruida."
+  ]
+ },
+ {
+  "nombre": "Drakzar",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/drakzar.jpg",
+  "efectos": [
+   "El portador gana 15 de ATK, o 35 si es un Dragón.",
+   "Hojas gemelas: una vez por turno, después de que el portador ataca, da un segundo golpe con 40 % de su ATK.",
+   "El segundo golpe funciona en todos sus ataques. Además, cuando el portador destruye a un enemigo con su ataque, gana Aura de Furia hasta el final del turno.",
+   "El segundo golpe pasa a 80 % de su ATK y puede ser un golpe crítico."
+  ]
+ },
+ {
+  "nombre": "Heliondra",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/heliondra.jpg",
+  "efectos": [
+   "El portador gana 15 de ATK y dispara a distancia: sus ataques no activan Contraataque ni las Auras de Fuego, Espinas, Tóxica y Gélida.",
+   "Una vez por turno, cuando el portador causa daño a un enemigo con un ataque, el jugador rival recibe 40 % de ese daño.",
+   "Disparo solar: una vez por turno, en tu turno, puedes pagar 1 de mana para causar 90 de daño a un enemigo. Si es de Oscuridad o No Muerto, causa 180.",
+   "El portador ataca 1 vez más por turno y causa 50 % más de daño a los enemigos con todo su HP."
+  ]
+ },
+ {
+  "nombre": "Azurfang",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/azurfang.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK. Una vez por turno, en tu turno, al equiparse robas 1 carta.",
+   "Una vez por turno, cuando el portador causa daño a un enemigo con un ataque, generas 1 de mana.",
+   "Una vez por turno, cuando el portador causa daño a un enemigo con un ataque, disipa todas sus Auras.",
+   "Resaca: una vez por turno, en tu turno, puedes pagar 2 de mana para devolver a la mano a un enemigo de costo 5 o menos."
+  ]
+ },
+ {
+  "nombre": "Chronaris",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/chronaris.jpg",
+  "efectos": [
+   "Al inicio de tu turno, generas 1 de mana.",
+   "Al inicio de tu turno, limpia todas las Maldiciones del portador.",
+   "Una vez por turno, cuando lanzas un Hechizo, robas 1 carta.",
+   "Rebobinar: una vez por turno, en tu turno, puedes pagar 2 de mana para recuperar a tu mano 1 Hechizo de tu cementerio."
+  ]
+ },
+ {
+  "nombre": "Lumenario",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/lumenario.jpg",
+  "efectos": [
+   "Al final de tu turno, tú recuperas 30 HP y todos tus monstruos recuperan 5 % de su HP máximo.",
+   "Al equiparse, el portador gana Aura de Protección Sagrada por 2 turnos.",
+   "Bendición: una vez por turno, en tu turno, puedes pagar 1 de mana para dar Aura de Escudo Sagrado a un monstruo de tu campo.",
+   "Plegaria: una vez por turno, en tu turno, puedes pagar 3 de mana para revivir un monstruo de costo 5 o menos de tu cementerio con 50 % de su HP."
+  ]
+ },
+ {
+  "nombre": "Grimnox",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/grimnox.jpg",
+  "efectos": [
+   "Cuando lanzas un Hechizo, un enemigo al azar recibe 40 de daño. Máximo 2 veces por turno.",
+   "El primer Hechizo que lanzas en cada turno cuesta 1 menos.",
+   "Tus Hechizos causan 30 % más de daño a los monstruos.",
+   "Página prohibida: una vez por turno, en tu turno, puedes pagar 2 de mana para aplicar Silencio, Quebranto y Putrefacción a un enemigo por 2 turnos."
+  ]
+ },
+ {
+  "nombre": "Astramor",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/astramor.jpg",
+  "efectos": [
+   "Al equiparse y al final de tu turno, el portador gana Aura de Armadura igual al 20 % de su HP máximo hasta el final del turno rival.",
+   "El portador recibe 20 % menos de daño.",
+   "Al final de tu turno, el portador gana Aura de Contraataque hasta el final del turno rival.",
+   "Al final de tu turno, el portador gana Aura de Escudo Sagrado. Mientras esté en el campo, tus demás monstruos reciben 15 % menos de daño."
+  ]
+ },
+ {
   "nombre": "Necromantis",
   "tipo": "hechizo",
   "costo": 1,
@@ -861,6 +1041,18 @@ const CARTAS=[
    "Causa 220 de daño a un enemigo a tu elección. Si lo destruye, el daño sobrante lo recibe el jugador rival.",
    "Causa 110 de daño a todos los enemigos y les aplica Quemadura por 2 turnos.",
    "Meteoro: gasta todo tu mana restante. Causa 200 de daño, más 40 por cada mana gastado, a un enemigo a tu elección, y la mitad a los demás enemigos."
+  ]
+ },
+ {
+  "nombre": "Aliento de la Destrucción",
+  "tipo": "hechizo",
+  "costo": 6,
+  "img": "../imagenes/hechizos/aliento-de-la-destruccion.jpg",
+  "efectos": [
+   "Destruye un enemigo a tu elección.",
+   "Causa 150 de daño a todos los enemigos. Por cada uno que destruya, el jugador rival recibe 50 de daño.",
+   "Destruye un monstruo de tu campo. Si lo haces, causa a todos los enemigos daño igual al HP máximo que tenía.",
+   "Elige un enemigo: el jugador rival recibe daño directo igual al HP actual de ese monstruo, hasta 500."
   ]
  }
 ];

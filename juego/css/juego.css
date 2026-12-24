@@ -156,7 +156,7 @@ html,body{height:100%;overflow:hidden;background:#06151c;color:#eef1f2;font:500 
 .seg button:hover{color:#ffdf8f}.seg button[aria-pressed=true]{background:#e2b04d;color:#1d1204}.seg button:focus-visible{outline:2px solid #fff;position:relative}
 .jugar{justify-self:center;font:700 clamp(22px,3.3vh,31px)/1 "Almendra",serif;color:#2a1503;text-shadow:0 1px #ffeebc;padding:clamp(11px,1.7vh,17px) clamp(54px,6vw,86px);border:0;cursor:pointer;background:linear-gradient(#ffeaa6,#eeb344 48%,#c47f22 52%,#f0bd58);clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,26px 100%,0 50%);transition:filter .15s,transform .15s}
 .jugar:hover{filter:brightness(1.14);transform:scale(1.04)}.jugar:active{transform:scale(.98)}.jugar:focus-visible{filter:brightness(1.25);text-decoration:underline}
-@media (min-width:900px){.mazos{grid-template-columns:repeat(4,1fr)}.mazo-o{--alto:clamp(80px,10.8vh,168px)}}
+@media (min-width:900px){.ajustes .seg{flex-wrap:nowrap;justify-content:center}.ajustes .seg button{padding:7px clamp(5px,.62vw,13px);font-size:clamp(12.5px,.98vw,15.5px);white-space:nowrap}.mazos{grid-template-columns:repeat(5,1fr)}.mazo-o{--alto:clamp(80px,10.8vh,168px)}}
 @media (max-height:620px),(max-width:700px){.jugar{position:sticky;bottom:4px;z-index:2;filter:drop-shadow(0 4px 10px #000)}}
 @media (prefers-reduced-motion:reduce){.portada *{animation:none!important;transition:none!important}.chispas{display:none}}
 .girar{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#06151c;padding:30px;font-size:20px}
@@ -219,10 +219,6 @@ html,body{height:100%;overflow:hidden;background:#06151c;color:#eef1f2;font:500 
 .mitad{position:absolute;left:0;top:0;filter:drop-shadow(0 0 5px #ffb83a) drop-shadow(0 0 12px #ff6a1f)}
 .protegido .ficha{filter:drop-shadow(0 0 14px #ffe59a) drop-shadow(0 0 30px #ffd35a)}
 .ajustes-v{display:grid;gap:18px;min-width:520px;font-size:17px}.ajustes-v label,.ajustes-v .fila{display:grid;grid-template-columns:180px 1fr 56px;align-items:center;gap:14px;font-weight:700}.ajustes-v .fila{grid-template-columns:180px 1fr}.ajustes-v input{accent-color:#e3b04b;width:100%;height:26px}
-/* En el panel fijo el dibujo se recorta para que los efectos se lean más grandes */
-.vista .cara .arte,.vista .cara .foil,.vista .cara .arte-luz{height:300px}
-.vista .cara .panel{top:-105px;overflow:visible}
-.vista .cara .nombre{top:261px}.vista .cara .linea{top:300px}.vista .cara .dato{top:260px}.vista .cara .efectos{top:329px}
 .num.grande{font-size:76px;color:#ff5a68;-webkit-text-stroke:2px #fff;paint-order:stroke;text-shadow:0 0 6px #000,0 0 26px #ff2d3f,0 4px 0 #6d0711}.num.grande.crit{font-size:98px;color:#ffcf4a;text-shadow:0 0 6px #000,0 0 34px #ff9d1e,0 4px 0 #8a4a00}
 
 /* ---------- Paneles de jugador con marco de dragón (medidas del dibujo, 1250x445, escaladas) ---------- */
@@ -305,3 +301,12 @@ b.bien,th.bien{color:#7df5a8}b.mal,th.mal{color:#ff9a9a}
 .elementos-v table{border-collapse:collapse;width:100%;font-size:17px}.elementos-v th,.elementos-v td{text-align:left;padding:4px 22px 4px 0;font-weight:500}.elementos-v thead th{font-weight:700;padding-bottom:8px}.elementos-v tbody tr{border-top:1px solid #2c3947}.elementos-v tbody th{font-weight:700}
 .elementos-v td .elemento{width:112px}.elementos-v .elemento svg{width:25px;height:25px}.elementos-v p{max-width:600px;margin:12px 0 0;font-size:15px;line-height:1.35;color:#c3ced6}
 .recargo{position:absolute;left:-6px;top:22px;z-index:3;font:800 13px "Alegreya Sans",sans-serif;color:#fff;background:#b3263a;border:1px solid #ffb3bd;border-radius:9px;padding:0 5px;line-height:17px;pointer-events:none}
+/* Cartas grandes en las ventanas para elegir: quietas para no cargar animaciones */
+.opcion-c.grande{width:152px;gap:9px}.lista:has(.grande){gap:24px 18px;padding:20px 16px 12px}
+.opcion-c.grande .carta *,.opcion-c.grande .carta *::before{animation:none!important}.opcion-c.grande .brillo,.opcion-c.grande .chispa{display:none}
+.opcion-c.si .carta{outline:4px solid #ffc84a;outline-offset:4px;box-shadow:0 0 24px #ffc84a99}.opcion-c.grande:hover .carta{filter:brightness(1.15)}
+.grande .mana{--m:112px;left:-24px;top:-44px}.grande .elem{width:84px;height:84px}
+.grande .linea{display:none}.grande .nombre{top:364px;left:20px;right:20px;height:36px}
+.grande .carta.monstruo .hoja{transform:translateY(84px)}.grande .dato{top:400px;width:190px;height:58px;flex-direction:row;gap:8px;padding:0;background:none;clip-path:none}.grande .dato .ico{width:38px;height:38px}.grande .dato strong{font-size:46px}
+.opcion-c.grande .mana strong{font:800 54px/1 "Alegreya Sans",sans-serif}.opcion-c.grande .dato strong{font:800 46px/1 "Alegreya Sans",sans-serif}
+.grande .nombre{top:374px}.grande .dato{top:409px;height:52px}.grande .carta.monstruo .hoja{transform:translateY(81px)}
