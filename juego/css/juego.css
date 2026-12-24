@@ -128,23 +128,39 @@ html,body{height:100%;overflow:hidden;background:#06151c;color:#eef1f2;font:500 
 .historial{max-height:520px;overflow:auto;display:grid;gap:4px;min-width:460px;font-size:16px;scrollbar-width:thin}
 .historial .t{font:700 18px/1 "Almendra",serif;margin-top:10px;color:#ffe09a}
 /* ---------- Portada ---------- */
-.portada{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(#04101799,#041017f0),url(../../imagenes/escenarios/santuario.jpg) center/cover;padding:clamp(16px,4vh,44px) 20px}
-.portada>div{max-width:1080px;margin:auto;display:grid;gap:clamp(14px,2.6vh,26px)}
-.portada h1{font:700 clamp(44px,8vh,76px)/1 "Almendra",serif;color:#ffe6a8;text-shadow:0 3px 14px #000}
-.portada h2{font:700 22px/1.1 "Almendra",serif;margin-bottom:10px}
-.mazos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.mazo-o{display:grid;grid-template-rows:150px auto 1fr;gap:7px;text-align:left;color:inherit;font:inherit;background:#0b141ce6;border:1px solid #3c4a59;padding:12px 14px 14px;cursor:pointer}
-.mazo-o:hover{border-color:#8fd8ff}.mazo-o:focus-visible{outline:2px solid #fff}
-.mazo-o[aria-pressed=true]{border-color:#ffc84a;box-shadow:0 0 0 2px #ffc84a}
-.mazo-o strong{font:700 21px/1.05 "Almendra",serif}.mazo-o span{color:#c3d0d9;font-size:15px}
-.trio{position:relative;overflow:hidden}
-.trio img{position:absolute;width:104px;height:146px;object-fit:cover;left:50%;top:4px;border:2px solid #0b0d11;outline:1px solid #6c7d8d;transform:translateX(-50%) translateX(calc(var(--d)*64px)) rotate(calc(var(--d)*7deg));transform-origin:50% 120%}
-.ajustes{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:end}
-.seg{display:flex;flex-wrap:wrap}.seg button{font:700 15px/1 "Alegreya Sans",sans-serif;color:#dfe6ea;background:#0b141ce6;border:1px solid #3c4a59;margin-left:-1px;padding:12px 14px;cursor:pointer}
-.seg button[aria-pressed=true]{background:#e9e6df;color:#14171c}.seg button:focus-visible{outline:2px solid #fff;position:relative}
-.portada .fuerte{font-size:20px;padding:15px 30px;margin-left:auto}
+.portada{position:fixed;inset:0;z-index:50;overflow:auto;background:#03090e;padding:clamp(6px,1.4vh,18px) 20px clamp(12px,2vh,26px);scrollbar-width:thin}
+.portada .telon{position:fixed;inset:0;background:radial-gradient(70% 46% at 50% 14%,#2f86d955,#0000 70%),linear-gradient(#03090e33,#03090eb8 45%,#03090ef2),url(../../imagenes/escenarios/santuario.jpg) center/cover}
+.chispas{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.chispas i{position:absolute;bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#ffd58a;box-shadow:0 0 8px 2px #ff9a3c99;opacity:0;animation:chispa var(--t) linear var(--r) infinite}
+.chispas i:nth-child(3n){background:#bfeaff;box-shadow:0 0 8px 2px #3aa8ff99}
+@keyframes chispa{0%{opacity:0;transform:none}12%{opacity:.9}70%{opacity:.5}100%{opacity:0;transform:translate(var(--d),-104vh)}}
+.inicio{position:relative;max-width:1240px;margin:auto;display:grid;gap:clamp(8px,1.6vh,18px)}
+.portada h1{line-height:0;text-align:center}
+.logo{width:min(100%,calc(clamp(130px,26vh,330px)*2.773));height:auto;overflow:visible;animation:logoEntra .9s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes logoEntra{from{opacity:0;transform:scale(1.35);filter:brightness(3)}}
+.lg-runas{transform-origin:600px 213px;animation:lgGira 60s linear infinite}@keyframes lgGira{to{transform:rotate(360deg)}}
+.lg-llama{transform-origin:600px 270px;animation:lgArde 2.6s ease-in-out infinite}@keyframes lgArde{0%,100%{transform:none}30%{transform:scale(.96,1.05) skewX(-2deg)}65%{transform:scale(1.03,.97) skewX(2deg)}}
+.lg-aura{animation:lgPulso 5s ease-in-out infinite}@keyframes lgPulso{50%{opacity:.6}}
+.lg-luz{animation:lgBarre 7s ease-in-out 1.2s infinite}@keyframes lgBarre{0%{transform:skewX(-20deg)}26%,100%{transform:translateX(1700px) skewX(-20deg)}}
+.portada h2{display:flex;align-items:center;justify-content:center;gap:16px;font:700 clamp(18px,2.7vh,25px)/1.1 "Almendra",serif;color:#ffe2a0;text-shadow:0 2px 6px #000;margin-bottom:clamp(6px,1.1vh,12px)}
+.portada h2::before,.portada h2::after{content:"";height:1px;width:min(20vw,230px);background:linear-gradient(90deg,#0000,#d79a45)}.portada h2::after{transform:scaleX(-1)}
+.mazos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(8px,1.4vh,14px) 14px}
+.mazo-o{--alto:clamp(92px,12.6vh,168px);display:grid;grid-template-rows:var(--alto) auto 1fr;gap:4px;justify-items:center;text-align:center;color:inherit;font:inherit;background:linear-gradient(#102230e0,#070f16f0);border:1px solid #6b5230;border-radius:4px;padding:8px 12px 10px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.mazo-o:hover{border-color:#ffd58a;transform:translateY(-3px);box-shadow:0 10px 24px #000a}.mazo-o:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mazo-o[aria-pressed=true]{border-color:#ffc84a;background:linear-gradient(#3a2a10e8,#120c05f2);box-shadow:0 0 0 2px #ffc84a,0 0 28px #ffa62e80}
+.mazo-o strong{font:700 clamp(19px,2.6vh,24px)/1.05 "Almendra",serif}.mazo-o[aria-pressed=true] strong{color:#ffdf8f}.mazo-o span{color:#c3d0d9;font-size:14.500px;line-height:1.2;text-wrap:balance}
+.trio{position:relative;overflow:hidden;width:100%}
+.trio img{position:absolute;width:calc(var(--alto)*.7);height:calc(var(--alto)*.97);object-fit:cover;left:50%;top:4px;border:2px solid #0b0d11;outline:1px solid #a98249;transform:translateX(-50%) translateX(calc(var(--d)*var(--alto)*.5)) rotate(calc(var(--d)*7deg));transform-origin:50% 120%;transition:transform .22s}
+.mazo-o:hover .trio img,.mazo-o[aria-pressed=true] .trio img{transform:translateX(-50%) translateX(calc(var(--d)*var(--alto)*.62)) rotate(calc(var(--d)*9deg))}
+.seg{display:flex;flex-wrap:wrap;justify-content:center}.seg button{font:700 15px/1 "Alegreya Sans",sans-serif;color:#dfe6ea;background:#0b141ce6;border:1px solid #6b5230;margin:0 0 -1px -1px;padding:clamp(9px,1.4vh,13px) 14px;cursor:pointer}
+.seg button:hover{color:#ffdf8f}.seg button[aria-pressed=true]{background:#e2b04d;color:#1d1204}.seg button:focus-visible{outline:2px solid #fff;position:relative}
+.jugar{justify-self:center;font:700 clamp(22px,3.3vh,31px)/1 "Almendra",serif;color:#2a1503;text-shadow:0 1px #ffeebc;padding:clamp(11px,1.7vh,17px) clamp(54px,6vw,86px);border:0;cursor:pointer;background:linear-gradient(#ffeaa6,#eeb344 48%,#c47f22 52%,#f0bd58);clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,26px 100%,0 50%);transition:filter .15s,transform .15s}
+.jugar:hover{filter:brightness(1.14);transform:scale(1.04)}.jugar:active{transform:scale(.98)}.jugar:focus-visible{filter:brightness(1.25);text-decoration:underline}
+@media (min-width:900px){.mazos{grid-template-columns:repeat(3,1fr)}}
+@media (max-height:620px),(max-width:700px){.jugar{position:sticky;bottom:4px;z-index:2;filter:drop-shadow(0 4px 10px #000)}}
+@media (prefers-reduced-motion:reduce){.portada *{animation:none!important;transition:none!important}.chispas{display:none}}
 .girar{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#06151c;padding:30px;font-size:20px}
-@media (max-width:600px) and (orientation:portrait){.portada .fuerte{margin:0;width:100%;text-align:center}body.duelo .girar{display:grid}}
+@media (max-width:600px) and (orientation:portrait){.jugar{padding-inline:40px}.portada h2::before,.portada h2::after{width:12vw}body.duelo .girar{display:grid}}
 
 /* ---------- Mejoras del 2026-12-22 ---------- */
 .relampagos{position:absolute;inset:0;overflow:hidden;pointer-events:none}
