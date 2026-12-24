@@ -42,15 +42,20 @@ const ESTADO={
  Sangrado:['M8 3C11 8 12 9 12 12A4 4 0 0 1 4 12C4 9 5 8 8 3ZM17 11C19 14 20 15 20 17A3 3 0 0 1 14 17C14 15 15 14 17 11Z','Cada golpe que le causa daño le quita además 5 % de su HP máximo.'],
  Confusión:['M12 12A2 2 0 0 1 14 14A5 5 0 0 1 7 11A7 7 0 0 1 20 10A9 9 0 0 1 12 21','Sus ataques van a un enemigo o aliado aleatorio.'],
  Posesión:['M3 12C7 6 17 6 21 12C17 18 7 18 3 12M12 8V16M5 4L8 7M19 4L16 7','En su próximo turno atacará a un aliado aleatorio.'],
+ Quebranto:['M7 3L17 13M14 16L20 10M17 13L21 17M3 21L9 15M4 12L8 8','Pierde 50 % de su ATK.'],
  Agotamiento:['M4 6H20L12 12L20 18H4L12 12Z','Pierde 30 % de su ATK.'],
  Putrefacción:['M5 12H19M6 6L18 18','No puede recuperar HP.'],
  Silencio:['M4 9H8L13 5V19L8 15H4ZM17 9L22 15M22 9L17 15','Sus efectos están desactivados.'],
  Deseos:['M4 15C6 19 16 19 18 14L22 11C18 11 17 10 15 10H8C5 10 4 12 4 15ZM11 10V7M8 21H14','Los que aún puede conceder.'],
  Huesos:['M7 7L17 17M5 9A2 2 0 1 1 9 5M19 15A2 2 0 1 1 15 19','Cada contador cura 5 % de su HP máximo al final de cada turno.'],
- Semillas:['M12 21V11M12 11C12 6 8 4 4 4C4 9 7 11 12 11M12 14C12 10 15 8 20 8C20 12 17 14 12 14','Al inicio de tu batalla se consumen todas: 1 ataque adicional por cada una.']};
+ Semillas:['M12 21V11M12 11C12 6 8 4 4 4C4 9 7 11 12 11M12 14C12 10 15 8 20 8C20 12 17 14 12 14','Al inicio de tu batalla se consumen todas: 1 ataque adicional por cada una.'],
+ Cadenas:['M9 8H6A4 4 0 0 0 6 16H9M15 8H18A4 4 0 0 1 18 16H15M10 12H14','Cadenas rotas: cada una da 6 de ATK y 15 de HP máximo. Máximo 5.']};
+/* Explicación con los números que valen ahora mismo en el campo */
+function explica(k,c){const t=ESTADO[k][1],de=c.f&&c.f.de;if(k==='Quemadura'&&Motor.tiene(E,1-de,'Ascuara',2).length)return t.replace('10 %','15 %');
+ if(Motor.tiene(E,de,'Cernaris',2).length){if(k==='Asistencia')return t.replace('30 %','60 %');if(k==='Espinas')return 'Al recibir un golpe, aplica Sangrado al atacante.'}return t}
 const chapa=(k,mal,n)=>`<span class="estado${mal?' mal':''}"><svg viewBox="0 0 24 24"><path d="${ESTADO[k][0]}"/></svg>${n?`<b${n>99?' class="largo"':''}>${n}</b>`:''}</span>`;
-const CONTADOR=['Huesos','Semillas','Deseos'];
-function estados(c){const f=c.f,l=[];if(!f||!f.auras)return l;for(const k in f.mald)l.push([k,true,f.mald[k].n]);for(const k in f.auras)l.push([k,false,f.auras[k].n]);if(!f.auras.Provocación&&esMon(c)&&f.atkB&&Motor.provoca(E,c))l.push(['Provocación',false]);if(f.huesos)l.unshift(['Huesos',false,f.huesos]);if(f.semillas)l.unshift(['Semillas',false,f.semillas]);if(c.n==='Zahrakan'&&c.r>=3&&(f.deseos||'').length<3)l.unshift(['Deseos',false,3-(f.deseos||'').length]);return l}
+const CONTADOR=['Huesos','Semillas','Deseos','Cadenas'];
+function estados(c){const f=c.f,l=[];if(!f||!f.auras)return l;for(const k in f.mald)l.push([k,true,f.mald[k].n]);for(const k in f.auras)l.push([k,false,f.auras[k].n]);if(!f.auras.Provocación&&esMon(c)&&f.atkB&&Motor.provoca(E,c))l.push(['Provocación',false]);if(f.huesos)l.unshift(['Huesos',false,f.huesos]);if(f.semillas)l.unshift(['Semillas',false,f.semillas]);if(f.cadenas)l.unshift(['Cadenas',false,f.cadenas]);if(c.n==='Zahrakan'&&c.r>=3&&(f.deseos||'').length<3)l.unshift(['Deseos',false,3-(f.deseos||'').length]);return l}
 
 /* ---------- Piezas del campo ---------- */
 const sitio=c=>{const G=CAS[c.f.de][esMon(c)?'m':'a'];return {x:G.x[c.f.pos],y:G.y,w:G.w}};
@@ -88,7 +93,7 @@ function refrescarVista(){const v=$('vista'),c=vista.c;if(!c){if(vista.firma!=='
  const l=estados(c),f=c.f&&esMon(c)?c.f:null,a=f&&Motor.atk(E,c),h=f&&Motor.hp(E,c),mx=f&&Motor.hpMax(E,c),rs=f?Motor.equipadas(E,c).map(x=>x.n):[],port=c.f?.port&&nombre(c.f.port),firma=[c.id,c.r,a,h,mx,rs,port,l].join('|');
  if(firma===vista.firma)return;const misma=vista.firma.startsWith(c.id+'|');vista.firma=firma;if(!misma){const k=carta(c,.7);v.replaceChildren(k);ajustar(k)}else v.querySelector('ul.ahora')?.remove();
  let t='';if(f)t+=`<li class="valores"><span>${ESPADA}<b>${a}</b></span><span>${CORAZON}<b>${h}</b> de ${mx}</span></li>`;const el=esMon(c)&&Motor.elem(c);if(el)t+=`<li class="rel-el${l.length?' corto':''}"><div><b class="bien">Fuerte contra</b>${fuerte(el).map(simbolo).join('')}</div><div><b class="mal">Débil contra</b>${debil(el).map(simbolo).join('')}</div></li>`;if(rs.length)t+=`<li class="simple">Reliquias: ${rs.join(', ')}</li>`;if(port)t+=`<li class="simple">Equipada a ${port}</li>`;
- t+=l.map(([k,m,n])=>`<li>${chapa(k,m)}<span><b>${k}${n?(k==='Armadura'?': ':' ×')+n:''}.</b> ${ESTADO[k][1]}</span></li>`).join('');if(t){const u=document.createElement('ul');u.className='ahora'+(l.length>1?' denso':'');u.innerHTML=t;v.append(u)}}
+ t+=l.map(([k,m,n])=>`<li>${chapa(k,m)}<span><b>${k}${n?(k==='Armadura'?': ':' ×')+n:''}.</b> ${explica(k,c)}</span></li>`).join('');if(t){const u=document.createElement('ul');u.className='ahora'+(l.length>1?' denso':'');u.innerHTML=t;v.append(u)}}
 
 /* ---------- Pilas, manos y paneles ---------- */
 const LAPIDA='<svg viewBox="0 0 48 60" fill="none" stroke="#a9b6c2" stroke-width="2.5" stroke-linejoin="round"><path d="M9 52V24A15 15 0 0 1 39 24V52ZM4 52H44M24 18V38M17 25H31"/></svg>';
@@ -131,7 +136,7 @@ const conEfecto=()=>espero?.q==='accion'?[...new Set(espero.ops.filter(o=>o.t===
 function verEfectos(){soltar();const l=document.createElement('div');l.className='lista';for(const c of conEfecto()){const n=naipe(c,.8,donde(c)||'Tu mano');n.onclick=()=>menu(c,espero.ops.filter(o=>o.id===c.id));l.append(n)}ventana('Efectos que puedes activar',l,[['Cerrar',cerrar]])}
 /* Avisa antes de pasar si quedan ataques o efectos fuertes sin usar */
 function pasar(x){const lista=Motor.mons(E,0).filter(m=>Motor.puedeAtacar(E,m)&&(Motor.objetivos(E,m).length||!Motor.mons(E,1).length)),n=E.num>=3&&(E.fase==='principal1'||E.fase==='batalla')?lista.length:0;
- const ef=x.t==='fin'?new Set(espero.ops.filter(o=>['huesos','marea','corriente','despertar','abismo','sembrar','reensamblar','deseo','estallar'].includes(o.h)).map(o=>o.id)).size:0;if(sinAvisos||!n&&!ef)return responde(x);
+ const ef=x.t==='fin'?new Set(espero.ops.filter(o=>['huesos','marea','corriente','ascender','despertar','abismo','sembrar','reensamblar','deseo','estallar'].includes(o.h)).map(o=>o.id)).size:0;if(sinAvisos||!n&&!ef)return responde(x);
  const d=document.createElement('p');d.textContent=[n?(n>1?`${n} monstruos todavía pueden atacar.`:`${lista[0].n} todavía puede atacar.`):'',ef?(ef>1?`Tienes ${ef} efectos sin usar.`:'Tienes un efecto sin usar.'):''].filter(Boolean).join(' ');
  ventana(x.t==='fin'?'¿Terminar tu turno?':'¿Terminar la batalla?',d,[['No volver a avisar',()=>{sinAvisos=true;responde(x)}],['Seguir jugando',cerrar],['Terminar',()=>responde(x),true]])}
 function todo(){refrescarVista();sincronizar();pilas();manos();paneles();fases();marcar()}
@@ -176,7 +181,7 @@ function placaDano(j,n){const d=document.createElement('div');d.className='placa
 const apunta=t=>{diario.push(t);if(diario.length>400)diario.shift()};
 const ROJO='#ff9b9b',ORO='#ffe59a',LILA='#eeb4ff',VERDE='#8ff0b0';
 async function pasa(v){if(escena&&!(v.c===escena.idT&&['dano','escudo','esquiva','armadura'].includes(v.ev))&&!['mana','aura'].includes(v.ev))await cerrarEscena();const P=v.c&&piezas.get(v.c),c=v.c&&buscar(E,v.c);
- const SON={moneda:'moneda',robar:'carta',curaJ:'cura',cura:'cura',crece:'cura',equipar:'equipar',hechizo:'hechizo',habilidad:'efecto',efecto:'efecto',hueso:'toque',semilla:'toque',inmune:'escudo',esquiva:'carta',confuso:'maldicion',poseido:'maldicion',asiste:'efecto',romper:'hielo',salvado:'escudo',destruirR:'romper',sacrificar:'maldicion',aMano:'carta',aMazo:'carta',descartar:'carta',moler:'carta',revelar:'hechizo',recuperar:'carta',alMazo:'carta',limpiar:'mejora',disipar:'maldicion',venenoJ:'veneno'};
+ const SON={moneda:'moneda',robar:'carta',curaJ:'cura',cura:'cura',crece:'cura',equipar:'equipar',hechizo:'hechizo',habilidad:'efecto',efecto:'efecto',hueso:'toque',trueque:'efecto',semilla:'toque',cadena:'toque',inmune:'escudo',esquiva:'carta',confuso:'maldicion',poseido:'maldicion',asiste:'efecto',romper:'hielo',salvado:'escudo',destruirR:'romper',sacrificar:'maldicion',aMano:'carta',aMazo:'carta',descartar:'carta',moler:'carta',revelar:'hechizo',recuperar:'carta',alMazo:'carta',limpiar:'mejora',disipar:'maldicion',venenoJ:'veneno'};
  if(SON[v.ev])suena(SON[v.ev]);if(v.ev==='turno')suena(v.j?'turnoRival':'turno');if(v.ev==='aura'&&v.nueva)suena('aura');if(v.ev==='maldicion'&&v.nueva)suena(v.k==='Congelación'?'hielo':v.k==='Veneno'?'veneno':v.k==='Quemadura'?'fuego':'maldicion');if(v.ev==='mana'&&v.n>0)suena('mana');if(v.ev==='danoJ'){suena(v.tipo==='veneno'?'veneno':v.crit?'critico':'herida');suena('hp',{n:v.n,v:vel},.05)}if(v.ev==='pagoHP')suena('hp',{n:v.n,v:vel});if(v.ev==='invocar'||v.ev==='revivir')suena(v.ev==='revivir'?'revivir':defi(c).costo>6?'granInvocar':'invocar');
  if(v.ev==='fase'){Sonido.guerra(v.f==='batalla');if(v.f==='batalla')suena('batalla')}
  switch(v.ev){
@@ -209,6 +214,7 @@ async function pasa(v){if(escena&&!(v.c===escena.idT&&['dano','escudo','esquiva'
  case 'cura':if(P){valores(P);numero(P.x,P.y-14,'+'+v.n,'cura');await espera(170)}break;
  case 'crece':if(P){valores(P);texto(v.c,`+${v.n} HP máximo`,VERDE);await espera(170)}break;
  case 'semilla':if(P){valores(P);texto(v.c,'+1 Semilla',VERDE);await espera(170)}break;
+ case 'cadena':if(P){valores(P);texto(v.c,v.libre?'¡Libre!':'Cadena rota',v.libre?ORO:VERDE);await espera(v.libre?420:200)}break;
  case 'hueso':if(P){valores(P);texto(v.c,'+1 Hueso',ORO)}break;
  case 'aura':if(P){valores(P);if(v.nueva){texto(v.c,v.k,ORO);chispas(P.x,P.y,'#ffd35a',12,2);await espera(170)}}break;
  case 'maldicion':if(P){valores(P);if(v.nueva){texto(v.c,v.k,LILA);chispas(P.x,P.y,'#c65bff',14,2);apunta(`${nombre(v.c)} recibe ${v.k}.`);await espera(220)}}break;
@@ -218,19 +224,22 @@ async function pasa(v){if(escena&&!(v.c===escena.idT&&['dano','escudo','esquiva'
  case 'escudo':if(P){suena('escudo');if(escena){await embestida();const R=escena?.d.querySelector('.rotulo');if(R){R.textContent='Escudo Sagrado';suena('escudo');const t=escena.t;t.classList.add('protegido');await espera(520*escena.ri);await cerrarEscena()}}valores(P);texto(v.c,'Absorbido',ORO);onda(P.x,P.y,'#ffd35a');await espera(260)}break;
  case 'esquiva':if(P){if(escena){const e=escena;embestida();await anima(e.t,[{transform:'none'},{transform:`translateX(${e.s*70}px) rotate(${e.s*6}deg)`,opacity:.45,offset:.45},{transform:'none',opacity:1}],480*Math.max(e.ri,.7));await cerrarEscena()}apunta(`${nombre(v.c)} esquiva el golpe.`);texto(v.c,'Esquiva','#bfefff');await espera(260)}break;
  case 'armadura':if(P){apunta(`La Armadura de ${nombre(v.c)} absorbe ${v.n} de daño${v.roto?' y se rompe':''}.`);suena(v.roto?'romper':'escudo');if(escena&&!v.resto){await embestida();const e=escena;if(e){const R=e.d.querySelector('.rotulo');R.textContent=v.roto?'Armadura rota':'Armadura';numero(e.t.classList.contains('der')?874:544,235,'-'+v.n,'absorbe');e.t.classList.add('protegido');await espera(520*e.ri);await cerrarEscena()}}valores(P);texto(v.c,`Armadura -${v.n}`,'#cfe0ee');await espera(150)}break;
- case 'salto':if(P){apunta(`El rayo salta desde ${nombre(v.c)}.`);suena('trueno');await Promise.all(v.a.map(i=>{const t=piezas.get(i);if(!t)return;const l=document.createElement('div');l.className='rayo-l';l.style.cssText=`left:${P.x}px;top:${P.y}px;width:${Math.hypot(t.x-P.x,t.y-P.y)}px;transform:rotate(${Math.atan2(t.y-P.y,t.x-P.x)}rad);filter:hue-rotate(180deg)`;campo.append(l);return anima(l,[{clipPath:'inset(-9px 100% -9px 0)'},{clipPath:'inset(-9px 0 -9px 0)',offset:.5},{clipPath:'inset(-9px 0 -9px 0)',opacity:0}],420).then(()=>l.remove())}))}break;
+ case 'salto':if(P){apunta(v.fuego?`${nombre(v.c)} lanza una bola de fuego.`:`El rayo salta desde ${nombre(v.c)}.`);suena(v.fuego?'fuego':'trueno');await Promise.all(v.a.map(i=>{const t=piezas.get(i);if(!t)return;const l=document.createElement('div');l.className='rayo-l';l.style.cssText=`left:${P.x}px;top:${P.y}px;width:${Math.hypot(t.x-P.x,t.y-P.y)}px;transform:rotate(${Math.atan2(t.y-P.y,t.x-P.x)}rad);filter:${v.fuego?'hue-rotate(-20deg) saturate(1.6)':'hue-rotate(180deg)'}`;campo.append(l);return anima(l,[{clipPath:'inset(-9px 100% -9px 0)'},{clipPath:'inset(-9px 0 -9px 0)',offset:.5},{clipPath:'inset(-9px 0 -9px 0)',opacity:0}],420).then(()=>l.remove())}))}break;
  case 'asiste':apunta(`${nombre(v.c)} asiste en el ataque.`);if(P){onda(P.x,P.y,P.color);texto(v.c,'Asistencia',ORO);await espera(280)}break;
  case 'confuso':case 'poseido':apunta(`${nombre(v.c)} ${v.ev==='confuso'?'ataca confundido':'está poseído y ataca a un aliado'}.`);if(P){onda(P.x,P.y,'#c65bff');texto(v.c,v.ev==='confuso'?'Confusión':'Posesión',LILA);await espera(420)}break;
  case 'contra':texto(v.c,'Contraataque',ORO);await espera(230);break;
+ case 'meteoro':if(P){apunta(`El Meteoro cae sobre ${nombre(v.c)}.`);suena('fuego');destello=1;onda(P.x,P.y,'#ff7a2e',true);texto(v.c,'Meteoro',ORO);await espera(420)}break;
+ case 'trueque':{const o=buscar(E,v.a);todo();apunta(`${nombre(v.c)} y ${nombre(v.a)} intercambian su porcentaje de HP.`);for(const x of [c,o]){const z=piezas.get(x.id);texto(x.id,'Intercambio',VERDE);if(z)onda(z.x,z.y,'#58e07a')}await espera(500);break}
  case 'salvado':todo();texto(v.c,'Evita la destrucción',ORO);if(P)onda(P.x,P.y,'#ffd35a');await espera(400);break;
  case 'destruir':case 'destruirR':case 'sacrificar':{apunta(`${P?.c.n||nombre(v.c)} ${v.ev==='sacrificar'?'es sacrificado':'es destruido'}.`);if(P){piezas.delete(v.c);if(v.ev==='destruir'&&ajustes.batalla==='nada')suena('romper');chispas(P.x,P.y,P.color,46,4);await anima(P.el,[{opacity:1,filter:'brightness(1)'},{opacity:0,filter:'brightness(4)',transform:v.ev==='sacrificar'?'translateY(-40px) scale(.8)':'scale(1.15)'}],340);P.caja.remove()}todo();break}
  case 'reliquiaFuera':todo();break;
  case 'aMano':case 'aMazo':apunta(`${P?.c.n} vuelve ${v.ev==='aMano'?'a la mano':'al mazo'} de su dueño.`);if(P){piezas.delete(v.c);P.caja.remove();await volar(c&&!c.dueno?c:null,P,v.ev==='aMano'?manoXY(v.j):PILAS[v.j].mazo,420)}todo();break;
  case 'descartar':case 'moler':apunta(`${quien(v.j)}: ${v.ev==='moler'?'envía al cementerio':'descarta'} ${c.n}.`);await volar(c,v.ev==='moler'?PILAS[v.j].mazo:manoXY(v.j),PILAS[v.j].tumba,360);todo();break;
- case 'revelar':apunta(`${quien(v.j)}: revela ${c.n}.`);await mostrar(c,'Revelada al robar',1200);todo();break;
+ case 'revelar':apunta(`${quien(v.j)}: revela ${c.n}.`);await mostrar(c,v.mano?'Revelada de la mano':v.mazo?'Revelada del mazo':'Revelada al robar',1200);todo();break;
  case 'recuperar':apunta(`${quien(v.j)}: agrega ${c.n} a la mano.`);if(v.j)await mostrar(c,'El rival la agrega a su mano',950);todo();break;
  case 'alMazo':apunta(`${c.n} vuelve al mazo.`);todo();break;
  case 'cambiar':todo();break;
+ case 'reciclar':apunta(`${quien(v.j)}: devuelve ${v.n} ${v.n>1?'Hechizos':'Hechizo'} a su mazo.`);texto(v.c,'Lluvia de cenizas',ORO);todo();await espera(450);break;
  case 'finTurno':todo();break;
  case 'fin':todo();await espera(500);final(v.gana);break;
  }
@@ -268,7 +277,7 @@ function tocarMano(c,b,ev){suena('toque');if(dedo(ev,c.id)){ver(c);return}if(esp
  if(!ops.length){b.animate([{marginLeft:0},{marginLeft:'-7px'},{marginLeft:'7px'},{marginLeft:0}],260);return porQueNo(c)}
  if(esRel(c)){b.classList.add('tomada');if(ops.length===1&&Motor.mons(E,0).length===1)return responde(ops[0]);sel={id:c.id,c,t:'equipar',ops};peticion(`¿A quién equipas ${c.n}?`,'Cancelar',soltar);return marcar()}
  if(ops.length===1&&ops[0].t==='invocar')return responde(ops[0]);menu(c,ops)}
-function porQueNo(c){const j=E.j[0],d=defi(c);let t='No puedes jugarla ahora.';if(E.fase==='batalla')t='Las cartas se juegan en las fases principales.';else if(j.mana<d.costo)t=`Necesitas ${d.costo} de mana y tienes ${j.mana}.`;
+function porQueNo(c){const j=E.j[0],d={...defi(c)};if(Motor.esHec(c))d.costo=Motor.costoHechizo(E,c,0);let t='No puedes jugarla ahora.';if(E.fase==='batalla')t='Las cartas se juegan en las fases principales.';else if(j.mana<d.costo)t=`Necesitas ${d.costo} de mana y tienes ${j.mana}.`;
  else if(esMon(c)&&!j.m.includes(null))t='No tienes casillas de monstruo libres.';else if(!esMon(c)&&!j.a.includes(null))t='No tienes casillas libres en la segunda fila.';else if(esRel(c))t='Necesitas un monstruo para equiparla.';else if(!esMon(c))t='Ninguno de sus efectos se puede usar ahora.';
  peticion(t,null);clearTimeout(porQueNo.t);porQueNo.t=setTimeout(()=>{if(!sel&&espero?.q==='accion')$('peticion').hidden=true},1900)}
 function tocarCampo(p,ev){const id=p.c.id;if(!espero){if(ev.pointerType==='touch')ver(p.c);return}
@@ -289,13 +298,13 @@ const cerrar=()=>{$('ventana').hidden=true};
 function naipe(c,e,pie){const b=document.createElement('button');b.className='opcion-c';b.append(ficha(c,e));b.onmouseenter=()=>ver(c);b.onfocus=()=>ver(c);b.insertAdjacentHTML('beforeend',`<strong>${c.n==='Yagumaki el Castigo'?'Yagumaki':c.n}</strong>`);if(pie)b.insertAdjacentHTML('beforeend',`<small>${pie}</small>`);return b}
 const donde=c=>c.f?(c.f.de?'Campo rival':'Tu campo'):E.j[0].mano.includes(c)?'':E.j[0].mazo.includes(c)?'Tu mazo':E.j[0].tumba.includes(c)?'Tu cementerio':'Cementerio rival';
 function ventanaCartas(q,cs){const l=document.createElement('div');l.className='lista';const el=new Set();let ok;
- const pinta=()=>{ok.disabled=el.size<Math.max(1,q.min);ok.textContent=q.max>1?`Confirmar (${el.size}/${q.max})`:'Confirmar'};
+ const pinta=()=>{if(q.suma){const n=cs.reduce((s,c)=>s+(el.has(c.id)?Motor.def(c).costo:0),0);ok.disabled=el.size<2||n<q.suma;ok.textContent=`Confirmar (costo ${n} de ${q.suma})`;return}ok.disabled=el.size<Math.max(1,q.min);ok.textContent=q.max>1?`Confirmar (${el.size}/${q.max})`:'Confirmar'};
  for(const c of cs){const b=naipe(c,.8,donde(c));b.onclick=()=>{if(el.has(c.id))el.delete(c.id);else{if(q.max===1){el.clear();l.querySelectorAll('.si').forEach(x=>x.classList.remove('si'))}if(el.size<q.max)el.add(c.id)}b.classList.toggle('si',el.has(c.id));pinta()};l.append(b)}
  const bs=[];if(q.min===0)bs.push(['No usar',()=>responde([])]);bs.push(['Confirmar',()=>responde([...el]),true]);const v=ventana(q.motivo,l,bs);ok=v.pie.lastChild;pinta()}
 function ventanaOpcion(q){const c=q.c&&buscar(E,q.c);const d=document.createElement('div');if(c)ver(c);
  const m=document.createElement('div');m.className='menu';for(const o of q.q==='si'?[{v:true,t:'Sí'},{v:false,t:'No'}]:q.ops){const b=document.createElement('button');b.className='boton';b.innerHTML='<b></b>';b.firstChild.textContent=o.t;b.onclick=()=>responde(o.v);m.append(b)}
  if(m.children.length>6)m.style.gridTemplateColumns='1fr 1fr';d.append(m);ventana(q.texto,d,[])}
-const HAB={estallar:['Hacer estallar los Venenos de un enemigo',3],deseo:['Conceder 1 Deseo',3],reensamblar:['Devolver 2 Reliquias a tu mazo y recuperarlo',3],sembrar:['Enviar la carta superior de tu mazo al cementerio: +1 Semilla',3],abismo:['Devolver 2 monstruos a tu mazo e invocarlo',3],buscar:['Descartar para buscar',1],cambio:['Descartar para robar 1 carta',0],resurgir:['Descartarlo con otro de Agua e invocar del cementerio',3],doble:['Descartar un Hechizo y atacar 2 veces',0],huesos:['Consumir 5 Huesos y revivir',2],marea:['Pagar 5 de mana y revivir',3],corriente:['Devolver una carta rival al mazo',3],despertar:['Sacrificar 2 e invocarla',3],retorno:['Volver al mazo y robar 2',2],reciclar:['Sacrificar un monstruo y volver al mazo',1]};
+const HAB={ofrecer:['Descartar para generar 3 de mana',0],ascender:['Descartar monstruos que sumen 8 de costo e invocarlo',2],estallar:['Hacer estallar los Venenos de un enemigo',3],deseo:['Conceder 1 Deseo',3],reensamblar:['Devolver 2 Reliquias a tu mazo y recuperarlo',3],sembrar:['Enviar la carta superior de tu mazo al cementerio: +1 Semilla',3],abismo:['Devolver 2 monstruos a tu mazo e invocarlo',3],buscar:['Descartar para buscar',1],cambio:['Descartar para robar 1 carta',0],resurgir:['Descartarlo con otro de Agua e invocar del cementerio',3],doble:['Descartar un Hechizo y atacar 2 veces',0],huesos:['Consumir 5 Huesos y revivir',2],marea:['Pagar 5 de mana y revivir',3],corriente:['Devolver una carta rival al mazo',3],despertar:['Sacrificar 2 e invocarla',3],retorno:['Volver al mazo y robar 2',2],reciclar:['Sacrificar un monstruo y volver al mazo',1]};
 const MODO={normal:'Invocar',mitad:'Invocar con la mitad de ATK y HP',gratis:'Invocar sin pagar mana',sacrificio:'Sacrificar un monstruo de Agua e invocar'};
 const limpio=t=>(t||'').replace(/\*\*/g,'');
 function menu(c,ops){const ef=defi(c).efectos,d=document.createElement('div');ver(c);const m=document.createElement('div');m.className='menu';

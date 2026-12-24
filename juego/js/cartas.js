@@ -392,6 +392,176 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Akravex",
+  "tipo": "monstruo",
+  "costo": 2,
+  "img": "../imagenes/monstruos/akravex.jpg",
+  "raza": "Arácnido",
+  "clase": "Asesino",
+  "elemento": "Veneno",
+  "atk": 62,
+  "hp": 100,
+  "efectos": [
+   "Cuando ataca a un enemigo, le aplica 1 Veneno antes de causar el daño.",
+   "Causa 25 % más de daño con sus ataques a los enemigos con 2 Venenos o más y, si los daña, les aplica Sangrado por 2 turnos.",
+   "Una vez por turno, cuando causa daño con un ataque a un enemigo con 3 Venenos o más, le aplica Aturdimiento por 1 turno.",
+   "Una vez por turno, después de causar daño a un enemigo con un ataque, duplica sus Venenos. Si así llega a 5, esos Venenos causan su daño de inmediato, sin gastarse. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Ignadón",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/ignadon.jpg",
+  "raza": "Dinosaurio",
+  "clase": "Berserker",
+  "elemento": "Fuego",
+  "atk": 91,
+  "hp": 145,
+  "efectos": [
+   "Al ser invocado, aplica Quemadura por 2 turnos a todos los enemigos.",
+   "Gana 10 % de ATK por cada enemigo con Quemadura.",
+   "Una vez por turno, cuando destruye a un enemigo con su ataque, una explosión causa a los demás enemigos daño igual al 50 % de su ATK y les aplica Quemadura por 2 turnos.",
+   "Una vez por duelo, cuando fuera a ser destruido, se niega a la extinción: queda con 30 % de su HP máximo, gana Aura de Furia hasta el final de su próximo turno y la Quemadura de todos los enemigos causa su daño 2 veces de inmediato, sin gastar turnos."
+  ]
+ },
+ {
+  "nombre": "Ascuara",
+  "tipo": "monstruo",
+  "costo": 2,
+  "img": "../imagenes/monstruos/ascuara.jpg",
+  "raza": "Espíritu",
+  "clase": "Mago",
+  "elemento": "Fuego",
+  "atk": 31,
+  "hp": 120,
+  "efectos": [
+   "Al ser invocada, aplica Quemadura por 2 turnos a un enemigo a tu elección.",
+   "Cuando un enemigo recibe daño de Quemadura, el jugador rival recibe 10 de daño. Máximo 5 veces por turno. No se acumula con otras copias.",
+   "La Quemadura de los enemigos causa 15 % de su HP máximo en lugar de 10 %. No se acumula con otras copias.",
+   "Una vez por turno, cuando activas un Hechizo, la Quemadura de todos los enemigos causa su daño de inmediato, sin gastar turnos. Si ningún enemigo tiene Quemadura, la aplica a todos por 2 turnos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Petrauro",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/petrauro.jpg",
+  "raza": "Gólem",
+  "clase": "Guardián",
+  "elemento": "Tierra",
+  "atk": 28,
+  "hp": 435,
+  "efectos": [
+   "Al ser invocado, gana Aura de Provocación durante los próximos 2 turnos del rival.",
+   "Al final de tu turno, el aliado con menos HP gana Aura de Armadura equivalente al 20 % del HP máximo de Petrauro hasta el final del turno rival.",
+   "Una vez por turno, cuando recibe daño de un ataque, golpea el suelo con su escudo y causa daño igual al 10 % de su HP máximo a todos los enemigos.",
+   "Una vez por turno, cuando otro aliado fuera a ser destruido, puedes hacer que Petrauro lo proteja: el aliado queda con 20 % de su HP máximo y Petrauro pierde 20 % del suyo. No se puede usar si eso lo destruiría. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Arkael",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/arkael.jpg",
+  "raza": "Ángel",
+  "clase": "Guerrero",
+  "elemento": "Luz",
+  "atk": 106,
+  "hp": 165,
+  "efectos": [
+   "Una vez por turno, en tu turno, puedes descartarlo de tu mano para generar 3 de mana.",
+   "Al ser invocado, causa 50 de daño a todos los enemigos y limpia 1 Maldición de cada aliado.",
+   "Una vez por turno, en tu turno, si está en tu cementerio, puedes descartar 2 o más monstruos de tu mano cuyos costos sumen 8 o más para invocarlo sin pagar mana.",
+   "Una vez por turno, cuando destruye a un enemigo con su ataque, revive un monstruo a tu elección de tu cementerio que no sea Arkael, con 50 % de su HP y Aura de Escudo Sagrado."
+  ]
+ },
+ {
+  "nombre": "Xenodactyl",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/xenodactyl.jpg",
+  "raza": "Dinosaurio",
+  "clase": "Cazador",
+  "elemento": "Acero",
+  "atk": 70,
+  "hp": 110,
+  "efectos": [
+   "Al ser invocado, genera 2 de mana.",
+   "Una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Debilidad por 1 turno.",
+   "Una vez por turno, después de atacar, puedes sobrecargarlo: pierde 20 % de su HP máximo y puede atacar 1 vez más este turno. No se puede usar si eso lo destruiría.",
+   "Una vez por turno, su ataque a un enemigo con Debilidad es un golpe crítico seguro y, si lo destruye, el daño sobrante pasa al jugador rival."
+  ]
+ },
+ {
+  "nombre": "Vanargand",
+  "tipo": "monstruo",
+  "costo": 2,
+  "img": "../imagenes/monstruos/vanargand.jpg",
+  "raza": "Bestia",
+  "clase": "Guerrero",
+  "elemento": "Hielo",
+  "atk": 52,
+  "hp": 140,
+  "efectos": [
+   "Al inicio de tu turno, rompe 1 de sus 5 Cadenas. Cada Cadena rota le da 6 de ATK y 15 de HP máximo.",
+   "Una vez por turno, cuando causa daño a un enemigo con un ataque, tiene 40 % de probabilidad de aplicarle Congelación por 1 turno.",
+   "Causa 50 % más de daño con sus ataques a los enemigos con Congelación, y sus ataques no rompen el cristal.",
+   "También rompe 1 Cadena cuando destruye a un enemigo con su ataque. Con las 5 rotas queda libre: ataca 2 veces por turno y no puede recibir Maldiciones de Control."
+  ]
+ },
+ {
+  "nombre": "Cernaris",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/cernaris.jpg",
+  "raza": "Bestia",
+  "clase": "Ancestral",
+  "elemento": "Natura",
+  "atk": 45,
+  "hp": 160,
+  "efectos": [
+   "Al ser invocado, todos tus aliados ganan Aura de Espinas por 2 turnos.",
+   "Al inicio de tu fase de batalla, hasta 2 aliados a tu elección ganan Aura de Asistencia por 1 turno.",
+   "Las Auras de tus aliados son más fuertes: Espinas siempre aplica Sangrado y la probabilidad de Asistencia sube de 30 % a 60 %. No se acumula con otras copias.",
+   "Estampida: una vez por turno, cuando Cernaris ataca, los 2 aliados con más ATK asisten el ataque contra el mismo objetivo. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Cinerath",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/cinerath.jpg",
+  "raza": "Espectro",
+  "clase": "Mago",
+  "elemento": "Fuego",
+  "atk": 84,
+  "hp": 135,
+  "efectos": [
+   "Al ser invocado, revela las 3 primeras cartas de tu mazo: añade a tu mano 1 Hechizo a tu elección de entre ellas. Devuelve el resto y revuelve el mazo.",
+   "Cuando activas un Hechizo, causa daño igual al 50 % de su ATK a un enemigo a tu elección. Máximo 2 veces por turno.",
+   "El primer Hechizo que activas cada turno cuesta 1 de mana menos, y tus Hechizos causan 50 % más de daño a los monstruos. No se acumula con otras copias.",
+   "Lluvia de cenizas: una vez por turno, al inicio de tu fase de batalla, puedes devolver a tu mazo hasta 3 Hechizos de tu cementerio. Por cada uno, una bola de fuego causa daño igual al 100 % de su ATK a un enemigo al azar y le aplica Quemadura por 2 turnos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Grand Pretorius",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/grand-pretorius.jpg",
+  "raza": "Humano",
+  "clase": "Paladín",
+  "elemento": "Acero",
+  "atk": 82,
+  "hp": 220,
+  "efectos": [
+   "Al ser invocado, gana Aura de Armadura equivalente al 40 % de su HP máximo por 2 turnos.",
+   "Una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Quebranto por 2 turnos.",
+   "Causa 50 % más de daño a enemigos con Quebranto. Además, el jugador rival recibe el 50 % del daño que Grand Pretorius cause a un monstruo con sus ataques.",
+   "Si no controlas monstruos y recibes un ataque directo, puedes invocar esta carta de tu mano sin pagar mana. Si lo haces, aplica Quebranto por 2 turnos a todos los enemigos."
+  ]
+ },
+ {
   "nombre": "Magnastorm",
   "tipo": "reliquia",
   "costo": 2,
@@ -485,6 +655,42 @@ const CARTAS=[
    "Causa 60 de daño a todos los monstruos rivales.",
    "Invoca hasta 2 Dragones Espectrales de 50 / 90.",
    "Causa 150 de daño al jugador rival, más 40 por cada Dragón en tu campo."
+  ]
+ },
+ {
+  "nombre": "Orbe de Viridia",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/orbe-de-viridia.jpg",
+  "efectos": [
+   "Revela un monstruo de tu mano: todos tus monstruos recuperan HP igual al 50 % del HP de ese monstruo.",
+   "Un monstruo de tu campo pierde 30 % de su HP máximo y causa ese mismo daño a un enemigo a tu elección, hasta 120. No se puede usar si eso lo destruiría.",
+   "Un monstruo de tu campo gana Aura de Vitalidad equivalente al 100 % de su HP base por 2 turnos.",
+   "Elige un monstruo de tu campo y un enemigo: intercambian su porcentaje de HP."
+  ]
+ },
+ {
+  "nombre": "Pacto de Sangre y Muerte",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/pacto-de-sangre-y-muerte.jpg",
+  "efectos": [
+   "Paga 50 de tus HP: envía 1 monstruo a tu elección de tu mazo a tu cementerio.",
+   "Paga 100 de tus HP: recupera a tu mano 1 monstruo a tu elección de tu cementerio.",
+   "Paga 250 de tus HP: invoca 1 monstruo de tu mano sin pagar mana.",
+   "Una vez por duelo, si no controlas monstruos y tu rival sí: paga la mitad de tus HP e invoca de tu cementerio todos los monstruos que puedas."
+  ]
+ },
+ {
+  "nombre": "Bola de Fuego",
+  "tipo": "hechizo",
+  "costo": 4,
+  "img": "../imagenes/hechizos/bola-de-fuego.jpg",
+  "efectos": [
+   "Causa 180 de daño a un enemigo a tu elección y le aplica Quemadura por 2 turnos.",
+   "Causa 220 de daño a un enemigo a tu elección. Si lo destruye, el daño sobrante lo recibe el jugador rival.",
+   "Causa 110 de daño a todos los enemigos y les aplica Quemadura por 2 turnos.",
+   "Meteoro: gasta todo tu mana restante. Causa 200 de daño, más 40 por cada mana gastado, a un enemigo a tu elección, y la mitad a los demás enemigos."
   ]
  }
 ];
