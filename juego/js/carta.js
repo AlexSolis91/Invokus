@@ -5,8 +5,9 @@ const COLOR={Fuego:'#ff7a3d',Agua:'#4aa8ff',Tierra:'#d9a55c',Aire:'#c4f1e4',Hiel
 const W=400,H=690;
 /* Altura del dibujo que se muestra al recortarlo (0 = borde superior, 50 = centro), para que el personaje se aprecie bien */
 /* Altura del encuadre en %, o [horizontal, vertical] */
-const FOCO={'Grand Pretorius':[45,12],'Bola de Fuego':88,Cinerath:10,Cernaris:10,'Pacto de Sangre y Muerte':34,Vanargand:25,Xenodactyl:55,Arkael:12,Petrauro:14,Ascuara:4,'Ignadón':8,Akravex:46,Tsunagor:4,Morvenox:[50,22],Zahrakan:12,Fulgoroth:18,Rapaxia:12,Mekatronidas:14,'Dragón Espectral':[14,100],Esqueleto:0,Arcana:0,Azekiel:8,Erenmus:0,Gamasil:10,Karonte:9,Kogarashi:4,Nagunko:2,Oceanus:8,Roruk:4,Volcanus:22,'Yagumaki el Castigo':10};
-const foco=c=>{const [x,y]=[FOCO[c.nombre]??50].flat().length>1?FOCO[c.nombre]:[50,FOCO[c.nombre]??50];return `object-position:${x}% ${y}%`};
+const FOCO={Dracodarkness:[30,100,42],'Tectodón':[60,62],Obsidrax:[50,12],Aldebrand:[50,4],Hirkanor:[62,18],Sylvaron:[50,10],Ventharis:[60,12],Astraeon:[70,6],Noctharion:[50,6],Ossarkan:[58,8],'Grand Pretorius':[45,12],'Bola de Fuego':88,Cinerath:10,Cernaris:10,'Pacto de Sangre y Muerte':34,Vanargand:25,Xenodactyl:55,Arkael:12,Petrauro:14,Ascuara:4,'Ignadón':8,Akravex:46,Tsunagor:4,Morvenox:[50,22],Zahrakan:12,Fulgoroth:18,Rapaxia:12,Mekatronidas:14,'Dragón Espectral':[14,100],Esqueleto:0,Arcana:0,Azekiel:8,Erenmus:0,Gamasil:10,Karonte:9,Kogarashi:4,Nagunko:2,Oceanus:8,Roruk:4,Volcanus:22,'Yagumaki el Castigo':10};
+/* El tercer valor es la altura en el formato reducido, si necesita otra */
+const foco=(c,chica)=>{const [x,y,z]=[FOCO[c.nombre]??50].flat().length>1?FOCO[c.nombre]:[50,FOCO[c.nombre]??50];return `object-position:${x}% ${chica&&z!=null?z:y}%`};
 
 /* Contorno: esquinas cortadas en monstruos, cóncavas en reliquias */
 function contorno(tipo,i){
@@ -111,7 +112,7 @@ function ajustar(el){
 
 /* Formato reducido: dibujo, costo, elemento y valores */
 function mini(c,r){const d=document.createElement('div');d.className='mini r'+(r+1);d.style.setProperty('--c',c.color);
- d.innerHTML=`<div class="halo"></div><div class="borde"></div><div class="dentro"><img src="${c.img}" style="${foco(c)}" alt="${c.nombre}, ${RAREZAS[r]}"><div class="foil"></div>${c.atk?`<div class="pie"><span>${ESPADA}<b class="v-atk">${c.atk}</b></span><span>${CORAZON}<b class="v-hp">${c.hp}</b></span></div>`:`<div class="pie solo"${c.nombre.length>18?` style="font-size:${Math.max(.62,17/c.nombre.length).toFixed(2)}em"`:''}>${c.nombre}</div>`}<div class="brillo"></div></div>${llama(c.costo)}<div class="insignia elem"><svg viewBox="0 0 66 66">${insignia(r)}<g fill="none" stroke="var(--c)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round">${ICONO[c.elemento||c.tipo]}</g></svg></div>`;return d}
+ d.innerHTML=`<div class="halo"></div><div class="borde"></div><div class="dentro"><img src="${c.img}" style="${foco(c,true)}" alt="${c.nombre}, ${RAREZAS[r]}"><div class="foil"></div>${c.atk?`<div class="pie"><span>${ESPADA}<b class="v-atk">${c.atk}</b></span><span>${CORAZON}<b class="v-hp">${c.hp}</b></span></div>`:`<div class="pie solo"${c.nombre.length>18?` style="font-size:${Math.max(.62,17/c.nombre.length).toFixed(2)}em"`:''}>${c.nombre}</div>`}<div class="brillo"></div></div>${llama(c.costo)}<div class="insignia elem"><svg viewBox="0 0 66 66">${insignia(r)}<g fill="none" stroke="var(--c)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round">${ICONO[c.elemento||c.tipo]}</g></svg></div>`;return d}
 
 /* Reverso: círculo de invocación con la llama de mana al centro */
 function reverso(){const e=document.createElement('div');e.className='carta dorso';e.style.setProperty('--c','#4db4ff');

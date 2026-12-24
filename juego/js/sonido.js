@@ -27,7 +27,6 @@ async function cargar(c){if(typeof SONIDOS==='undefined')return;await Promise.al
 const activo={}; // un conteo o invocación nueva calla a la anterior para que no se encimen
 const unico=(k,g,t)=>{const tau={hp:.015,invocar:.12,golpe:.06}[k];if(!tau)return;activo[k]?.gain.cancelScheduledValues(t);activo[k]?.gain.setTargetAtTime(0,t,tau);activo[k]=g};
 function toca(S,k,t,dato){const a=archivos[k];if(a){const f=S.c.createBufferSource(),g=S.c.createGain();f.buffer=a.b;g.gain.value=a.nivel;f.connect(g);g.connect(S.e);unico(k,g,t);f.start(t);
- if(k==='hp'){const {k:n,paso}=conteo(dato?.n,dato?.v),fin=t+Math.max(.3,n*paso);g.gain.setValueAtTime(a.nivel,fin);g.gain.linearRampToValueAtTime(0,fin+.07);f.stop(fin+.08)} /* dura lo mismo que baja el número */
  return}if(!EFECTOS[k])return;const g=S.c.createGain();g.gain.value=NIVEL[k]||1;g.connect(S.e);unico(k,g,t);EFECTOS[k]({...S,e:g},t,dato)}
 /* Conteo de HP del jugador: más pulsos cuanto más HP pierde. La pantalla baja el número al mismo ritmo */
 const conteo=(n=100,v=1)=>({k:Math.max(7,Math.min(18,Math.round(6+n/16))),paso:.056/(v>1?1.6:1)});

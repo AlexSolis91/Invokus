@@ -156,7 +156,7 @@ html,body{height:100%;overflow:hidden;background:#06151c;color:#eef1f2;font:500 
 .seg button:hover{color:#ffdf8f}.seg button[aria-pressed=true]{background:#e2b04d;color:#1d1204}.seg button:focus-visible{outline:2px solid #fff;position:relative}
 .jugar{justify-self:center;font:700 clamp(22px,3.3vh,31px)/1 "Almendra",serif;color:#2a1503;text-shadow:0 1px #ffeebc;padding:clamp(11px,1.7vh,17px) clamp(54px,6vw,86px);border:0;cursor:pointer;background:linear-gradient(#ffeaa6,#eeb344 48%,#c47f22 52%,#f0bd58);clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,26px 100%,0 50%);transition:filter .15s,transform .15s}
 .jugar:hover{filter:brightness(1.14);transform:scale(1.04)}.jugar:active{transform:scale(.98)}.jugar:focus-visible{filter:brightness(1.25);text-decoration:underline}
-@media (min-width:900px){.mazos{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.mazos{grid-template-columns:repeat(4,1fr)}.mazo-o{--alto:clamp(80px,10.8vh,168px)}}
 @media (max-height:620px),(max-width:700px){.jugar{position:sticky;bottom:4px;z-index:2;filter:drop-shadow(0 4px 10px #000)}}
 @media (prefers-reduced-motion:reduce){.portada *{animation:none!important;transition:none!important}.chispas{display:none}}
 .girar{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#06151c;padding:30px;font-size:20px}
@@ -208,17 +208,16 @@ html,body{height:100%;overflow:hidden;background:#06151c;color:#eef1f2;font:500 
 /* Batalla en grande */
 .escena{position:absolute;inset:0;z-index:18;pointer-events:none;background:radial-gradient(ellipse at 53% 48%,#050c14c9,#03070cf2 75%)}
 .escena~.num,.num{z-index:21}
-.luchador{position:absolute;top:128px;width:200px}.luchador.izq{left:444px}.luchador.der{left:774px}
-.luchador .carta{filter:drop-shadow(0 12px 22px #000)}
-.datos-l{display:flex;align-items:center;justify-content:center;gap:6px;font:800 24px/1 "Alegreya Sans",sans-serif;margin:16px 0 8px}.datos-l .ico{width:21px;height:21px}.datos-l b+.ico{margin-left:12px}
-.barra-l{height:12px;background:#2a0d13;border:1px solid #6d3c45;position:relative}.barra-l i,.barra-l u{position:absolute;left:0;top:0;bottom:0;transition:width .22s ease-out}.barra-l u{background:#ffd9a0;transition:width .4s ease-in}.barra-l i{background:linear-gradient(#ff6a7a,#c4213a)}
+.luchador{position:absolute;top:168px;width:200px}.luchador.izq{left:444px}.luchador.der{left:774px}
+.luchador .ficha{position:relative;filter:drop-shadow(0 12px 22px #000)}.luchador .mini,.luchador .mini *,.luchador .mini *::before,.luchador .mini *::after{animation:none!important}
+.barra-l{margin-top:14px;height:12px;background:#2a0d13;border:1px solid #6d3c45;position:relative}.barra-l i,.barra-l u{position:absolute;left:0;top:0;bottom:0;transition:width .22s ease-out}.barra-l u{background:#ffd9a0;transition:width .4s ease-in}.barra-l i{background:linear-gradient(#ff6a7a,#c4213a)}
 .vs{position:absolute;left:709px;top:300px;transform:translate(-50%,-50%);font:700 72px/1 "Almendra",serif;color:#ffe09a;text-shadow:0 0 24px #ff9d1e,0 3px 0 #6b3a05}
-.rotulo{position:absolute;left:709px;top:566px;transform:translateX(-50%);font:700 40px/1 "Almendra",serif;color:#ffe9b0;text-shadow:0 0 16px #ff9d1e,0 2px 4px #000;white-space:nowrap}.rotulo.mal{color:#ff9b9b;text-shadow:0 0 16px #c3102b,0 2px 4px #000}
+.rotulo{position:absolute;left:709px;top:506px;transform:translateX(-50%);font:700 40px/1 "Almendra",serif;color:#ffe9b0;text-shadow:0 0 16px #ff9d1e,0 2px 4px #000;white-space:nowrap}.rotulo.mal{color:#ff9b9b;text-shadow:0 0 16px #c3102b,0 2px 4px #000}
 .corte{position:absolute;top:300px;width:430px;height:16px;background:linear-gradient(90deg,#fff0,#fff 40%,#fff 60%,#fff0);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);filter:drop-shadow(0 0 12px #ffb83a) drop-shadow(0 0 26px #ff7a1f);z-index:3}
 .grietas{position:absolute;inset:0;width:100%;height:100%;stroke:#ffcf7a;stroke-width:2.4;filter:drop-shadow(0 0 3px #ff7a1f);opacity:.55}
 .poco .grietas{clip-path:inset(0 0 58% 34%)}.mucho .grietas{opacity:.95;stroke-width:3}
 .mitad{position:absolute;left:0;top:0;filter:drop-shadow(0 0 5px #ffb83a) drop-shadow(0 0 12px #ff6a1f)}
-.protegido .carta{filter:drop-shadow(0 0 14px #ffe59a) drop-shadow(0 0 30px #ffd35a)}
+.protegido .ficha{filter:drop-shadow(0 0 14px #ffe59a) drop-shadow(0 0 30px #ffd35a)}
 .ajustes-v{display:grid;gap:18px;min-width:520px;font-size:17px}.ajustes-v label,.ajustes-v .fila{display:grid;grid-template-columns:180px 1fr 56px;align-items:center;gap:14px;font-weight:700}.ajustes-v .fila{grid-template-columns:180px 1fr}.ajustes-v input{accent-color:#e3b04b;width:100%;height:26px}
 /* En el panel fijo el dibujo se recorta para que los efectos se lean más grandes */
 .vista .cara .arte,.vista .cara .foil,.vista .cara .arte-luz{height:300px}
@@ -305,3 +304,4 @@ b.bien,th.bien{color:#7df5a8}b.mal,th.mal{color:#ff9a9a}
 .rel-el div{display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center}.rel-el:not(.corto) div>b{flex-basis:100%}.rel-el.corto .elemento>span{display:none}
 .elementos-v table{border-collapse:collapse;width:100%;font-size:17px}.elementos-v th,.elementos-v td{text-align:left;padding:4px 22px 4px 0;font-weight:500}.elementos-v thead th{font-weight:700;padding-bottom:8px}.elementos-v tbody tr{border-top:1px solid #2c3947}.elementos-v tbody th{font-weight:700}
 .elementos-v td .elemento{width:112px}.elementos-v .elemento svg{width:25px;height:25px}.elementos-v p{max-width:600px;margin:12px 0 0;font-size:15px;line-height:1.35;color:#c3ced6}
+.recargo{position:absolute;left:-6px;top:22px;z-index:3;font:800 13px "Alegreya Sans",sans-serif;color:#fff;background:#b3263a;border:1px solid #ffb3bd;border-radius:9px;padding:0 5px;line-height:17px;pointer-events:none}

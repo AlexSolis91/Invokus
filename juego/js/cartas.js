@@ -562,6 +562,176 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Tectodón",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/tectodon.jpg",
+  "raza": "Dinosaurio",
+  "clase": "Guerrero",
+  "elemento": "Tierra",
+  "atk": 61,
+  "hp": 235,
+  "efectos": [
+   "Al ser invocado, un terremoto causa 40 de daño a todos los enemigos.",
+   "Recibe 20 % menos de daño. Cuando recibe daño de un ataque, gana 10 de ATK mientras siga en el campo, hasta 50.",
+   "Coletazo: una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Aturdimiento por 1 turno. Otro enemigo al azar recibe el 50 % de ese daño y también Aturdimiento.",
+   "Cataclismo: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana para causar a todos los enemigos daño igual al 100 % de su ATK. Los que tengan Aturdimiento reciben el doble. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Obsidrax",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/obsidrax.jpg",
+  "raza": "Gólem",
+  "clase": "Mago",
+  "elemento": "Tierra",
+  "atk": 74,
+  "hp": 190,
+  "efectos": [
+   "Al ser invocado, su gravedad aplica Agotamiento por 2 turnos a todos los enemigos.",
+   "Al final de tu turno, lanza 3 cubos. Cada uno causa 25 de daño a un enemigo al azar.",
+   "La primera carta que el rival juega en cada uno de sus turnos le cuesta 2 de mana más, hasta un costo de 10. No se acumula con otras copias.",
+   "Colapso: una vez por turno, en tu turno, puedes pagar 3 de mana para que un enemigo a tu elección pierda 50 % de su HP máximo, hasta 200. Si es destruido, los demás enemigos reciben 60 de daño. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Aldebrand",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/aldebrand.jpg",
+  "raza": "Humano",
+  "clase": "Paladín",
+  "elemento": "Luz",
+  "atk": 70,
+  "hp": 190,
+  "efectos": [
+   "Al ser invocado, gana Aura de Escudo Sagrado.",
+   "Cuando destruye a un enemigo con su ataque, recuperas 60 HP y limpia 1 Maldición de cada aliado.",
+   "Gana 15 % de ATK por cada otro monstruo de Luz o Paladín en tu campo y cementerio, hasta 75 %.",
+   "Última cruzada: una vez por duelo, si fue destruido, al inicio de tu próximo turno revive con 100 % de su HP, Aura de Escudo Sagrado y Aura de Furia."
+  ]
+ },
+ {
+  "nombre": "Hirkanor",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/hirkanor.jpg",
+  "raza": "Bestia",
+  "clase": "Guerrero",
+  "elemento": "Acero",
+  "atk": 76,
+  "hp": 205,
+  "efectos": [
+   "Al ser invocado, puedes equiparle 1 Reliquia de tu mano sin pagar mana.",
+   "Gana 10 de ATK y 20 de HP máximo por cada Reliquia en tu campo.",
+   "Martillazo: una vez por turno, cuando causa daño a un enemigo con un ataque, destruye todas sus Reliquias y generas 1 de mana por cada una. Si no tenía, le aplica Aturdimiento por 1 turno.",
+   "Forja de guerra: una vez por turno, en tu turno, puedes equipar a un aliado 1 Reliquia de tu mazo o cementerio sin pagar mana. Con 3 o más Reliquias equipadas, Hirkanor ataca 1 vez más por turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Sylvaron",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/sylvaron.jpg",
+  "raza": "Espíritu",
+  "clase": "Ancestral",
+  "elemento": "Natura",
+  "atk": 57,
+  "hp": 205,
+  "efectos": [
+   "Al ser invocado, cada aliado recupera 30 % de su HP máximo y tú recuperas 100 HP.",
+   "Al inicio de tu turno, genera 1 de mana por cada otro monstruo Natura en tu campo, hasta 2. No se acumula con otras copias.",
+   "Cuando un aliado se cura por encima de su HP máximo, ese sobrante aumenta su HP máximo, hasta +50 % de su HP base. No se acumula con otras copias.",
+   "Renacer del bosque: una vez por turno, al final de tu turno, puedes pagar 2 de mana para revivir un monstruo Natura de tu cementerio que no sea Sylvaron, con 50 % de su HP. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Ventharis",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/ventharis.jpg",
+  "raza": "Espectro",
+  "clase": "Cazador",
+  "elemento": "Aire",
+  "atk": 70,
+  "hp": 110,
+  "efectos": [
+   "Dispara a distancia: sus ataques no activan Contraataque ni las Auras de Fuego, Espinas, Tóxica y Gélida.",
+   "Gana 30 % de probabilidad de crítico. Sus críticos aplican Sangrado por 2 turnos.",
+   "Centinela: la primera vez que el rival invoca un monstruo en cada turno, le dispara y le causa daño igual al 100 % de su ATK. No se acumula con otras copias.",
+   "Lluvia de flechas: una vez por turno, después de atacar, dispara 3 flechas a enemigos al azar con 50 % de su ATK. Cada una puede ser crítica. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Astraeon",
+  "tipo": "monstruo",
+  "costo": 9,
+  "img": "../imagenes/monstruos/astraeon.jpg",
+  "raza": "Astral",
+  "clase": "Mago",
+  "elemento": "Luz",
+  "atk": 113,
+  "hp": 180,
+  "efectos": [
+   "Al ser invocado, causa 120 de daño a un enemigo a tu elección.",
+   "Al final de cada turno, propio y rival, acumula 1 Estrella, máximo 6. Cada Estrella le da 8 % de ATK.",
+   "Una vez por turno, en tu turno, puedes consumir 2 Estrellas para robar 1 carta y generar 2 de mana.",
+   "Supernova: una vez por turno, al inicio de tu fase de batalla, puedes consumir todas sus Estrellas si tiene 3 o más. Por cada una, todos los enemigos reciben 40 de daño y el jugador rival 20."
+  ]
+ },
+ {
+  "nombre": "Noctharion",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/noctharion.jpg",
+  "raza": "Vampiro",
+  "clase": "Asesino",
+  "elemento": "Oscuridad",
+  "atk": 77,
+  "hp": 120,
+  "efectos": [
+   "Al ser invocado, gana Aura de Vampirismo por 2 turnos.",
+   "Una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Sangrado por 2 turnos. Causa 20 % más de daño a enemigos con Sangrado.",
+   "Cuando destruye a un enemigo con su ataque, absorbe su alma: gana 15 de ATK y 30 de HP máximo mientras siga en el campo, hasta 4 veces.",
+   "Paso sombrío: una vez por turno, después de atacar a un enemigo, ataca directamente al jugador rival con 70 % de su ATK, aunque controle monstruos. Recuperas HP igual al daño causado."
+  ]
+ },
+ {
+  "nombre": "Ossarkan",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/ossarkan.jpg",
+  "raza": "No Muerto",
+  "clase": "Nigromante",
+  "elemento": "Oscuridad",
+  "atk": 63,
+  "hp": 160,
+  "efectos": [
+   "Al ser invocado, puedes enviar las 2 primeras cartas de tu mazo al cementerio. Si alguna es un monstruo, invoca 1 Esqueleto.",
+   "Al final de tu turno, causa a un enemigo al azar 10 de daño por cada monstruo en ambos cementerios, hasta 100.",
+   "Tus demás No Muertos ganan 50 % de ATK. Mientras controles un No Muerto que no sea Ossarkan, Ossarkan no puede ser atacado. No se acumula con otras copias.",
+   "Alzar a los caídos: una vez por turno, en tu turno, puedes pagar 2 de mana para revivir en tu campo un monstruo del cementerio rival con 50 % de su HP. Mientras siga en el campo, también es No Muerto. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Dracodarkness",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/dracodarkness.jpg",
+  "raza": "Dragón",
+  "clase": "Segador",
+  "elemento": "Oscuridad",
+  "atk": 78,
+  "hp": 180,
+  "efectos": [
+   "Puedes destruir un monstruo de Oscuridad o Dragón de tu campo para invocar esta carta de tu mano sin pagar mana.",
+   "Una vez por turno, en tu turno, puedes hacer que Dracodarkness gane 10 de ATK y HP por cada carta en ambos cementerios (máximo 150) hasta el final del próximo turno del rival.",
+   "Si está en tu cementerio y 2 o más monstruos de tu campo fueron destruidos en la fase de batalla rival, puedes invocarlo al final de ese turno sin pagar mana.",
+   "Cuando robas esta carta, puedes descartarla para agregar de tu mazo a tu mano un monstruo Dragón o de Oscuridad. Si es de costo 6 o menos, puedes invocarlo sin pagar mana."
+  ]
+ },
+ {
   "nombre": "Magnastorm",
   "tipo": "reliquia",
   "costo": 2,
