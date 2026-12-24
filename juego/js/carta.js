@@ -55,6 +55,11 @@ const ORO_BANDA=`<defs><linearGradient id="oroB" gradientUnits="userSpaceOnUse" 
 <radialGradient id="oroF" gradientUnits="userSpaceOnUse" cx="200" cy="364" r="330"><stop stop-color="#5a3c0f"/><stop offset=".45" stop-color="#2c1d08"/><stop offset="1" stop-color="#150d03"/></radialGradient></defs>
 <circle cx="200" cy="855" r="520" fill="url(#oroB)"/>`;
 const ORO_FONDO=`<circle cx="200" cy="855" r="491" fill="url(#oroF)" stroke="#6b430a" stroke-width="2"/><g stroke="#ffd36b" stroke-opacity=".09">${Array.from({length:41},(_,k)=>{const a=(k-20)*4.5*Math.PI/180;return `<path d="M${200+Math.sin(a)*30} ${364+Math.cos(a)*30}L${200+Math.sin(a)*520} ${364+Math.cos(a)*520}"/>`}).join('')}</g>`;
+/* Fondos de la Rara: banda de platino pulido y panel de acero azulado */
+const PLATA_BANDA=`<defs><linearGradient id="plaB" gradientUnits="userSpaceOnUse" x1="0" x2="400" y1="0" y2="0"><stop stop-color="#6f86a3"/><stop offset=".2" stop-color="#f3f9ff"/><stop offset=".4" stop-color="#8ba3c0"/><stop offset=".6" stop-color="#fff"/><stop offset=".8" stop-color="#8098b6"/><stop offset="1" stop-color="#d5e4f4"/></linearGradient>
+<radialGradient id="plaF" gradientUnits="userSpaceOnUse" cx="200" cy="364" r="330"><stop stop-color="#3d5270"/><stop offset=".45" stop-color="#1b2636"/><stop offset="1" stop-color="#0b111a"/></radialGradient></defs>
+<circle cx="200" cy="855" r="520" fill="url(#plaB)"/>`;
+const PLATA_FONDO=ORO_FONDO.replace('url(#oroF)','url(#plaF)').replace('#6b430a','#4c607b').replace('#ffd36b','#d8ecff');
 /* Llama de mana: siempre azul, para que el costo se reconozca en cualquier carta */
 function llama(costo){const i='l'+(++uid);return `<div class="mana"><svg viewBox="0 0 100 132"><defs>
 <linearGradient id="${i}a" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#8fe6ff"/><stop offset=".45" stop-color="#2b8dff"/><stop offset="1" stop-color="#0c3fd0"/></linearGradient>
@@ -79,17 +84,17 @@ function crear(c,r){
  el.style.setProperty('--filo',`path(evenodd,"${aro(t,0,r?3.5:3)}${aro(t,11-g,11)}")`);
  const x=[131,177,223,269],y=v=>855-Math.sqrt(520*520-(v-200)**2);
  const sellos=x.map((v,n)=>`<g class="sello ${n<=r?'on':''}" style="--n:${n}" transform="translate(${v-16} ${y(v)-16}) scale(1.333)"><circle cx="12" cy="12" r="12" fill="#0b0d11"/><g class="apagado" fill="none" stroke-width="1.3">${sello(n)}</g>${n<=r?`<g class="enc" fill="none" stroke="${TONO[n]}" stroke-width="2" style="filter:drop-shadow(0 0 3px ${n===3?'#fff':TONO[n]})">${sello(n)}</g>`:''}</g>`).join('');
- let ch='';for(let k=0;k<(r===3?22:r===2?14:0);k++)ch+=`<i class="chispa" style="left:${4+Math.random()*90}%;top:${3+Math.random()*(k%4?46:92)}%;--d:${8+Math.random()*13}px;--v:${2.4+Math.random()*3}s;--r:${-Math.random()*5}s"></i>`;
+ let ch='';for(let k=0;k<[0,12,14,22][r];k++)ch+=`<i class="chispa" style="left:${4+Math.random()*90}%;top:${3+Math.random()*(k%4?46:92)}%;--d:${8+Math.random()*13}px;--v:${2.4+Math.random()*3}s;--r:${-Math.random()*5}s"></i>`;
  el.innerHTML=`<div class="lienzo"><div class="inclina"><div class="halo"></div>
  <div class="cara">
   <img class="arte" src="${c.img}" style="${foco(c)}" alt=""><div class="arte-luz"></div><div class="foil"></div>
   <div class="hoja"><svg class="panel" viewBox="0 0 400 860">${iris}
-   ${r===2?ORO_BANDA:`<circle cx="200" cy="855" r="520" fill="#10141a"/><circle cx="200" cy="855" r="520" fill="var(--c)" fill-opacity=".05"/>`}
-   <circle cx="200" cy="855" r="520" fill="none" stroke="${r===2?"#fff0b5":"var(--c)"}" stroke-width="2"/>
-   ${r===2?ORO_FONDO:`<circle cx="200" cy="855" r="491" fill="#0c0f14" stroke="var(--c)" stroke-opacity=".4"/>`}
-   <g class="runas" fill="none" stroke="${r===2?"#3a2405":"var(--c)"}" stroke-opacity="${r===2?1:.75}" stroke-width="${r===2?2:1.5}" stroke-linejoin="round">${circulo()}</g>
+   ${r===2?ORO_BANDA:r===1?PLATA_BANDA:`<circle cx="200" cy="855" r="520" fill="#10141a"/><circle cx="200" cy="855" r="520" fill="var(--c)" fill-opacity=".05"/>`}
+   <circle cx="200" cy="855" r="520" fill="none" stroke="${r===2?"#fff0b5":r===1?"#f4faff":"var(--c)"}" stroke-width="2"/>
+   ${r===2?ORO_FONDO:r===1?PLATA_FONDO:`<circle cx="200" cy="855" r="491" fill="#0c0f14" stroke="var(--c)" stroke-opacity=".4"/>`}
+   <g class="runas" fill="none" stroke="${r===2?"#3a2405":r===1?"#1d2b3e":"var(--c)"}" stroke-opacity="${r===2||r===1?1:.75}" stroke-width="${r===2||r===1?2:1.5}" stroke-linejoin="round">${circulo()}</g>
    ${sellos}
-   <path d="M40 430H360" stroke="${r===2?"#e0ab45":"var(--c)"}" stroke-opacity="${r===2?.7:.3}"/></svg>
+   <path d="M40 430H360" stroke="${r===2?"#e0ab45":r===1?"#cfe2f6":"var(--c)"}" stroke-opacity="${r===2||r===1?.7:.3}"/></svg>
   <div class="nombre"><span>${c.nombre}</span></div>
   <div class="linea">${t==='monstruo'?`<b>${c.elemento}</b><i>/</i>${c.raza}<i>/</i>${c.clase==='sin clase'?'Invocación':c.clase}`:t==='hechizo'?`<b>Hechizo</b>${c.efectos.slice(0,r+1).filter(e=>!e.startsWith('**')).length>1?'<i>/</i>Elige 1 efecto':''}`:'<b>Reliquia</b>'}</div>
   ${t==='monstruo'?`<div class="dato atk">${ESPADA}<strong>${c.atk}</strong></div><div class="dato hp">${CORAZON}<strong>${c.hp}</strong></div>`:''}
@@ -120,9 +125,11 @@ function ajustar(el){
  el.style.setProperty('--sube',Math.max(-284,496-438-[...u.children].reduce((s,l)=>s+l.offsetHeight,0)-(u.children.length-1)*(f+.25)*.55)+'px')}
  const n=el.querySelector('.nombre'),s=n.firstChild;let z=33;while(s.offsetWidth>n.clientWidth&&z>16)n.style.fontSize=--z+'px'}
 
+/* Destellos del formato reducido: lugares fijos, cada uno a su tiempo */
+const destellos=n=>[[16,14,15],[74,30,12],[34,58,11],[84,66,15],[10,74,10],[56,9,10]].slice(0,n).map(([x,y,d],k)=>`<i class="chispa" style="left:${x}%;top:${y}%;--d:${d}px;--v:${(2.6+k*.45).toFixed(2)}s;--r:${-(Math.random()*4).toFixed(2)}s"></i>`).join('');
 /* Formato reducido: dibujo, costo, elemento y valores */
 function mini(c,r){const d=document.createElement('div');d.className='mini r'+(r+1);d.style.setProperty('--c',c.color);
- d.innerHTML=`<div class="halo"></div><div class="borde"></div><div class="dentro"><img src="${c.img}" style="${foco(c,true)}" alt="${c.nombre}, ${RAREZAS[r]}"><div class="foil"></div>${c.atk?`<div class="pie"><span>${ESPADA}<b class="v-atk">${c.atk}</b></span><span>${CORAZON}<b class="v-hp">${c.hp}</b></span></div>`:`<div class="pie solo"${c.nombre.length>18?` style="font-size:${Math.max(.62,17/c.nombre.length).toFixed(2)}em"`:''}>${c.nombre}</div>`}<div class="brillo"></div></div>${llama(c.costo)}<div class="insignia elem"><svg viewBox="0 0 66 66">${insignia(r)}<g fill="none" stroke="var(--c)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round">${ICONO[c.elemento||c.tipo]}</g></svg></div>`;return d}
+ d.innerHTML=`<div class="halo"></div><div class="borde"></div><div class="dentro"><img src="${c.img}" style="${foco(c,true)}" alt="${c.nombre}, ${RAREZAS[r]}"><div class="foil"></div>${c.atk?`<div class="pie"><span>${ESPADA}<b class="v-atk">${c.atk}</b></span><span>${CORAZON}<b class="v-hp">${c.hp}</b></span></div>`:`<div class="pie solo"${c.nombre.length>18?` style="font-size:${Math.max(.62,17/c.nombre.length).toFixed(2)}em"`:''}><b class="nom">${c.nombre}</b></div>`}<div class="brillo"></div>${destellos([0,4,5,6][r])}</div>${llama(c.costo)}<div class="insignia elem"><svg viewBox="0 0 66 66">${insignia(r)}<g fill="none" stroke="var(--c)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round">${ICONO[c.elemento||c.tipo]}</g></svg></div>`;return d}
 
 /* Reverso: círculo de invocación con la llama de mana al centro */
 function reverso(){const e=document.createElement('div');e.className='carta dorso';e.style.setProperty('--c','#4db4ff');

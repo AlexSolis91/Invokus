@@ -118,13 +118,22 @@
 /* Común: blanco liso, sin brillo */
 .r1{--metal:#f1f3f5;--tinta:linear-gradient(#fff,#fff)}
 .r1 .marco-osc{background:#15191e}
-/* Rara: platino pulido con reflejo que recorre el marco, el dibujo y el nombre */
-.r2{--metal:linear-gradient(135deg,#465a75,#9db4cf 14%,#fff 21%,#cfe0f2 26%,#7d95b2 36%,#465a75 50%,#9db4cf 64%,#fff 71%,#cfe0f2 76%,#7d95b2 86%,#465a75);--tinta:linear-gradient(100deg,#93b0d2,#e6f1fc 18%,#fff 27%,#8ba7c9 42%,#cfe0f2 58%,#fff 73%,#93b0d2)}
-.r2 .marco-osc{background:linear-gradient(135deg,#33445a,#0e141c 30%,#2b3a4e 55%,#0b1017 80%,#33445a)}
-.r2 .marco,.mini.r2 .borde{animation-duration:4s}.r2 .nombre span{animation-duration:3.6s;filter:drop-shadow(0 0 5px #9fd0ff80)}
-.r2 .halo{opacity:.5;background:#8fc4ff}.r2 .dato{background:linear-gradient(160deg,#33445a,#161e29)}
-.r2 .brillo{opacity:1;mix-blend-mode:screen;background:linear-gradient(105deg,#0000 41%,#a9d4ff30 46%,#eef7ffa0 50%,#a9d4ff30 54%,#0000 59%);animation-duration:4.2s}
-.mini.r2 .brillo{display:block}
+/* Rara: platino pulido. Marco, banda y nombre de metal con un reflejo que los recorre, y destellos plateados */
+.r2{--metal:linear-gradient(135deg,#465a75,#9db4cf 14%,#fff 21%,#cfe0f2 26%,#7d95b2 36%,#465a75 50%,#9db4cf 64%,#fff 71%,#cfe0f2 76%,#7d95b2 86%,#465a75);--tam:560px 560px;--tinta:linear-gradient(#fff 15%,#e3eefa 40%,#a4bdd8 55%,#d3e3f4 66%,#fff 88%)}
+.r2 .marco-osc{background:linear-gradient(135deg,#4a6080,#141d29 30%,#3b4f69 55%,#111923 80%,#4a6080)}
+.r2 .marco,.mini.r2 .borde{animation-duration:4s}
+.r2 .nombre span,.mini.r2 .nom{background:linear-gradient(105deg,#0000 43%,#fff 48%,#fff 52%,#0000 57%),var(--tinta);background-size:320% 100%,100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflejo 3.4s ease-in-out infinite;filter:drop-shadow(0 0 5px #a9d6ffb0)}
+@keyframes reflejo{0%,20%{background-position:100% 0,0 0}75%,100%{background-position:0 0,0 0}}
+.r2 .halo{opacity:.55;background:#a5cfff}.r2 .dato{background:linear-gradient(160deg,#4a6080,#1b2635)}
+.r2 .linea i{color:#8ea6c2}.r2 .ver-ef{background:#2b3b50;border-color:#b9d0e8;color:#f1f8ff}
+.r2 .foil{opacity:.55;mix-blend-mode:soft-light;background:repeating-linear-gradient(115deg,#0000 0 60px,#fff 95px,#0000 130px 200px);background-size:221px 100%;animation:laminas 9s linear infinite}
+@keyframes laminas{to{background-position:221px 0}}
+.r2 .brillo{opacity:1;mix-blend-mode:screen;background:linear-gradient(105deg,#0000 40%,#a9d4ff38 45%,#f4faffc0 50%,#a9d4ff38 55%,#0000 60%);animation-duration:3.8s}
+.r2 .chispa{background:#f2f8ff;animation:titilar var(--v) ease-in-out var(--r) infinite}
+.mini.r2 .pie{background:linear-gradient(100deg,#182231,#4d6482 50%,#182231)}
+.mini.r2 .nom{--tinta:linear-gradient(#fff 20%,#dcebfa 50%,#b9d0e8 62%,#fff 85%);filter:drop-shadow(0 1px 1px #0b1119)}
+.mini .chispa{z-index:1}.mini .nom{font:inherit}
+@media (prefers-reduced-motion:reduce){.r2 .chispa{opacity:.7}}
 /* Sin botón: la hoja baja hasta el borde */
 .fija .hoja{transform:translateY(103px)}.fija.hechizo .hoja{transform:translateY(94px)}.fija .arte,.fija .arte-luz,.fija .foil{height:492px}
 .quieta-h .hoja,.quieta-h .efectos,.quieta-h .ver-ef svg{transition:none}

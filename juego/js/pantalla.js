@@ -162,6 +162,18 @@ function banda(t,ms=900){const b=$('banda');b.textContent=t;return anima(b,[{opa
 async function mostrar(c,txt,ms=1150){const d=document.createElement('div');d.className='muestra';if(E.turno===1)ver(c);const k=carta(c,.7,true);d.append(k);if(txt)d.insertAdjacentHTML('beforeend',`<p>${txt}</p>`);campo.append(d);ajustar(k);
  const t='translate(-50%,-50%)';await anima(d,[{opacity:0,transform:t+' scale(.7)'},{opacity:1,transform:t,offset:.16},{opacity:1,transform:t,offset:.86},{opacity:0,transform:t+' scale(.9)'}],ms);d.remove()}
 async function volar(c,a,b,ms=300){const d=document.createElement('div');d.className='vuela';d.append(ficha(c,K[0]));campo.append(d);const o=q=>`translate(${q.x-69*K[0]}px,${q.y-92*K[0]}px)`;await anima(d,[{transform:o(a)},{transform:o(b)}],ms,'cubic-bezier(.3,.1,.3,1)');d.remove()}
+/* De dónde sale cada carta: la última pila en que estuvo antes de llegar al campo */
+const origen=new Map();
+function rastrear(){E.j.forEach((j,p)=>{for(const z of ['tumba','mazo','mano'])for(const c of j[z])origen.set(c.id,{z,j:p})});for(const j of E.j)for(const l of [j.m,j.a])for(const c of l)if(c)origen.delete(c.id)}
+/* Una carta se alza del cementerio y vuela hasta su casilla */
+async function surgir(c,p,de){const o=PILAS[de.j].tumba,k=K[0],en=(x,y,s)=>`translate(${x-69*k}px,${y-92*k}px) scale(${s})`,arriba=o.y-(de.j?-26:58),d=document.createElement('div');
+ p.el.style.opacity=0;suena('maldicion');onda(o.x,o.y,'#5dffc0',true);chispas(o.x,o.y,'#8dffd8',36,4);
+ const halo=document.createElement('div');halo.className='portal';halo.style.cssText=`left:${o.x}px;top:${o.y}px`;campo.append(halo);anima(halo,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:.9,transform:'scale(1.1)',offset:.7},{opacity:0,transform:'scale(1.35)'}],1000).then(()=>halo.remove());
+ d.className='vuela alma';d.append(ficha(c,k));campo.append(d);
+ await anima(d,[{transform:en(o.x,o.y,.45),opacity:0,filter:'brightness(3) saturate(.3)'},{transform:en(o.x,arriba,1.25),opacity:1,filter:'brightness(1.5) saturate(.7)'}],430,'ease-out');
+ texto(c.id,'Desde el cementerio','#8dffd8');await espera(140);
+ await anima(d,[{transform:en(o.x,arriba,1.25),filter:'brightness(1.5) saturate(.7)'},{transform:en((o.x+p.x)/2,Math.min(arriba,p.y)-46,1.35),filter:'brightness(1.3)',offset:.5},{transform:en(p.x,p.y,p.y<384?K[1]/K[0]:1),filter:'none'}],520,'cubic-bezier(.45,0,.6,1)');
+ d.remove();p.el.style.opacity='';onda(p.x,p.y,'#5dffc0')}
 const manoXY=p=>p?{x:672,y:90}:{x:672,y:696};
 
 /* ---------- Batalla: las dos cartas en grande; la tuya siempre a la izquierda ---------- */
@@ -207,8 +219,9 @@ async function pasa(v){if(escena&&!(v.c===escena.idT&&['dano','escudo','egida','
  case 'curaJ':paneles();numero(PANEL[v.j].x,PANEL[v.j].y,'+'+v.n,'cura');apunta(`${v.j?'El rival recupera':'Recuperas'} ${v.n} HP.`);break;
  case 'venenoJ':paneles();apunta(`${v.j?'El rival recibe':'Recibes'} 1 Veneno.`);break;
  case 'limpiarJ':paneles();break;
- case 'invocar':case 'revivir':{const grande=v.ev==='invocar'&&defi(c).costo>6;apunta(`${quien(v.j)}: ${v.ev==='invocar'?'invoca a':'revive a'} ${c.n}.`);if(grande){$('velo').classList.add('on');await espera(420)}todo();const p=piezas.get(v.c);onda(p.x,p.y,p.color,grande);
-  if(v.ev==='revivir')await anima(p.el,[{transform:'translateY(40px) scale(.6)',opacity:0,filter:'brightness(3)'},{transform:'none',opacity:1,filter:'none'}],560);
+ case 'invocar':case 'revivir':{const de=origen.get(v.c),tumba=de&&de.z==='tumba',grande=v.ev==='invocar'&&defi(c).costo>6;apunta(`${quien(v.j)}: ${v.ev==='invocar'?'invoca a':'revive a'} ${c.n}${tumba?' desde el cementerio'+(de.j===v.j?'':de.j?' rival':' del jugador'):de&&de.z==='mazo'?' desde el mazo':''}.`);if(grande){$('velo').classList.add('on');await espera(420)}todo();const p=piezas.get(v.c);onda(p.x,p.y,p.color,grande);
+  if(tumba)await surgir(c,p,de);
+  else if(v.ev==='revivir')await anima(p.el,[{transform:'translateY(40px) scale(.6)',opacity:0,filter:'brightness(3)'},{transform:'none',opacity:1,filter:'none'}],560);
   else await anima(p.el,[{transform:`translateY(${v.j?-90:150}px) scale(2.1)`,opacity:0},{transform:`translateY(${v.j?-30:40}px) scale(1.5)`,opacity:1,offset:.55},{transform:'none',opacity:1}],grande?760:470,'cubic-bezier(.5,0,.7,1)');
   chispas(p.x,p.y+20,p.color,grande?70:30,grande?6:4);if(grande){sacudir();destello=1;setTimeout(()=>$('velo').classList.remove('on'),420)}await espera(110);break}
  case 'equipar':{apunta(`${quien(v.j)}: equipa ${c.n} a ${nombre(v.a)}.`);if(v.j)await mostrar(c,'Equipada a '+nombre(v.a),950);todo();const p=piezas.get(v.c),m=piezas.get(v.a);onda(p.x,p.y,p.color);if(m){chispas(m.x,m.y,p.color,26,3);onda(m.x,m.y,p.color)}await anima(p.el,[{transform:'scale(1.7)',opacity:0},{transform:'none',opacity:1}],330);break}
@@ -373,13 +386,13 @@ function portada(){Sonido.escena('menu');partida++;E=null;espero=resolver=sel=nu
 function comenzar(sem){Sonido.escena('duelo');const yo=++partida;sem=typeof sem==='number'?sem:Math.floor(Math.random()*2**31);const mz=Mazos.MAZOS,a=mz.find(m=>m.id===eleccion.mazo),b=mz.find(m=>m.id===eleccion.rival)||mz[Math.floor(Math.random()*mz.length)];
  E=Motor.crear([Mazos.lista(a,eleccion.rareza),Mazos.lista(b,eleccion.rareza)],sem);piezas.clear();mesa.replaceChildren();diario=[];sinAvisos=false;escena?.d.remove();escena=null;campo.querySelectorAll('.escena,.vuela,.muestra').forEach(x=>x.remove());vista={c:null,firma:''};pintaAuto();firmaP=firmaM='';firmaJ=['',''];const cara=m=>{const c=CARTAS.find(c=>c.nombre===m.cartas[0][0]);return {foto:c.img,foco:foco(c).slice(16)}};perfiles=[{nick:'Jugador',...cara(a)},{nick:'Rival',...cara(b)}];armarPaneles();espero=resolver=sel=null;$('portada').hidden=$('ventana').hidden=$('peticion').hidden=true;document.body.classList.add('duelo');todo();
  return correrDuelo(yo)}
-async function correrDuelo(yo){const gen=Motor.partida(E);let r=gen.next();
+async function correrDuelo(yo){const gen=Motor.partida(E);origen.clear();rastrear();let r=gen.next();
  while(!r.done){if(yo!==partida)return;const v=r.value;let x;if(v.q&&escena&&v.j===0&&!auto)await cerrarEscena();
   if(!v.q)await pasa(v);
   else if(v.j===1){if(v.q==='accion')await espera(420);if(yo!==partida)return;x=Rival.contestar(E,v,{muestras:3})}
   else if(auto){todo();if(v.q==='accion')await espera(420);if(yo!==partida)return;x=auto?Rival.contestar(E,v,{muestras:3}):await preguntar(v)}
   else x=await preguntar(v);
-  if(yo!==partida)return;r=gen.next(x)}}
+  if(yo!==partida)return;rastrear();r=gen.next(x)}}
 function escalar(){const e=Math.min(innerWidth/1344,innerHeight/756);campo.style.transform=`scale(${e}) translate(-50%,-50%)`}
 addEventListener('resize',escalar);escalar();portada();requestAnimationFrame(cuadro);
 document.fonts.ready.then(()=>document.querySelectorAll('.carta:not(.dorso)').forEach(ajustar));

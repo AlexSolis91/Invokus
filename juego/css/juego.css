@@ -91,6 +91,8 @@ html,body{height:100%;overflow:hidden;background:#06151c;color:#eef1f2;font:500 
 .pila.activa{box-shadow:0 0 0 2px #8fe3ff,0 0 18px 4px #3bb4ff}
 .pila .carta{pointer-events:none}
 .vuela{position:absolute;z-index:11;pointer-events:none;left:0;top:0}
+.vuela.alma{z-index:12}.vuela.alma .ficha{filter:drop-shadow(0 0 14px #5dffc0) drop-shadow(0 0 30px #1fae86)}
+.portal{position:absolute;z-index:10;width:150px;height:170px;margin:-85px 0 0 -75px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#d6fff0cc,#4dffb999 35%,#0f8f6a66 62%,#0000)}
 .banda{position:absolute;left:0;right:0;top:379px;transform:translateY(-50%);height:74px;display:grid;place-items:center;z-index:13;pointer-events:none;font:700 38px/1 "Almendra",serif;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,#0000,#071019e6 25%,#071019e6 75%,#0000);opacity:0}
 .peticion{position:absolute;left:672px;top:379px;transform:translate(-50%,-50%);z-index:14;background:#0b1118f5;border:1px solid #6fb6dd;padding:11px 16px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:17px;max-width:640px;width:max-content}
 .boton{font:700 16px/1.15 "Alegreya Sans",sans-serif;color:#e8eef2;background:#182430;border:1px solid #4d6276;padding:10px 16px;cursor:pointer;text-align:left}
