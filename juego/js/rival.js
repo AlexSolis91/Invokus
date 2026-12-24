@@ -23,8 +23,8 @@ function valorM(E,m){const f=m.f,a=atk(E,m),h=hp(E,m),mx=hpMax(E,m);let v=a*(1+c
  if(f.auras.Furia&&f.auras.Furia.exp<=E.num&&E.fase!=='batalla')v-=a*.25;
  if(f.tinieblas)v-=f.tinieblas.n*(E.fase==='principal2'?.5:.8);
  for(const r of M.equipadas(E,m))v+=6+r.r*6+(r.n==='Frostward'?28:r.n==='Egidion'?22:['Squegox','Malakrath','Verdanix'].includes(r.n)?12:r.n==='Zafragor'?r.f.cristales*3*(r.r>=2?1.6:1):['Chronaris','Lumenario','Grimnox','Astramor','Solferis','Zodiarys'].includes(r.n)?14:4);
- v+=(f.huesos||0)*4+(f.semillas||0)*14+(f.estrellas||0)*7+(M.intocable(E,m)?12:0)+(m.n==='Selendur'&&f.ataques>0&&f.de===E.turno&&E.fase!=='final'?12:0)+(m.n==='Vanargand'?(f.cadenas||0)*(m.r>=3?6:2):0)+(m.n==='Zahrakan'&&m.r>=3?(3-(f.deseos||'').length)*7:0);return Math.max(4,v)}
-function lado(E,p){const j=E.j[p];let v=0;for(const m of mons(E,p))v+=valorM(E,m);
+ v+=(f.cargas||0)*(m.r>=2?6:3);v+=(f.huesos||0)*4+(f.semillas||0)*14+(f.estrellas||0)*7+(M.intocable(E,m)?12:0)+(m.n==='Selendur'&&f.ataques>0&&f.de===E.turno&&E.fase!=='final'?12:0)+(m.n==='Vanargand'?(f.cadenas||0)*(m.r>=3?6:2):0)+(m.n==='Zahrakan'&&m.r>=3?(3-(f.deseos||'').length)*7:0);return Math.max(4,v)}
+function lado(E,p){const j=E.j[p];let v=0;for(const m of mons(E,p))if(m.f.vuelve==null)v+=valorM(E,m);for(const m of mons(E,1-p))if(m.f.vuelve!=null)v+=valorM(E,m); /* lo prestado por Sanguira sigue siendo de su dueño */
  v+=j.hp*.32+(j.hp<300?(j.hp-300)*.35:0);v+=Math.min(j.mana,8)*7+Math.max(0,j.mana-8)*2;v+=Math.min(j.mano.length,7)*24;v-=j.veneno*22;if(j.mazo.length<4)v-=(4-j.mazo.length)*45;
  for(const c of j.tumba){if(E.partida[c.id+':cruzada']===1)v+=valor(c)*.6;if(c.r>=3&&['Yagumaki el Castigo','Magnastorm','Drakocias','Nagunko'].includes(c.n))v+=6}return v}
 function evaluar(E,p){const [a,b]=[E.j[p],E.j[1-p]];if(a.caido||b.caido)return a.caido&&b.caido?0:a.caido?-1e6:1e6;return lado(E,p)-lado(E,1-p)}
@@ -39,6 +39,8 @@ function responder(E,q){const p=q.j;
  switch(q.ia){
  case 'danar':{const riv=l.filter(c=>c.f&&c.f.de!==p);return ids(mejor(riv.length?riv:l,vc).slice(0,q.max))}
  case 'reliquiaRival':{const riv=l.filter(c=>c.f.de!==p);return ids(mejor(riv.length?riv:l,vc).slice(0,riv.length?q.max:q.min))}
+ case 'marcar':case 'beso':return ids(mejor(l,c=>valorM(E,c)).slice(0,1));
+ case 'glacial':return ids(mejor(l,c=>{const d=(c.f.mald.Congelación?240:100)*(c.f.mald.Debilidad?1.5:1),h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*(d/h+(c.f.auras.Protección?0:.4))}).slice(0,1));
  case 'fulminar':return ids(mejor(l,c=>valorM(E,c)).slice(0,1));
  case 'alientoHP':return ids(mejor(l,c=>hp(E,c)).slice(0,1));
  case 'inmolar':{const en=E.j[1-p].m.filter(Boolean);return ids(mejor(l,c=>{const d=hpMax(E,c);return en.reduce((s,m)=>s+valorM(E,m)*(hp(E,m)<=d?1.3:.5*d/hp(E,m)),0)-valorM(E,c)}).slice(0,1))}
@@ -67,7 +69,7 @@ function responder(E,q){const p=q.j;
  case 'herido':return ids(mejor(l,c=>hpMax(E,c)-hp(E,c)).slice(0,1));
  case 'maldito':return ids(mejor(l,c=>Object.keys(c.f.mald).length*100+valorM(E,c)).slice(0,1));
  case 'revivir':return ids(mejor(l,valor).slice(0,q.max));
- case 'sacrificio':return ids(mejor(l,c=>-valorM(E,c)).slice(0,q.min||1));
+ case 'sacrificio':return ids(mejor(l,c=>(c.f&&c.f.vuelve!=null?1e4:0)-valorM(E,c)).slice(0,q.min||1));
  case 'tirar':return ids(mejor(l,c=>-jugable(c)+(c.n==='Fuerza Nebular'&&c.r>=1?80:0)+(['Drakocias','Magnastorm'].includes(c.n)&&c.r>=3?35:0)).slice(0,q.min||1));
  case 'resurgir':{const t=Math.max(0,...j.tumba.filter(c=>elem(c)==='Agua'&&c.n!=='Celotus').map(valor)),h=Math.max(...l.filter(c=>c.n!=='Celotus').map(valor),0);return ids(mejor(l,t>=h?c=>-jugable(c):valor).slice(0,1))}
  case 'hundir':return ids(mejor(l,c=>(elem(c)==='Agua'?1000:0)+valor(c)).slice(0,2));
@@ -85,7 +87,7 @@ function trasBatalla(E,p){if(E.fase!=='principal1'||E.num<3)return evaluar(E,p);
   let b=null,bv=-1e9;for(const x of o){const v=rapido(E,x,p);if(v>bv){bv=v;b=x}}if(bv<=0)break;correr(E,M.hacer(E,b))}
  E.fase='principal2';return evaluar(E,p)}
 /* Estimación sin copiar el duelo, para la batalla simulada */
-function rapido(E,x){const A=M.buscar(E,x.id);if(x.a==='J')return 50+atk(E,A);if(x.a==='azar')return 40;if(x.a==='todos')return 45+atk(E,A)*.6;
+function rapido(E,x){const A=M.buscar(E,x.id);if(x.a==='J')return 50+atk(E,A);if(x.a==='azar')return 40;if(x.a==='todos')return 45+atk(E,A)*.6;if(x.a==='tempestad')return mons(E,1-A.f.de).length>1?58+atk(E,A)*.5:5;
  const T=M.buscar(E,x.a),d=atk(E,A)*M.factor(E,A,T,false),h=hp(E,T)+(T.f.auras.Armadura?T.f.auras.Armadura.n:0),vt=valorM(E,T);if(T.f.auras.Escudo)return 6;
  return (d>=h?60+vt:vt*.5*d/h+1)-(d>h*2?6:0)-(T.f.auras.Contraataque&&d<h?atk(E,T)*.4:0)}
 function decidir(E,q,{muestras=3,fuerza=1}={}){const p=E.turno,ops=q.ops,sem=(E.sem^0x5bd1e995)|0;

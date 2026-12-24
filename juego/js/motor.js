@@ -54,7 +54,9 @@ function atk(E,M){const f=M.f,ene=mons(E,1-f.de).length;let pct=0,fijo=0;
  if(f.savia&&f.savia.exp>=E.num)pct+=f.savia.n;
  if(f.brote&&f.brote.num===E.num)fijo+=f.brote.n;
  if(f.tinieblas)fijo+=f.tinieblas.n;
- fijo+=6*(f.cadenas||0)+10*(f.coraza||0)+15*(f.almas||0);
+ if(f.cosecha&&f.cosecha.num===E.num)fijo+=f.cosecha.n;
+ fijo+=6*(f.cadenas||0)+10*(f.coraza||0)+15*(f.almas||0)+15*(f.viento||0)+12*(f.cargas||0)+15*(f.hoces||0);
+ if(es(M,'Mortagar')&&M.r>=1)pct+=.15*Math.min(4,mons(E,f.de).filter(m=>m!==M&&noMuerto(m)).length);
  if(es(M,'Hirkanor')&&M.r>=1)fijo+=10*relis(E,f.de).length;
  if(es(M,'Oceanus')&&M.r>=1)fijo+=10*aguaMuerta(E);
  fijo+=(10+5*ene)*lleva(E,M,'Magnastorm').length+10*lleva(E,M,'Squegox').length+30*lleva(E,M,'Malakrath').length+10*lleva(E,M,'Verdanix').length;
@@ -69,8 +71,12 @@ const hp=(E,M)=>{const m=hpMax(E,M);if(!M.f.letal&&M.f.dano>=m)return 1;return M
 function critico(E,M){let c=5+20*lleva(E,M,'Fuerza Nebular').length;if(es(M,'Arcana')&&M.r>=1)c+=15*equipadas(E,M).length;if(es(M,'Ventharis')&&M.r>=1)c+=30;if(M.f.auras.Frenesí)c+=50;if(lleva(E,M,'Voltaryon').length)c+=15;return Math.min(100,c)}
 const seguro=(E,M)=>M.f.critTurno===E.num;
 /* Suma de aumentos y reducciones: nunca se multiplican entre sí */
-function recibe(E,T){let s=0;if(T.f.mald.Debilidad)s+=.5;if(T.f.mald.Congelación)s+=.2;if(lleva(E,T,'Frostward').length)s-=.25;if(es(T,'Tectodón')&&T.r>=1)s-=.2;if(lleva(E,T,'Astramor',1).length)s-=.2;if(portadores(E,T.f.de,'Astramor',3).some(m=>m!==T))s-=.15;if(T.f.temple===E.num)s-=.25;if(es(T,'Musgarok')&&T.r>=2&&T.f.auras.Provocación)s-=.25;return s}
-function factor(E,A,T,crit,contra){let s=1;if(crit)s+=1;if(A.f.auras.Luz)s+=.1;if(!T)return s;
+function recibe(E,T){let s=0;if(T.f.mald.Debilidad)s+=.5;if(T.f.mald.Congelación)s+=.2;if(lleva(E,T,'Frostward').length)s-=.25;if(es(T,'Tectodón')&&T.r>=1)s-=.2;if(lleva(E,T,'Astramor',1).length)s-=.2;if(portadores(E,T.f.de,'Astramor',3).some(m=>m!==T))s-=.15;if(T.f.temple===E.num)s-=.25;if(es(T,'Musgarok')&&T.r>=2&&T.f.auras.Provocación)s-=.25;if(yunque(E,T))s-=.25;return s}
+/* Ferrumgar Secreta: los monstruos con Reliquias de su dueño pegan más y resisten más */
+const yunque=(E,M)=>equipadas(E,M).length>0&&tiene(E,M.f.de,'Ferrumgar',3).length>0;
+/* Vaelorn: la marca vive en los dos, así se pierde si cualquiera deja el campo */
+const marcaDe=(V,T)=>V.f.presa===T.id&&(T.f.marcas||'').includes('|'+V.id+'|'),marcadores=(E,T,r=0)=>tiene(E,1-T.f.de,'Vaelorn',r).filter(v=>marcaDe(v,T));
+function factor(E,A,T,crit,contra){let s=1;if(crit)s+=es(A,'Akagetsu')&&A.r>=1?1.5:1;if(A.f.auras.Luz)s+=.1;if(yunque(E,A))s+=.25;if(!contra&&es(A,'Grifaldor')&&A.r>=2&&!usado(E,A.id+':picada'))s+=.4;if(!T)return s;
  const a=elem(A),b=elem(T);
  if(VENTAJA[a].includes(b)){if(!T.f.auras.Luz)s+=.5}
  else if(VENTAJA[b].includes(a)&&!A.f.auras.Luz)s-=.5;
@@ -86,6 +92,8 @@ function factor(E,A,T,crit,contra){let s=1;if(crit)s+=1;if(A.f.auras.Luz)s+=.1;i
  if(!contra&&A.f.de!==T.f.de&&T.f.dano<=0&&lleva(E,A,'Heliondra',3).length)s+=.5;
  if(!contra&&A.f.de!==T.f.de&&A.f.runas===E.num)s+=.25; /* Valkirius Secreta */
  if(contra&&A.f.espejo===E.num)s+=.5; /* Zodiarys Secreta */
+ if(A.f.de!==T.f.de&&marcadores(E,T).length)s+=.2;
+ if(!contra&&A.f.de!==T.f.de&&es(A,'Mortagar')&&A.r>=2&&T.f.mald.Quemadura)s+=.3;
  if(!contra&&A.f.de!==T.f.de&&es(A,'Rapaxia')&&hp(E,T)<hpMax(E,T)*.5)s+=.3;
  return Math.max(0,s+recibe(E,T))}
 const relacion=(a,b)=>VENTAJA[a].includes(b)?1:VENTAJA[b].includes(a)?-1:0;
@@ -194,6 +202,7 @@ const portadores=(E,p,n,r=0)=>mons(E,p).filter(m=>lleva(E,m,n,r).length);
 const seco=(E,M)=>!!M.f.mald.Putrefacción||!!M.f.mald.Quemadura&&tiene(E,1-M.f.de,'Magmarius',1).length>0;
 function* curarM(E,M,n){if(!M.f||seco(E,M))return;const f=M.f,brota=!f.letal&&tiene(E,f.de,'Sylvaron',2).length>0;if(f.dano<=0&&!brota)return;n=red(n);let algo=false;
  if(f.dano>0){f.dano=Math.min(f.dano,hpMax(E,M));const a=f.dano;f.dano=Math.max(0,a-n);n-=a-f.dano;algo=true;yield {ev:'cura',c:M.id,n:a-f.dano};
+  if(a>f.dano&&tiene(E,f.de,'Sanguira',2).length)E['nube'+f.de]=(E['nube'+f.de]||0)+1; /* salen al terminar la acción */
   if(a>f.dano&&E.turno===f.de&&portadores(E,f.de,'Verdanix',2).length&&usar(E,f.de+':verdor',2))yield* mana(E,f.de,1)}
  /* Sylvaron Dorada: lo que sobra de la curación sube el HP máximo, hasta 50 % del HP base */
  const g=brota&&M.f===f?Math.min(n,red(f.hpB*.5)-(f.bosque||0)):0;if(g>0){f.bosque=(f.bosque||0)+g;f.hpX+=g;algo=true;yield {ev:'crece',c:M.id,n:g}}
@@ -244,8 +253,14 @@ function* alInvocar(E,c,p){const j=E.j[p],q=1-p;
  case 'Ignadón':for(const t of mons(E,q))yield* maldecir(E,t,'Quemadura',{turnos:2});break;
  case 'Morvenox':for(const t of mons(E,q))for(let i=0;i<2;i++)yield* maldecir(E,t,'Veneno');break;
  case 'Zahrakan':yield* aura(E,c,'Evasión');break;
+ case 'Grifaldor':for(const m of mons(E,p).filter(m=>elem(m)==='Aire'))yield* aura(E,m,'Evasión');break;
+ case 'Ursakar':for(const k of ['Provocación','Gélida'])yield* aura(E,c,k,{exp:finRival(E,p,1)});break;
+ case 'Vaelorn':yield* marcar(E,c,p);break;
+ case 'Sanguira':for(const t of mons(E,q))yield* maldecir(E,t,'Sangrado',{turnos:2});break;
+ case 'Calabrixa':yield* calabaza(E,p);break;
+ case 'Falcedrax':yield* lluvia(E,q,8,25);break;
  case 'Fulgoroth':{const l=mons(E,q),x=Math.max(...l.map(m=>atk(E,m)));if(l.length)yield* maldecir(E,uno(E,l.filter(m=>atk(E,m)===x)),'Confusión',{turnos:1});break}
- case 'Mekatronidas':{const l=new Set();for(let i=0;i<5;i++){const v=mons(E,q).filter(m=>!m.f.letal);if(!v.length)break;const t=uno(E,v);l.add(t);yield* danarM(E,t,20*Math.max(0,1+recibe(E,t)),{tipo:'efecto'})}for(const m of l)if(moribundo(E,m))yield* destruir(E,m,{});break}
+ case 'Mekatronidas':yield* lluvia(E,q,5,20);break;
  case 'Drakocias':for(const t of mons(E,q))yield* maldecir(E,t,'Congelación',{turnos:2});break;
  case 'Tectodón':if(mons(E,q).length){yield {ev:'temblor',c:c.id};yield* rafaga(E,mons(E,q),40)}break;
  case 'Obsidrax':for(const t of mons(E,q))yield* maldecir(E,t,'Agotamiento',{turnos:2});break;
@@ -261,25 +276,43 @@ function* limpiarUna(E,t,p){if(!t||!t.f)return;const l=Object.keys(t.f.mald);if(
  if(l.length>1){const orden=['Congelación','Aturdimiento','Posesión','Silencio','Confusión','Veneno','Quebranto','Debilidad','Agotamiento','Sangrado','Putrefacción','Quemadura','Incitar'];const ia=orden.find(x=>l.includes(x));k=(yield {q:'opcion',j:p,texto:'¿Qué Maldición limpias?',ops:l.map(x=>({v:x,t:x})),ia})||ia;if(!l.includes(k))k=ia}
  yield* limpiar(E,t,k)}
 function* reviveAzekiel(E,a,t,p){const ok=yield* revivir(E,t,p,.5);if(ok&&a.r>=2){yield* aura(E,t,'Protección',{exp:finTurnos(E,p,2)});yield* aura(E,t,'Escudo',{n:2})}}
+/* Impactos de n de daño a monstruos de q al azar; las destrucciones se resuelven al final */
+function* lluvia(E,q,veces,n){const l=new Set();for(let i=0;i<veces;i++){const v=mons(E,q).filter(m=>!m.f.letal);if(!v.length)break;const t=uno(E,v);l.add(t);yield* danarM(E,t,n*Math.max(0,1+recibe(E,t)),{tipo:'efecto'})}for(const m of l)if(moribundo(E,m))yield* destruir(E,m,{})}
+function* marcar(E,v,p){const [t]=yield* elegir(E,p,'Vaelorn: elige a qué enemigo marcar',mons(E,1-p).filter(m=>!marcaDe(v,m)),{ia:'marcar'});if(!t||!v.f)return;v.f.presa=t.id;t.f.marcas=(t.f.marcas||'')+'|'+v.id+'|';yield {ev:'marca',c:t.id,a:v.id}}
+function* calabaza(E,p){if(!libres(E.j[p].m))return false;return yield* invocar(E,nueva(E,'Calabaza Voraz',0,p,true),p)}
+/* Sanguira Secreta: control prestado. f.vuelve recuerda a qué lado regresa */
+function* tomarControl(E,M,p){const i=hueco(E.j[p].m);if(i<0)return false;const f=M.f;f.vuelve=f.de;E.j[f.de].m[f.pos]=null;f.de=p;f.pos=i;f.ataques=f.extra=0;E.j[p].m[i]=M;yield {ev:'control',c:M.id,j:p};return true}
+function* devolver(E,p){for(const M of mons(E,p)){if(!M.f||M.f.vuelve==null)continue;yield* soltar(E,M);const f=M.f,q=f.vuelve,i=hueco(E.j[q].m);
+ if(i<0){E.j[p].m[f.pos]=null;aTumba(E,M);yield {ev:'seFue',c:M.id,j:p};if(!M.gen)yield* enviado(E,p);continue}
+ E.j[p].m[f.pos]=null;delete f.vuelve;f.de=q;f.pos=i;E.j[q].m[i]=M;yield {ev:'control',c:M.id,j:q,fin:true}}}
+/* Lo que espera a que termine la acción: murciélagos de Sanguira y Refundir de Ferrumgar */
+function* pendientes(E){for(const p of [E.turno,1-E.turno]){
+ while(E['nube'+p]>0){E['nube'+p]--;const [s]=tiene(E,p,'Sanguira',2),l=mons(E,1-p);if(!s||!l.length||!usar(E,p+':nube',5)){E['nube'+p]=0;break}const t=uno(E,l);yield {ev:'salto',c:s.id,a:[t.id],murcielago:true};yield* rafaga(E,[t],25)}
+ const j=E.j[p],l=(E['fundir'+p]||[]).map(id=>j.tumba.find(c=>c.id===id)).filter(Boolean);E['fundir'+p]=[];const [g]=tiene(E,p,'Ferrumgar',2);if(!g||!l.length||j.mana<1||usado(E,p+':refundir'))continue;
+ const [c]=yield* elegir(E,p,'Ferrumgar: puedes pagar 1 de mana para recuperar una Reliquia',l,{min:0,ia:'tomar'});if(!c)continue;usar(E,p+':refundir');yield {ev:'efecto',c:g.id};yield* mana(E,p,-1);sacar(j.tumba,c);j.mano.push(c);yield {ev:'recuperar',j:p,c:c.id}}}
+const cayoR=(E,a,de)=>{if(a.dueno===de)E['fundir'+de]=[...E['fundir'+de]||[],a.id]};
 function* esqueleto(E,p){if(!libres(E.j[p].m))return false;return yield* invocar(E,nueva(E,'Esqueleto',0,p,true),p)}
 function nueva(E,n,r,p,gen){return {id:'c'+(++E.uid),n,r,dueno:p,gen:!!gen,f:null}}
 function* revivir(E,c,p,pct){if(!libres(E.j[p].m)||!sacarTumba(E,c))return false;colocar(E,c,p);const m=hpMax(E,c);c.f.dano=m-red(m*pct);yield {ev:'revivir',c:c.id,j:p};return true}
 /* n: Cristales que Zafragor trae de su portador anterior */
 function* equipar(E,c,p,M,n=c.f&&c.f.cristales||0){const j=E.j[p],i=hueco(j.a);if(i<0||!M.f)return false;c.f={de:p,pos:i,port:M.id};if(c.n==='Zafragor')c.f.cristales=Math.min(5,n+1);j.a[i]=c;yield {ev:'equipar',c:c.id,a:M.id,j:p};
+ for(const g of tiene(E,p,'Ferrumgar'))if(M.f&&M.f.dano>0){yield {ev:'efecto',c:g.id};yield* curarM(E,M,hpMax(E,M)*.15)}
  if(c.n==='Lumenario'&&c.r>=1)yield* aura(E,M,'Protección',{exp:finTurnos(E,p,2)});
  if(c.n==='Astramor')yield* aura(E,M,'Armadura',{pct:.2,exp:finRival(E,p,1)});
  if(c.n==='Azurfang'&&E.turno===p&&j.mazo.length&&usar(E,p+':azurfang'))yield* robar(E,p,1);
  return true}
-function* soltar(E,M){for(const a of equipadas(E,M)){E.j[M.f.de].a[a.f.pos]=null;aTumba(E,a);yield {ev:'reliquiaFuera',c:a.id}}}
+function* soltar(E,M){for(const a of equipadas(E,M)){E.j[M.f.de].a[a.f.pos]=null;aTumba(E,a);cayoR(E,a,M.f.de);yield {ev:'reliquiaFuera',c:a.id}}}
 function* quitar(E,M){yield* soltar(E,M);E.j[M.f.de].m[M.f.pos]=null}
-function* destruirR(E,a){if(!a.f)return false;E.j[a.f.de].a[a.f.pos]=null;const de=a.f.de;aTumba(E,a);yield {ev:'destruirR',c:a.id,j:de};return true}
+function* destruirR(E,a){if(!a.f)return false;E.j[a.f.de].a[a.f.pos]=null;const de=a.f.de;aTumba(E,a);cayoR(E,a,de);yield {ev:'destruirR',c:a.id,j:de};return true}
 function* sacrificar(E,M){const p=M.f.de;yield* quitar(E,M);aTumba(E,M);yield {ev:'sacrificar',c:M.id,j:p};if(!M.gen)yield* enviado(E,p)}
 function* aMano(E,c){const rel=esRel(c),p=c.f.de;if(rel)E.j[p].a[c.f.pos]=null;else yield* quitar(E,c);c.f=null;if(!c.gen)E.j[c.dueno].mano.push(c);yield {ev:'aMano',c:c.id,j:p}}
 function* aMazo(E,c){const rel=esRel(c),p=c.f.de;if(rel)E.j[p].a[c.f.pos]=null;else yield* quitar(E,c);c.f=null;if(!c.gen){E.j[c.dueno].mazo.push(c);mezclar(E,E.j[c.dueno].mazo)}yield {ev:'aMazo',c:c.id,j:p}}
 function* danarM(E,M,n,o={}){n=red(n);if(!M.f||n<=0)return 0;const antes=hp(E,M);if(antes===1&&M.f.dano>=hpMax(E,M))M.f.dano=hpMax(E,M)-1;
  M.f.dano+=n;if(M.f.dano>=hpMax(E,M))M.f.letal=true;yield {ev:'dano',c:M.id,n,crit:!!o.crit,tipo:o.tipo||'ataque',rel:o.rel||0};
  for(const v of tiene(E,M.f.de,'Nautilus',2))if(v!==M&&!v.f.letal&&v.f.dano>0&&usar(E,v.id+':coraza',2))yield* curarM(E,v,hpMax(E,v)*.15);
- return Math.min(antes,n)}
+ const real=Math.min(antes,n);if(o.tipo==='veneno')yield* savar(E,1-M.f.de,real);return real}
+/* Zarzavor Dorada: el daño de Veneno a los monstruos rivales cura a Zarzavor y a su dueño, hasta 120 por turno */
+function* savar(E,p,n){const [z]=tiene(E,p,'Zarzavor',2).filter(m=>!m.f.letal).sort((a,b)=>b.f.dano-a.f.dano),k=p+':savia';n=Math.min(red(n),120-(E.usos[k]||0));if(!z||n<=0)return;E.usos[k]=(E.usos[k]||0)+n;yield* curarM(E,z,n);yield* curarJ(E,p,n)}
 const moribundo=(E,M)=>M.f&&M.f.letal;
 
 const esqueletoDe=(E,M)=>mons(E,M.f.de).find(m=>m.n==='Esqueleto'),kobaltionDe=(E,M)=>E.j[M.f.de].mano.find(c=>c.n==='Kobaltion'&&c.r>=3);
@@ -291,7 +324,10 @@ function salvaciones(E,M){const p=M.f.de,o=[];if(lleva(E,M,'Squegox',2).length)o
  if(es(M,'Karonte')&&M.r>=3&&esqueletoDe(E,M)&&!usado(E,M.id+':salvar'))o.push({v:'karonte',t:'Destruir un Esqueleto en su lugar'});
  if(kobaltionDe(E,M)&&M.n!=='Kobaltion'&&(def(M).raza==='Dragón'||elem(M)==='Rayo')&&!usado(E,p+':kobaltion'))o.push({v:'kobaltion',t:'Devolverlo a tu mano e invocar a Kobaltion'});
  if(escudero(E,M))o.push({v:'petrauro',t:'Petrauro lo protege y pierde 20 % de su HP máximo'});
- if(es(M,'Ignadón')&&M.r>=3&&!E.partida[M.id+':extincion'])o.push({v:'ignadon',t:'Negarse a la extinción (una vez por duelo)'});return o}
+ if(es(M,'Ignadón')&&M.r>=3&&!E.partida[M.id+':extincion'])o.push({v:'ignadon',t:'Negarse a la extinción (una vez por duelo)'});
+ if(es(M,'Monolithor')&&M.r>=3&&!E.partida[M.id+':nucleo'])o.push({v:'monolithor',t:'Sobrecarga (una vez por duelo)'});return o}
+/* Estas son automáticas: no pueden dejarse destruir */
+const TERCOS=['ignadon','monolithor'];
 /* Ignadón Secreta: sobrevive y hace arder dos veces a los enemigos con Quemadura */
 function* extincion(E,M,p){E.partida[M.id+':extincion']=1;const m=hpMax(E,M);M.f.dano=m-red(m*.3);M.f.letal=false;yield {ev:'salvado',c:M.id};
  yield* aura(E,M,'Furia',{exp:proximoTurno(E,p)});const l=mons(E,1-p).filter(t=>t.f.mald.Quemadura);
@@ -301,11 +337,12 @@ function* destruir(E,M,o){if(!M||!M.f)return false;const p=M.f.de,j=E.j[p],letal
  if(!o.inevitable){
   const sq=lleva(E,M,'Squegox',2)[0],esq=esqueletoDe(E,M),ko=kobaltionDe(E,M),ops=salvaciones(E,M);
   if(ops.length){
-   const terco=ops.some(o=>o.v==='ignadon'); /* la de Ignadón es automática: no puede dejarse destruir */
-   const r=terco&&ops.length===1?'ignadon':yield {q:'opcion',j:p,c:M.id,texto:def(M).nombre+' va a ser destruido. ¿'+(terco?'Cómo lo evitas':'Quieres evitarlo')+'?',ops:terco?ops:[...ops,{v:'',t:'Dejar que sea destruido'}],ia:M.gen&&ops[0].v==='petrauro'?'':ops[0].v};
+   const terco=ops.some(o=>TERCOS.includes(o.v));
+   const r=terco&&ops.length===1?ops[0].v:yield {q:'opcion',j:p,c:M.id,texto:def(M).nombre+' va a ser destruido. ¿'+(terco?'Cómo lo evitas':'Quieres evitarlo')+'?',ops:terco?ops:[...ops,{v:'',t:'Dejar que sea destruido'}],ia:M.gen&&ops[0].v==='petrauro'?'':ops[0].v};
    const pe=r==='petrauro'&&escudero(E,M);
    if(pe){usar(E,p+':petrauro');const m=hpMax(E,M),n=red(hpMax(E,pe)*.2);yield {ev:'efecto',c:pe.id};pe.f.dano+=n;yield {ev:'dano',c:pe.id,n,tipo:'costo',rel:0};M.f.dano=m-red(m*.2);M.f.letal=false;yield {ev:'salvado',c:M.id};return false}
    if(r==='ignadon'){yield* extincion(E,M,p);return !M.f}
+   if(r==='monolithor'){E.partida[M.id+':nucleo']=1;const m=hpMax(E,M);M.f.dano=m-red(m*.25);M.f.letal=false;M.f.cargas=5;yield {ev:'salvado',c:M.id};yield {ev:'descarga',j:1-p};for(const t of mons(E,1-p))yield* maldecir(E,t,'Aturdimiento',{turnos:1});return false}
    if(r==='squegox'&&sq){yield* destruirR(E,sq);const m=hpMax(E,M);M.f.dano=letal?m-red(m*.3):Math.max(0,M.f.dano-red(m*.3));M.f.letal=false;yield {ev:'salvado',c:M.id};return false}
    const sol=lleva(E,M,'Solferis',2).sort((a,b)=>b.r-a.r)[0];
    if(r==='solferis'&&sol){const fenix=sol.r>=3,sigue=fenix&&!E.partida[p+':solferis'];if(sigue)E.partida[p+':solferis']=1;else yield* destruirR(E,sol);
@@ -316,7 +353,7 @@ function* destruir(E,M,o){if(!M||!M.f)return false;const p=M.f.de,j=E.j[p],letal
    if(r==='kobaltion'&&ko&&j.mano.includes(ko)){usar(E,p+':kobaltion');yield* aMano(E,M);sacar(j.mano,ko);yield* invocar(E,ko,p);
     if(ko.f){yield* aura(E,ko,'Furia',{exp:finTurnos(E,p,2)});yield* maldecir(E,ko,'Debilidad',{turnos:2})}return false}
   }}
- const mag=j.tumba.find(c=>c.n==='Magnastorm'&&c.r>=3),cel=j.tumba.filter(c=>c.n==='Celotus').sort((a,b)=>b.r-a.r).find(c=>c.r>=2),deuda=M.f.deuda,mudo=callado(M),zaf=lleva(E,M,'Zafragor',3).map(z=>[z,z.f.cristales]),egi=lleva(E,M,'Egidion');
+ const mag=j.tumba.find(c=>c.n==='Magnastorm'&&c.r>=3),cel=j.tumba.filter(c=>c.n==='Celotus').sort((a,b)=>b.r-a.r).find(c=>c.r>=2),deuda=M.f.deuda,mudo=callado(M),zaf=lleva(E,M,'Zafragor',3).map(z=>[z,z.f.cristales]),egi=lleva(E,M,'Egidion'),vael=marcadores(E,M,2);
  if(E.fase==='batalla'&&E.turno!==p)E.usos[p+':caidos']=(E.usos[p+':caidos']||0)+1; /* Dracodarkness Dorada */
  yield* quitar(E,M);aTumba(E,M);yield {ev:'destruir',c:M.id,j:p,n:M.n};
  for(const z of egi){const d=E.j[z.dueno];if(sacar(d.tumba,z)){d.mazo.push(z);mezclar(E,d.mazo);yield {ev:'alMazo',j:z.dueno,c:z.id}}}
@@ -324,6 +361,9 @@ function* destruir(E,M,o){if(!M||!M.f)return false;const p=M.f.de,j=E.j[p],letal
   const [t]=yield* elegir(E,p,'Zafragor: puedes equiparlo a otro monstruo con sus Cristales',l,{min:0,ia:'aliado'});if(t){sacarTumba(E,z);yield* equipar(E,z,p,t,n)}}}));
  cola.push({p,*fn(){if(!mudo||deuda)yield* alMorir(E,M,p,deuda)}});
  if(cel&&!M.gen&&M.n!=='Celotus'&&elem(M)==='Agua')cola.push({p,*fn(){yield* celotusVuelve(E,p,cel)}});
+ for(const v of vael)cola.push({p:1-p,*fn(){if(!v.f||!usar(E,v.id+':presa'))return;yield {ev:'efecto',c:v.id};if(E.j[1-p].mazo.length)yield* robar(E,1-p,1);if(v.f)yield* marcar(E,v,1-p)}});
+ for(const q of [0,1])for(const k of tiene(E,q,'Falcedrax',2))cola.push({p:q,*fn(){if(!k.f||k.f.letal)return;if((k.f.hoces||0)<6){k.f.hoces=(k.f.hoces||0)+1;yield {ev:'contador',c:k.id,k:'Hoces'}}yield* curarM(E,k,hpMax(E,k)*.1)}});
+ if(M.n==='Calabaza Voraz')cola.push({p,*fn(){for(const k of tiene(E,p,'Calabrixa',1)){yield {ev:'efecto',c:k.id};for(const t of mons(E,1-p))yield* maldecir(E,t,'Veneno')}}});
  if(M.n==='Esqueleto')cola.push({p,*fn(){for(const k of tiene(E,p,'Karonte'))if(k.f.huesos<5){k.f.huesos++;yield {ev:'hueso',c:k.id}}}});
  if(!M.gen){cola.push({p,*fn(){yield* venganza(E,p)}});cola.push({p,*fn(){yield* enviado(E,p)}});
   for(const q of [0,1])cola.push({p:q,*fn(){const k=tiene(E,q,'Karonte',1)[0];if(k&&libres(E.j[q].m)){yield {ev:'efecto',c:k.id};yield* esqueleto(E,q)}}})}
@@ -371,8 +411,8 @@ function* trasVeneno(E,victima){const p=1-victima,j=E.j[p];
  if(t&&libres(j.m)&&!usado(E,p+':nagunkoT')&&azar(E)<.1){usar(E,p+':nagunkoT');yield* revivir(E,t,p,1)}
  const m=j.mano.find(c=>c.n==='Nagunko'&&c.r>=3),l=j.mazo.filter(c=>elem(c)==='Veneno');
  if(m&&l.length&&libres(j.m)&&!usado(E,p+':nagunkoM')&&azar(E)<.1){usar(E,p+':nagunkoM');yield* descartar(E,p,m);const c=uno(E,l);if(libres(j.m)&&sacar(j.mazo,c)){mezclar(E,j.mazo);yield* invocar(E,c,p)}}}
-function* venenos(E,p){for(const m of mons(E,p)){if(!m.f||!m.f.mald.Veneno)continue;yield* danarM(E,m,hpMax(E,m)*.05*m.f.mald.Veneno.n,{tipo:'veneno'});yield* trasVeneno(E,p);if(moribundo(E,m))yield* destruir(E,m,{})}
- const j=E.j[p];if(j.veneno){yield* danarJ(E,p,HP*.02*j.veneno,{tipo:'veneno'});yield* trasVeneno(E,p)}}
+function* venenos(E,p,solo){for(const m of mons(E,p)){if(!m.f||!m.f.mald.Veneno)continue;yield* danarM(E,m,hpMax(E,m)*.05*m.f.mald.Veneno.n,{tipo:'veneno'});yield* trasVeneno(E,p);if(moribundo(E,m))yield* destruir(E,m,{})}
+ const j=E.j[p];if(j.veneno&&!solo){yield* danarJ(E,p,HP*.02*j.veneno,{tipo:'veneno'});yield* trasVeneno(E,p)}}
 /* La Quemadura de los monstruos l, del jugador p, causa su daño de inmediato y sin gastar turnos */
 function* avivar(E,l,p,veces){for(const t of l)for(let i=0;i<veces;i++)if(t.f)yield* arder(E,t,p);for(const t of l)if(moribundo(E,t))yield* destruir(E,t,{})}
 /* Un daño de Quemadura a m, del jugador p, y lo que provocan con él Ascuara y Volcanus rivales */
@@ -389,7 +429,7 @@ function objetivos(E,A){if(A.f.mald.Confusión)return [...mons(E,0),...mons(E,1)
  const l=mons(E,1-A.f.de).filter(m=>atacable(E,m)),i=A.f.mald.Incitar;
  if(es(A,'Rapaxia')&&A.r>=2)return l;
  if(i&&i.en[E.num]){const x=l.find(m=>m.id===i.en[E.num]);if(x)return [x]}
- const pr=l.filter(m=>provoca(E,m));return pr.length?pr:l}
+ const pr=l.filter(m=>provoca(E,m)),mia=es(A,'Vaelorn')&&A.r>=1&&l.find(m=>marcaDe(A,m)&&!pr.includes(m));return pr.length?mia?[...pr,mia]:pr:l}
 /* Ataques por turno: 1, los ganados por efectos y los de Mekatronidas por Reliquia */
 const ataquesDe=(E,M)=>1+M.f.extra+(libre(M)?1:0)+(es(M,'Hirkanor')&&M.r>=3&&equipadas(E,M).length>=3?1:0)+(es(M,'Mekatronidas')&&M.r>=2?equipadas(E,M).length:0)+(lleva(E,M,'Zafragor',3).some(z=>z.f.cristales>=5)?1:0)+(lleva(E,M,'Heliondra',3).length?1:0)+(es(M,'Castor el Nórdico')&&M.r>=3&&poblado(E)>=5?1:0);
 const puedeAtacar=(E,M)=>M.f&&M.f.de===E.turno&&M.f.ataques<ataquesDe(E,M)&&listo(M)&&!poseido(E,M);
@@ -407,23 +447,26 @@ function* golpe(E,A,T,o={}){if(!A.f)return;const p=A.f.de,q=T?T.f.de:1-p,ene=q!=
  if(T){const y=E.j[q].tumba.find(c=>c.n==='Yagumaki el Castigo'&&c.r>=3);
   if(y&&ene&&E.j[q].mana>=1&&E.turno===p&&!usado(E,q+':yagumaki')&&(yield* siNo(E,q,'Yagumaki: ¿pagar 1 de mana para que '+T.n+' gane Furia y Contraataque este turno?',y,hp(E,T)>atk(E,A)*factor(E,A,T,false)))){usar(E,q+':yagumaki');yield* mana(E,q,-1);yield* aura(E,T,'Furia',{exp:E.num});yield* aura(E,T,'Contraataque',{exp:E.num})}}
  const directo=es(A,'Zahrakan')&&A.r>=2&&usar(E,A.id+':puño')||!!T&&ene&&lleva(E,A,'Umbrakar',3).length>0&&usar(E,A.id+':tajo');
+ const picada=es(A,'Grifaldor')&&A.r>=2&&usar(E,A.id+':picada'),luna=A.f.luna===E.num,acecho=!!T&&ene&&es(A,'Vaelorn')&&A.r>=1&&marcaDe(A,T);
  if(T&&!directo&&T.f.auras.Evasión&&azar(E)<.3){yield {ev:'esquiva',c:T.id};
+  for(const g of tiene(E,q,'Grifaldor',1))if((g.f.viento||0)<4){g.f.viento=(g.f.viento||0)+1;yield {ev:'contador',c:g.id,k:'Viento'}}
   for(const z of tiene(E,q,'Zahrakan',1))if(A.f&&!A.f.letal&&usar(E,z.id+':respuesta',2)){yield {ev:'efecto',c:z.id};yield* danarM(E,A,atk(E,z)*.5*(1+recibe(E,A)),{tipo:'efecto'})}
   if(A.f&&moribundo(E,A))yield* destruir(E,A,{});return}
  const presa=T&&ene&&es(A,'Xenodactyl')&&A.r>=3&&!!T.f.mald.Debilidad&&usar(E,A.id+':presa');
  const volt=o.critico!==false&&E.turno===p&&lleva(E,A,'Voltaryon',3).length>0&&usar(E,A.id+':voltio');
  const crit=presa||volt||o.critico!==false&&(seguro(E,A)||azar(E)*100<critico(E,A));
- const n=red(atk(E,A)*(o.mult||1)*factor(E,A,T,crit));
+ const n=red(atk(E,A)*(o.mult||1)*(factor(E,A,T,crit)+(picada?.4:0)));
  if(T&&ene&&es(A,'Akravex'))yield* maldecir(E,T,'Veneno');
  if(!T){const real=yield* danarJ(E,q,n,{crit});if(A.f.auras.Vampirismo)yield* curarM(E,A,real*.3);if(n>0)yield* trasDirecto(E,A,p,q);yield* guardia(E,q)}
- else{let real=0,sobra=0,evitado=-1;const lejos=es(A,'Ventharis')||lleva(E,A,'Heliondra').length>0,congelado=!!T.f.mald.Congelación,sangra=!!T.f.mald.Sangrado,muestra={prov:provoca(E,T),elem:elem(T)};
+ else{let real=0,sobra=0,evitado=-1,roto=false;const lejos=es(A,'Ventharis')||lleva(E,A,'Heliondra').length>0,congelado=!!T.f.mald.Congelación,sangra=!!T.f.mald.Sangrado,muestra={prov:provoca(E,T),elem:elem(T)};
   const egida=lleva(E,T,'Egidion').sort((a,b)=>b.r-a.r)[0];if(egida&&usar(E,T.id+':egidion')){evitado=egida.r;yield {ev:'egida',c:T.id}}
-  else if(T.f.auras.Escudo&&!directo){if(--T.f.auras.Escudo.n<=0)delete T.f.auras.Escudo;yield {ev:'escudo',c:T.id}}
-  else{let m=n;const ar=!directo&&T.f.auras.Armadura;
+  else if(T.f.auras.Escudo&&!directo&&!luna){if(--T.f.auras.Escudo.n<=0)delete T.f.auras.Escudo;yield {ev:'escudo',c:T.id}}
+  else{let m=n;const ar=!directo&&!luna&&!(ene&&es(A,'Falcedrax')&&A.r>=1)&&T.f.auras.Armadura;
    if(ar&&m>0){const ab=Math.min(ar.n,m);ar.n-=ab;m-=ab;if(ar.n<=0)delete T.f.auras.Armadura;yield {ev:'armadura',c:T.id,n:ab,roto:ar.n<=0,resto:m}}
    real=yield* danarM(E,T,m,{crit,rel:relacion(elem(A),elem(T))});if((directo||presa)&&ene)sobra=Math.max(0,m-real)}
-  if(congelado&&T.f.mald.Congelación&&!(ene&&es(A,'Vanargand')&&A.r>=2)){quitarControl(E,T,'Congelación',proximoTurno(E,q));yield {ev:'romper',c:T.id}}
+  if(congelado&&T.f.mald.Congelación&&!(ene&&es(A,'Vanargand')&&A.r>=2)){quitarControl(E,T,'Congelación',proximoTurno(E,q));yield {ev:'romper',c:T.id};roto=ene}
   const vivo=()=>T.f&&!T.f.letal;
+  if(vivo()&&es(T,'Monolithor')&&(T.f.cargas||0)<5){T.f.cargas=(T.f.cargas||0)+1;yield {ev:'contador',c:T.id,k:'Cargas'}}
   if(real>0){
    if(ene)for(const z of lleva(E,A,'Zafragor'))if(z.f.cristales<5){z.f.cristales++;yield {ev:'contador',c:z.id,k:'Cristales'}}
    if(ene&&lleva(E,A,'Verdanix').length&&usar(E,p+':brisa',2)){yield {ev:'brisa',c:A.id};yield* curarJ(E,p,30);const [h]=mons(E,p).filter(m=>!m.f.letal).sort((a,b)=>hp(E,a)/hpMax(E,a)-hp(E,b)/hpMax(E,b)||hp(E,a)-hp(E,b));if(h)yield* curarM(E,h,hpMax(E,h)*.1)}
@@ -433,6 +476,9 @@ function* golpe(E,A,T,o={}){if(!A.f)return;const p=A.f.de,q=T?T.f.de:1-p,ene=q!=
    if(ene&&es(A,'Radagorn')&&A.f.gastadas&&A.f.gastadas.num===E.num&&A.f.gastadas.n>=2)yield* danarJ(E,q,real,{tipo:'efecto'});
    if(ene&&A.f.elemento===muestra.elem)yield* danarJ(E,q,real,{tipo:'efecto'});
    if(es(A,'Nagunko')&&vivo())yield* maldecir(E,T,'Veneno');
+   if(ene&&es(A,'Zarzavor')){if(vivo())yield* maldecir(E,T,'Veneno');if(A.f&&!A.f.letal)yield* curarM(E,A,real*.2)}
+   if(ene&&vivo()&&es(A,'Mortagar')&&A.r>=2)yield* maldecir(E,T,'Quemadura',{turnos:2});
+   if(ene&&vivo()&&es(A,'Falcedrax')&&A.r>=1)yield* maldecir(E,T,'Sangrado',{turnos:2});
    if(ene&&vivo()&&lleva(E,A,'Squegox',1).length&&azar(E)<.6)yield* maldecir(E,T,'Aturdimiento');
    if(ene&&vivo()&&lleva(E,A,'Malakrath',1).length&&!usado(E,A.id+':pudre')&&(yield* maldecir(E,T,'Putrefacción')))usar(E,A.id+':pudre');
    if(vivo()&&lleva(E,A,'Frostward',1).length&&hp(E,A)<hpMax(E,A)*.5)yield* maldecir(E,T,'Congelación',{turnos:1});
@@ -459,12 +505,15 @@ function* golpe(E,A,T,o={}){if(!A.f)return;const p=A.f.de,q=T?T.f.de:1-p,ene=q!=
   if(ene&&es(A,'Barakus')&&real>0&&(muestra.prov||def(T).clase==='Guardián')){const l=mons(E,q).filter(m=>m!==T);for(const m of l)yield* danarM(E,m,real*.25*(1+recibe(E,m)),{tipo:'efecto'});for(const m of l)if(moribundo(E,m))yield* destruir(E,m,{})}
   if(ene&&es(A,'Fulgoroth')&&A.r>=2&&real>0){const l=mezclar(E,mons(E,q).filter(m=>m!==T)).slice(0,2);if(l.length)yield {ev:'salto',c:T.id,a:l.map(m=>m.id)};for(const m of l)yield* danarM(E,m,real*.5*(1+recibe(E,m)),{tipo:'efecto'});for(const m of l)if(moribundo(E,m))yield* destruir(E,m,{})}
   if(ene&&real>0&&T.f&&es(T,'Petrauro')&&T.r>=2&&mons(E,p).length&&usar(E,T.id+':temblor')){yield {ev:'efecto',c:T.id};const l=mons(E,p),d=hpMax(E,T)*.1;for(const m of l)yield* danarM(E,m,d*(1+recibe(E,m)),{tipo:'efecto'});for(const m of l)if(moribundo(E,m))yield* destruir(E,m,{})}
+  if(roto){const l=mons(E,q).filter(m=>m!==T);if(l.length&&tiene(E,p,'Ursakar',2).length&&usar(E,p+':metralla',2)){yield {ev:'salto',c:T.id,a:l.map(m=>m.id),metralla:true};yield* rafaga(E,l,50)}}
   if(moribundo(E,T)){const ven=T.f.mald.Veneno?T.f.mald.Veneno.n:0,entero=hpMax(E,T);if((yield* destruir(E,T,{}))){
    if(ven&&ene&&es(A,'Morvenox')&&A.r>=2&&mons(E,q).length){const t=uno(E,mons(E,q));if(A.f)yield {ev:'efecto',c:A.id};for(let i=0;i<ven&&t.f&&!(t.f.mald.Veneno&&t.f.mald.Veneno.n>=5);i++)yield* maldecir(E,t,'Veneno')}
-   if(sobra)yield* danarJ(E,q,sobra,{tipo:'efecto'});if(A.f&&ene)yield* alMatar(E,A,p,q,entero)}}
-  if(T.f&&T.f.auras.Contraataque&&A.f&&!lejos){yield {ev:'contra',c:T.id};yield* danarM(E,A,atk(E,T)*factor(E,T,A,false,true),{tipo:'contra',rel:relacion(elem(T),elem(A))});
+   if(sobra)yield* danarJ(E,q,sobra,{tipo:'efecto'});if(A.f&&ene){if(picada&&E.turno===p){A.f.extra++;yield {ev:'efecto',c:A.id}}yield* alMatar(E,A,p,q,entero)}}}
+  if(T.f&&T.f.auras.Contraataque&&A.f&&!lejos&&!acecho){yield {ev:'contra',c:T.id};yield* danarM(E,A,atk(E,T)*factor(E,T,A,false,true),{tipo:'contra',rel:relacion(elem(T),elem(A))});
    if(moribundo(E,A)&&(yield* destruir(E,A,{}))&&ene&&T.f&&es(T,'Kobaltion')&&T.r>=2)yield* mana(E,q,3)}
   if(evitado>=1&&A.f){if(evitado>=2&&ene)yield* maldecir(E,A,'Aturdimiento',{turnos:2});yield* rafaga(E,[A],40)}}
+ if(T&&ene&&T.f&&!T.f.letal)for(const v of marcadores(E,T,3))if(v!==A&&T.f&&usar(E,p+':astral',2)){yield {ev:'salto',c:v.id,a:[T.id],flecha:true};yield* rafaga(E,[T],atk(E,v))}
+ if(crit&&A.f&&es(A,'Akagetsu')&&A.r>=2&&E.turno===p&&usar(E,A.id+':filo')){A.f.extra++;yield {ev:'efecto',c:A.id}}
  if(crit&&A.f){
   if(lleva(E,A,'Fuerza Nebular',2).length&&usar(E,A.id+':nebula',2))yield* mana(E,p,2);
   if(lleva(E,A,'Fuerza Nebular',3).length&&usar(E,p+':nebulaD')){yield {ev:'efecto',c:A.id};for(let i=0;i<2;i++)yield* golpe(E,A,null,{mult:.5,critico:false})}
@@ -517,6 +566,9 @@ function* alMatar(E,A,p,q,entero){const j=E.j[p];
  if(lleva(E,A,'Valkirius',1).length)yield* curarM(E,A,40);
  if(es(A,'Castor el Nórdico')&&A.r>=1)yield* curarM(E,A,hpMax(E,A)*.2);
  if(es(A,'Magmarius')&&A.r>=2){const l=mons(E,q).filter(m=>m.f.mald.Quemadura);if(l.length){yield {ev:'salto',c:A.id,a:l.map(m=>m.id),lava:true};yield* rafaga(E,l,60);if(!A.f)return}}
+ if(A.f.siega)yield* danarJ(E,q,50,{tipo:'efecto'});
+ if(es(A,'Akagetsu'))yield* aura(E,A,'Frenesí',{exp:finTurnos(E,p,2)});
+ if(es(A,'Mortagar'))yield* esqueleto(E,p);
  if(es(A,'Tsunagor')&&A.r>=2&&usar(E,A.id+':furor',2)){A.f.extra++;yield {ev:'efecto',c:A.id}}
  if(es(A,'Rapaxia')&&A.r>=1&&usar(E,A.id+':caza')){yield* aura(E,A,'Sigilo');yield* mana(E,p,1)}
  if(es(A,'Barakus')&&A.r>=3&&libres(j.a)&&!usado(E,A.id+':equipo')){const l=[...j.tumba.filter(esRel),...ordenado(j.mazo.filter(esRel))];
@@ -559,6 +611,7 @@ function* embestir(E,A,t){A.f.ataques++;const marca=T=>T?{c:T,f:T.f}:'J',confuso
    if(A.f&&azar(E)<.5){const s=mons(E,A.f.de).filter(m=>!m.f.auras.Luz);if(s.length)yield* aura(E,uno(E,s),'Luz')}}return o}
  if(confuso){const l=blanco();if(!l.length)return null;const T=uno(E,l),o=marca(T);yield {ev:'confuso',c:A.id};yield* golpe(E,A,T);return o}
  if(t==='todos'){const l=mons(E,1-A.f.de).filter(m=>atacable(E,m)),k=1.5/l.length;for(const m of l)if(m.f&&A.f)yield* golpe(E,A,m,{mult:k});return null}
+ if(t==='tempestad'){usar(E,A.id+':tempestad');yield* mana(E,A.f.de,-3);yield {ev:'tempestad',c:A.id};A.f.siega=true;for(const m of mons(E,1-A.f.de).filter(m=>atacable(E,m)))if(m.f&&A.f)yield* golpe(E,A,m);if(A.f)delete A.f.siega;return null}
  const T=t==='J'?null:buscar(E,t),o=marca(T);yield* golpe(E,A,T);return o}
 /* El ataque de asistencia es un golpe suelto: no gasta el ataque del turno ni activa otra Asistencia */
 function* asistir(E,A,p,o){const puede=m=>m!==A&&m.f&&listo(m)&&!m.f.mald.Confusión&&!poseido(E,m);let van=[];
@@ -676,7 +729,8 @@ function legales(E){const p=E.turno,q=1-p,j=E.j[p],o=[];
    if(!mons(E,q).length){o.push({t:'atacar',id:m.id,a:es(m,'Erenmus')?'azar':'J'});continue}
    const l=objetivos(E,m);if(es(m,'Erenmus')){if(l.length)o.push({t:'atacar',id:m.id,a:'azar'})}
    else for(const x of l)o.push({t:'atacar',id:m.id,a:x.id});
-   if(elem(m)==='Fuego'&&lleva(E,m,'Magnastorm',1).length&&mons(E,q).filter(x=>atacable(E,x)).length>1)o.push({t:'atacar',id:m.id,a:'todos'})}
+   if(elem(m)==='Fuego'&&lleva(E,m,'Magnastorm',1).length&&mons(E,q).filter(x=>atacable(E,x)).length>1)o.push({t:'atacar',id:m.id,a:'todos'});
+   if(es(m,'Falcedrax')&&m.r>=3&&j.mana>=3&&!usado(E,m.id+':tempestad')&&mons(E,q).some(x=>atacable(E,x)))o.push({t:'atacar',id:m.id,a:'tempestad'})}
   o.push({t:'principal2'});return o}
  const sitio=libres(j.m)>0;
  for(const c of j.mano){const d=def(c);
@@ -701,6 +755,11 @@ function legales(E){const p=E.turno,q=1-p,j=E.j[p],o=[];
   if(es(m,'Hirkanor')&&m.r>=3&&libres(j.a)&&!usado(E,p+':hirkanor')&&(j.mazo.some(esRel)||j.tumba.some(esRel)))o.push({t:'hab',id:m.id,h:'forja'});
   if(es(m,'Astraeon')&&m.r>=2&&(m.f.estrellas||0)>=2&&j.mazo.length&&!usado(E,m.id+':estela'))o.push({t:'hab',id:m.id,h:'estela'});
   if(es(m,'Ossarkan')&&m.r>=3&&sitio&&j.mana>=2&&!usado(E,p+':ossarkan')&&E.j[q].tumba.some(esMon))o.push({t:'hab',id:m.id,h:'alzar'});
+  if(es(m,'Grifaldor')&&m.r>=3&&j.mana>=2&&!usado(E,p+':vendaval')&&ligeros(E,q).length)o.push({t:'hab',id:m.id,h:'vendaval'});
+  if(es(m,'Ursakar')&&m.r>=3&&j.mana>=2&&!usado(E,p+':glacial')&&mons(E,q).length)o.push({t:'hab',id:m.id,h:'glacial'});
+  if(es(m,'Monolithor')&&m.r>=2&&(m.f.cargas||0)>=3&&!usado(E,m.id+':nucleo')&&mons(E,q).length)o.push({t:'hab',id:m.id,h:'nucleo'});
+  if(es(m,'Sanguira')&&m.r>=3&&j.mana>=3&&sitio&&!usado(E,p+':beso')&&besables(E,q).length)o.push({t:'hab',id:m.id,h:'beso'});
+  if(es(m,'Calabrixa')&&m.r>=3&&!usado(E,p+':noche')&&mons(E,q).length&&mons(E,p).some(x=>x.n==='Calabaza Voraz'))o.push({t:'hab',id:m.id,h:'noche'});
   if(es(m,'Morvenox')&&m.r>=3&&!usado(E,p+':morvenox')&&mons(E,q).some(x=>x.f.mald.Veneno))o.push({t:'hab',id:m.id,h:'estallar'});
   if(es(m,'Zahrakan')&&m.r>=3&&!usado(E,p+':deseo')&&deseos(E,m).length)o.push({t:'hab',id:m.id,h:'deseo'});
   if(es(m,'Selendur')&&m.r>=3&&j.mana>=2&&mons(E,q).length&&!usado(E,p+':selendur'))o.push({t:'hab',id:m.id,h:'equilibrio'});
@@ -712,6 +771,7 @@ function legales(E){const p=E.turno,q=1-p,j=E.j[p],o=[];
  for(const c of j.tumba){
   if(c.n==='Mekatronidas'&&c.r>=3&&!usado(E,p+':mekaS')&&j.tumba.filter(esRel).length>=2)o.push({t:'hab',id:c.id,h:'reensamblar'});
   if(c.n==='Nautilus'&&c.r>=3&&!mons(E,p).length&&mons(E,q).length>=2&&!usado(E,p+':nautilus')&&j.tumba.filter(hundido).length>=2)o.push({t:'hab',id:c.id,h:'abismo'});
+  if(c.n==='Mortagar'&&c.r>=3&&!usado(E,p+':mortagar')&&mons(E,p).filter(noMuerto).length>=2)o.push({t:'hab',id:c.id,h:'juramento'});
   if(c.n==='Drakocias'&&c.r>=3&&!usado(E,p+':drako')&&mons(E,p).filter(ofrenda).length>=2)o.push({t:'hab',id:c.id,h:'despertar'});
   if(c.n==='Arkael'&&c.r>=2&&sitio&&!usado(E,p+':arkaelT')){const l=j.mano.filter(esMon);if(l.length>=2&&costoDe(l)>=8)o.push({t:'hab',id:c.id,h:'ascender'})}
   if(c.n==='Oceanus'&&c.r>=2&&!usado(E,p+':oceanusT')&&j.mano.filter(x=>elem(x)==='Agua').length>=2&&j.mazo.length>=1)o.push({t:'hab',id:c.id,h:'retorno'});
@@ -727,11 +787,13 @@ const solar=t=>elem(t)==='Oscuridad'||noMuerto(t)?180:90;
 const DESEO={F:'Fortuna: robas 2 cartas',P:'Poder: Furia y Vampirismo a un aliado',V:'Vida: Vitalidad de 40 % y Evasión a un aliado'};
 const deseos=(E,m)=>Object.keys(DESEO).filter(k=>!(m.f.deseos||'').includes(k)&&(k!=='F'||E.j[m.f.de].mazo.length>=2));
 const buscaAzekiel=c=>esMon(c)&&c.n!=='Azekiel'&&(def(c).clase==='Paladín'||elem(c)==='Luz');
+const ligeros=(E,q)=>mons(E,q).filter(m=>def(m).costo<=4),besables=(E,q)=>mons(E,q).filter(m=>m.f.mald.Sangrado&&!equipadas(E,m).length);
 const hundido=x=>esMon(x)&&x.n!=='Nautilus';
 const costoDe=l=>l.reduce((s,c)=>s+def(c).costo,0);
 const tributo=m=>elem(m)==='Agua'&&def(m).costo>=4;
 const ofrenda=m=>elem(m)==='Hielo'||def(m).raza==='Dragón';
-function* hacer(E,x){const p=E.turno,q=1-p,j=E.j[p];
+function* hacer(E,x){yield* resolver(E,x);yield* pendientes(E)}
+function* resolver(E,x){const p=E.turno,q=1-p,j=E.j[p];
  if(x.t==='batalla'){yield* entrarBatalla(E);return}
  if(x.t==='principal2'){yield* salirBatalla(E);return}
  if(x.t==='fin')return;
@@ -801,6 +863,13 @@ function* hacer(E,x){const p=E.turno,q=1-p,j=E.j[p];
  case 'estela':usar(E,c.id+':estela');c.f.estrellas-=2;yield* mana(E,p,2);yield* robar(E,p,1);break;
  case 'alzar':{const [t]=yield* elegir(E,p,'Ossarkan: elige qué monstruo del cementerio rival alzar',E.j[q].tumba.filter(esMon),{min:0,ia:'revivir'});if(!t)break;usar(E,p+':ossarkan');yield* mana(E,p,-2);
   if(yield* revivir(E,t,p,.5))t.f.nomuerto=true;break}
+ case 'vendaval':{const [t]=yield* elegir(E,p,'Grifaldor: elige qué enemigo de costo 4 o menos vuelve a la mano',ligeros(E,q),{min:0,ia:'danar'});if(!t)break;usar(E,p+':vendaval');yield* mana(E,p,-2);yield* aMano(E,t);for(const m of mons(E,p))yield* aura(E,m,'Evasión',{exp:E.num+1});break}
+ case 'glacial':{const [t]=yield* elegir(E,p,'Ursakar: elige a quién causar 100 de daño y congelar (200 si ya está congelado)',mons(E,q),{min:0,ia:'glacial'});if(!t)break;usar(E,p+':glacial');yield* mana(E,p,-2);const f=t.f;yield {ev:'salto',c:c.id,a:[t.id],metralla:true};yield* rafaga(E,[t],f.mald.Congelación?200:100);if(t.f&&t.f===f)yield* maldecir(E,t,'Congelación',{turnos:2});break}
+ case 'nucleo':usar(E,c.id+':nucleo');c.f.cargas-=3;yield {ev:'descarga',j:q};yield* rafaga(E,mons(E,q),80);break;
+ case 'beso':{const [t]=yield* elegir(E,p,'Sanguira: elige de qué enemigo tomar el control este turno',besables(E,q),{min:0,ia:'beso'});if(!t)break;usar(E,p+':beso');yield* mana(E,p,-3);yield* tomarControl(E,t,p);break}
+ case 'noche':{usar(E,p+':noche');let n=0;for(const m of mons(E,p).filter(m=>m.n==='Calabaza Voraz'))if(yield* destruir(E,m,{}))n++;const l=mons(E,q);if(n&&l.length){if(c.f)yield {ev:'salto',c:c.id,a:l.map(m=>m.id),alma:true,calabaza:true};yield* rafaga(E,l,40*n)}break}
+ case 'juramento':{usar(E,p+':mortagar');let n=0;for(const m of yield* elegir(E,p,'Mortagar: elige 2 No Muertos de tu campo que serán destruidos',mons(E,p).filter(noMuerto),{min:2,max:2,ia:'sacrificio'}))if(yield* destruir(E,m,{}))n++;
+  if(n<2||!libres(j.m)||!sacar(j.tumba,c))break;yield* invocar(E,c,p);if(c.f)for(const k of ['Furia','Frenesí'])yield* aura(E,c,k,{exp:finTurnos(E,p,2)});break}
  case 'reciclar':{usar(E,p+':megaT');const [m]=yield* elegir(E,p,'Megatormenta: elige qué monstruo sacrificar',mons(E,p),{ia:'sacrificio'});yield* sacrificar(E,m);sacar(j.tumba,c);j.mazo.push(c);mezclar(E,j.mazo);yield {ev:'alMazo',j:p,c:c.id};yield* robar(E,p,1);yield* mana(E,p,2);break}
  }}
 
@@ -816,6 +885,12 @@ function* entrarBatalla(E){const p=E.turno,q=1-p;E.fase='batalla';yield {ev:'fas
  if(tiene(E,p,'Fulgoroth',3).length&&E.j[p].mana>=2&&mons(E,q).length&&usar(E,p+':fulgoroth')){const m=tiene(E,p,'Fulgoroth',3)[0],[t]=yield* elegir(E,p,'Fulgoroth: puedes pagar 2 de mana para disipar las Auras de un enemigo y aplicarle Silencio',mons(E,q),{min:0,ia:'silenciar'});
   if(t){yield* mana(E,p,-2);yield {ev:'efecto',c:m.id};for(const k of Object.keys(t.f.auras)){quitarAura(t,k);yield {ev:'disipar',c:t.id,k}}yield* maldecir(E,t,'Silencio',{turnos:1})}}
  for(const m of portadores(E,p,'Valkirius',3))if(mons(E,q).length>=3){m.f.extra++;m.f.runas=E.num;yield {ev:'efecto',c:m.id}}
+ /* Akagetsu Secreta: paga HP para que todos sus ataques sean críticos e ignoren Escudo Sagrado y Armadura */
+ for(const m of tiene(E,p,'Akagetsu',3)){const n=red(hpMax(E,m)*.25);if(hp(E,m)<=n||!(yield* siNo(E,p,'Akagetsu: ¿perder '+n+' de HP para que todos sus ataques de este turno sean críticos e ignoren Escudo Sagrado y Armadura?',m,listo(m)&&!poseido(E,m)&&hp(E,m)-n>=15)))continue;
+  m.f.dano+=n;m.f.critTurno=m.f.luna=E.num;yield {ev:'luna',c:m.id};yield {ev:'dano',c:m.id,n,tipo:'costo',rel:0}}
+ /* Zarzavor Secreta: los Venenos de los monstruos rivales dañan sin gastarse */
+ {const [z]=tiene(E,p,'Zarzavor',3).sort((a,b)=>atk(E,b)-atk(E,a)),n=mons(E,q).reduce((s,m)=>s+(m.f.mald.Veneno?m.f.mald.Veneno.n:0),0);
+  if(z&&n&&usar(E,p+':cosecha')){z.f.cosecha={n:Math.min(100,10*n),num:E.num};yield {ev:'cosecha',c:z.id,n:z.f.cosecha.n,a:mons(E,q).filter(m=>m.f.mald.Veneno).map(m=>m.id)};yield* venenos(E,q,true)}}
  yield* cenizas(E,p);
  {const m=tiene(E,p,'Tectodón',3).sort((a,b)=>atk(E,b)-atk(E,a))[0],l=mons(E,q),d=t=>atk(E,m)*(t.f.mald.Aturdimiento?2:1);
   if(m&&l.length&&E.j[p].mana>=3&&!usado(E,p+':cataclismo')&&(yield* siNo(E,p,'Tectodón: ¿pagar 3 de mana para causar '+atk(E,m)+' de daño a todos los enemigos? El doble a los que tengan Aturdimiento.',m,l.some(t=>d(t)>=hp(E,t))||l.reduce((s,t)=>s+d(t),0)>=120))){
@@ -849,6 +924,8 @@ function* inicioTurno(E){const p=E.turno,q=1-p,j=E.j[p];E.fase='inicio';E.usos={
  for(const o of tiene(E,p,'Oceanus')){const l=[...mons(E,q),...relis(E,q)];if(!o.f||!j.mano.length||!l.length)continue;
   const [c]=yield* elegir(E,p,'Oceanus: puedes descartar 1 carta para devolver una carta rival a la mano',j.mano,{min:0,ia:'tirarCaro'});
   if(c){yield* descartar(E,p,c);const l2=[...mons(E,q),...relis(E,q)];const [t]=yield* elegir(E,p,'Oceanus: elige qué carta rival vuelve a la mano',l2,{ia:'danar'});if(t)yield* aMano(E,t)}}
+ if(tiene(E,p,'Sanguira',1).length)for(const m of mons(E,p))yield* aura(E,m,'Vampirismo',{exp:E.num});
+ yield* pendientes(E);
  E.fase='principal1';yield {ev:'fase',f:'principal1',j:p}}
 /* Zodiarys: al inicio del turno rival, los portadores de p eligen un Aura */
 function* zodiaco(E,p){const una=function*(m,z){const f=m.f,sig=!(f.sinSigilo>=E.num)&&!f.auras.Sigilo,frag=hp(E,m)<Math.max(120,hpMax(E,m)*.6);
@@ -866,6 +943,7 @@ function* finTurno(E){const p=E.turno,q=1-p,j=E.j[p];E.fase='final';yield {ev:'f
  E.alFinal=[];
  {const s=tiene(E,p,'Sylvaron',3)[0],l=j.tumba.filter(c=>esMon(c)&&elem(c)==='Natura'&&c.n!=='Sylvaron');if(s&&l.length&&j.mana>=2&&libres(j.m)){const [t]=yield* elegir(E,p,'Sylvaron: puedes pagar 2 de mana para revivir un monstruo Natura con 50 % de su HP',l,{min:0,ia:'revivir'});
   if(t){yield* mana(E,p,-2);yield {ev:'efecto',c:s.id};yield* revivir(E,t,p,.5)}}}
+ for(const z of tiene(E,p,'Zarzavor',1)){const l=mezclar(E,mons(E,q)).slice(0,2);if(!z.f||!l.length)continue;yield {ev:'efecto',c:z.id};for(const t of l)yield* maldecir(E,t,'Veneno')}
  for(const o of tiene(E,p,'Obsidrax',1)){if(!o.f||!mons(E,q).length)continue;yield {ev:'efecto',c:o.id};const l=new Set();for(let i=0;i<3;i++){const v=mons(E,q).filter(m=>!m.f.letal);if(!v.length)break;const t=uno(E,v);l.add(t);yield* danarM(E,t,25*Math.max(0,1+recibe(E,t)),{tipo:'efecto'})}for(const m of l)if(moribundo(E,m))yield* destruir(E,m,{})}
  for(const o of tiene(E,p,'Ossarkan',1)){const v=mons(E,q),n=Math.min(100,10*monstruosMuertos(E).length);if(!o.f||!v.length||!n)continue;const t=uno(E,v);yield {ev:'salto',c:o.id,a:[t.id],alma:true};yield* rafaga(E,[t],n)}
  for(const r of tiene(E,q,'Radagorn')){const n=mons(E,p).length;if(n&&r.f){r.f.savia={exp:E.num+1,n:.25*n};yield {ev:'efecto',c:r.id};yield* curarM(E,r,hpMax(E,r)*.07*n)}}
@@ -884,6 +962,10 @@ function* finTurno(E){const p=E.turno,q=1-p,j=E.j[p];E.fase='final';yield {ev:'f
   if(es(m,'Karonte')&&m.f.huesos)yield* curarM(E,m,hpMax(E,m)*.05*m.f.huesos)}
  for(const s of tiene(E,p,'Selendur',2)){const [t]=mons(E,p).sort((a,b)=>hp(E,a)/hpMax(E,a)-hp(E,b)/hpMax(E,b)||hp(E,a)-hp(E,b));yield {ev:'efecto',c:s.id};yield* curarM(E,t,hpMax(E,t)*.2);yield* limpiarUna(E,t,p)}
  {const [g]=portadores(E,p,'Egidion',3),l=mons(E,p).filter(m=>m!==g&&!m.f.auras.Escudo);if(g&&l.length)for(const m of yield* elegir(E,p,'Egidion: elige hasta 2 monstruos que ganarán Aura de Escudo Sagrado',l,{min:0,max:2,ia:'cubrir'}))yield* aura(E,m,'Escudo',{n:2,exp:E.num+1})}
+ if(tiene(E,p,'Calabrixa',2).length)yield* calabaza(E,p);
+ for(const m of tiene(E,p,'Monolithor',1))yield* aura(E,m,'Provocación',{exp:E.num+1});
+ if(mons(E,q).some(m=>m.f.mald.Congelación))for(const m of tiene(E,p,'Ursakar',1))yield* aura(E,m,'Armadura',{pct:.25,exp:E.num+1});
+ for(const m of tiene(E,p,'Ferrumgar',1))if(equipadas(E,m).length){yield* aura(E,m,'Provocación',{exp:E.num+1});yield* aura(E,m,'Armadura',{pct:.25,exp:E.num+1})}
  for(const m of tiene(E,p,'Musgarok',1))yield* aura(E,m,'Provocación',{exp:E.num+1});
  {const g=tiene(E,p,'Musgarok',3).sort((a,b)=>hpMax(E,b)-hpMax(E,a))[0];if(g)for(const m of mons(E,p))yield* aura(E,m,'Armadura',{pct:.2,por:g,exp:E.num+1})}
  for(const m of tiene(E,p,'Petrauro',1)){const [t]=mons(E,p).sort((a,b)=>hp(E,a)/hpMax(E,a)-hp(E,b)/hpMax(E,b)||hp(E,a)-hp(E,b));yield {ev:'efecto',c:m.id};yield* aura(E,t,'Armadura',{pct:.2,por:m,exp:E.num+1})}
@@ -899,6 +981,7 @@ function* finTurno(E){const p=E.turno,q=1-p,j=E.j[p];E.fase='final';yield {ev:'f
  if((E.usos[q+':caidos']||0)>=2)for(const c of E.j[q].tumba.filter(c=>c.n==='Dracodarkness'&&c.r>=2)){if(!libres(E.j[q].m))break;
   if((yield* siNo(E,q,'Dracodarkness: ¿invocarlo desde tu cementerio sin pagar mana?',c))&&sacar(E.j[q].tumba,c))yield* invocar(E,c,q)}
  for(const k of [p,q])for(const m of tiene(E,k,'Astraeon',1))if((m.f.estrellas||0)<6){m.f.estrellas=(m.f.estrellas||0)+1;yield {ev:'contador',c:m.id,k:'Estrellas'}}
+ yield* pendientes(E);yield* devolver(E,p);yield* pendientes(E);
  while(j.mano.length>=10)yield* descartarN(E,p,1,'Tienes 10 cartas: descarta 1');
  yield {ev:'finTurno',j:p}}
 function comprobar(E){const [a,b]=E.j;if(!E.fin&&(a.caido||b.caido))E.fin={gana:a.caido&&b.caido?-1:a.caido?1:0};return E.fin}
@@ -919,6 +1002,6 @@ function* partida(E){yield {ev:'moneda',j:E.empezo};
   E.num++;E.turno=1-E.turno}
  yield {ev:'fin',gana:E.fin.gana};return E}
 
-const api={precio,intocable,noMuerto,cobro,tiene,costoHechizo,salvaciones,ataquesDe,provoca,DEF,VENTAJA,HP,MANA,CONTROL,crear,partida,hacer,legales,comprobar,atk,hp,hpMax,critico,factor,relacion,buscar,mons,relis,equipadas,def,esMon,esRel,esHec,elem,mezclar,azar,inicioTurno,finTurno,entrarBatalla,salirBatalla,invocar,equipar,aura,maldecir,destruir,golpe,atacar,callado,listo,finRival,nueva,puedeAtacar,objetivos,robar,descartar,curarM};
+const api={marcadores,precio,intocable,noMuerto,cobro,tiene,costoHechizo,salvaciones,ataquesDe,provoca,DEF,VENTAJA,HP,MANA,CONTROL,crear,partida,hacer,legales,comprobar,atk,hp,hpMax,critico,factor,relacion,buscar,mons,relis,equipadas,def,esMon,esRel,esHec,elem,mezclar,azar,inicioTurno,finTurno,entrarBatalla,salirBatalla,invocar,equipar,aura,maldecir,destruir,golpe,atacar,callado,listo,finRival,nueva,puedeAtacar,objetivos,robar,descartar,curarM};
 if(typeof module!=='undefined')module.exports=api;else raiz.Motor=api;
 })(typeof window!=='undefined'?window:globalThis);

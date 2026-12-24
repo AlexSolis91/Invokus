@@ -74,7 +74,7 @@ const CARTAS=[
   "costo": 1,
   "img": "../imagenes/monstruos/yagumaki.jpg",
   "raza": "Demonio",
-  "clase": "Espectro",
+  "clase": "Nigromante",
   "elemento": "Oscuridad",
   "atk": 32,
   "hp": 115,
@@ -817,6 +817,193 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Zarzavor",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/zarzavor.jpg",
+  "raza": "Espectro",
+  "clase": "Segador",
+  "elemento": "Veneno",
+  "atk": 63,
+  "hp": 160,
+  "efectos": [
+   "Cuando causa daño a un enemigo con un ataque, le aplica 1 Veneno y recupera HP igual al 20 % de ese daño.",
+   "Al final de tu turno, aplica 1 Veneno a hasta 2 enemigos al azar.",
+   "**Savia robada**: cuando un monstruo enemigo recibe daño de Veneno, Zarzavor y tú recuperan HP igual a ese daño, hasta 120 por turno. No se acumula con otras copias.",
+   "**Cosecha de espinas**: una vez por turno, al inicio de tu fase de batalla, los Venenos de los monstruos enemigos causan su daño de inmediato, sin gastarse. Zarzavor gana 10 de ATK por cada uno de esos Venenos, hasta 100, hasta el final del turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Grifaldor",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/grifaldor.jpg",
+  "raza": "Ave",
+  "clase": "Guardián",
+  "elemento": "Aire",
+  "atk": 64,
+  "hp": 175,
+  "efectos": [
+   "Al ser invocado, tus monstruos de Aire ganan Aura de Evasión por 2 turnos.",
+   "Cuando un monstruo de tu campo esquiva un golpe, Grifaldor gana 15 de ATK mientras siga en el campo, hasta 60.",
+   "**Vuelo en picada**: su primer ataque de cada turno causa 40 % más de daño. Si destruye al enemigo, puede atacar 1 vez más este turno.",
+   "**Vendaval**: una vez por turno, en tu turno, puedes pagar 2 de mana para devolver a la mano de su dueño un monstruo rival de costo 4 o menos. Todos tus monstruos ganan Aura de Evasión hasta el final del turno rival. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Ursakar",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/ursakar.jpg",
+  "raza": "Bestia",
+  "clase": "Guardián",
+  "elemento": "Hielo",
+  "atk": 61,
+  "hp": 235,
+  "efectos": [
+   "Al ser invocado, gana Aura de Provocación y Aura Gélida hasta el final del turno rival.",
+   "Al final de tu turno, si un enemigo tiene Congelación, gana Aura de Armadura del 25 % hasta el final del turno rival.",
+   "**Metralla**: cuando un ataque rompe el cristal de un enemigo, los demás enemigos reciben 50 de daño. Máximo 2 veces por turno. No se acumula con otras copias.",
+   "**Cañón glacial**: una vez por turno, en tu turno, puedes pagar 2 de mana para causar 100 de daño a un enemigo y aplicarle Congelación por 2 turnos. Si ya la tenía, le causa 200. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Monolithor",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/monolithor.jpg",
+  "raza": "Gólem",
+  "clase": "Guardián",
+  "elemento": "Rayo",
+  "atk": 33,
+  "hp": 510,
+  "efectos": [
+   "Cuando recibe un ataque, acumula 1 Carga, máximo 5. Cada Carga le da 12 de ATK mientras siga en el campo.",
+   "Al final de tu turno, gana Aura de Provocación hasta el final del turno rival.",
+   "**Descarga del núcleo**: una vez por turno, en tu turno, puedes consumir 3 Cargas para causar 80 de daño a todos los enemigos.",
+   "**Sobrecarga**: una vez por duelo, si fuera a ser destruido, queda con 25 % de su HP máximo, acumula 5 Cargas y aplica Aturdimiento por 1 turno a todos los enemigos."
+  ]
+ },
+ {
+  "nombre": "Akagetsu",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/akagetsu.jpg",
+  "raza": "Demonio",
+  "clase": "Asesino",
+  "elemento": "Rayo",
+  "atk": 77,
+  "hp": 120,
+  "efectos": [
+   "Cuando destruye a un enemigo con su ataque, gana Aura de Frenesí por 2 turnos.",
+   "Sus golpes críticos causan 50 % más de daño.",
+   "**Filo carmesí**: una vez por turno, cuando acierta un golpe crítico, puede atacar 1 vez más este turno.",
+   "**Luna roja**: una vez por turno, al inicio de tu fase de batalla, puede perder 25 % de su HP máximo. Si lo hace, todos sus ataques de este turno son críticos e ignoran Escudo Sagrado y Armadura. No se puede usar si eso lo destruiría."
+  ]
+ },
+ {
+  "nombre": "Vaelorn",
+  "tipo": "monstruo",
+  "costo": 1,
+  "img": "../imagenes/monstruos/vaelorn.jpg",
+  "raza": "Elfo",
+  "clase": "Cazador",
+  "elemento": "Aire",
+  "atk": 55,
+  "hp": 85,
+  "efectos": [
+   "Al ser invocado, marca a un enemigo a tu elección. El marcado recibe 20 % más de daño de tus monstruos mientras Vaelorn siga en el campo.",
+   "Sus ataques contra el marcado ignoran Provocación y no activan Contraataque.",
+   "Una vez por turno, cuando el marcado es destruido, robas 1 carta y marcas a otro enemigo a tu elección.",
+   "**Flecha astral**: cuando otro aliado ataca al marcado, Vaelorn le dispara y le causa daño igual al 100 % de su ATK. Máximo 2 veces por turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Ferrumgar",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/ferrumgar.jpg",
+  "raza": "Gólem",
+  "clase": "Guardián",
+  "elemento": "Acero",
+  "atk": 56,
+  "hp": 215,
+  "efectos": [
+   "Cuando equipas una Reliquia a un monstruo de tu campo, ese monstruo recupera 15 % de su HP máximo.",
+   "Al final de tu turno, si tiene una Reliquia equipada, gana Aura de Provocación y Aura de Armadura del 25 % hasta el final del turno rival.",
+   "**Refundir**: una vez por turno, cuando una de tus Reliquias pasa del campo al cementerio, puedes pagar 1 de mana para recuperarla a tu mano.",
+   "**Yunque viviente**: tus monstruos con Reliquias causan 25 % más de daño y reciben 25 % menos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Mortagar",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/mortagar.jpg",
+  "raza": "No Muerto",
+  "clase": "Guerrero",
+  "elemento": "Fuego",
+  "atk": 58,
+  "hp": 155,
+  "efectos": [
+   "Cuando destruye a un enemigo con su ataque, invoca 1 Esqueleto de 25 / 50.",
+   "Gana 15 % de ATK por cada otro No Muerto en tu campo, hasta 60 %.",
+   "**Espada rúnica**: cuando causa daño a un enemigo con un ataque, le aplica Quemadura por 2 turnos. Causa 30 % más de daño a enemigos con Quemadura.",
+   "**Juramento eterno**: una vez por turno, en tu turno, si está en tu cementerio, puedes destruir 2 No Muertos de tu campo para invocarlo sin pagar mana, con Aura de Furia y Aura de Frenesí por 2 turnos."
+  ]
+ },
+ {
+  "nombre": "Sanguira",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/sanguira.jpg",
+  "raza": "Vampiro",
+  "clase": "Mago",
+  "elemento": "Oscuridad",
+  "atk": 68,
+  "hp": 175,
+  "efectos": [
+   "Al ser invocada, aplica Sangrado por 2 turnos a todos los enemigos.",
+   "Al inicio de tu turno, todos tus monstruos ganan Aura de Vampirismo hasta el final del turno.",
+   "**Nube de murciélagos**: cuando un monstruo de tu campo recupera HP, un enemigo al azar recibe 25 de daño. Máximo 5 veces por turno. No se acumula con otras copias.",
+   "**Beso carmesí**: una vez por turno, en tu turno, puedes pagar 3 de mana para tomar el control de un enemigo con Sangrado y sin Reliquias hasta el final del turno. Puede atacar. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Calabrixa",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/calabrixa.jpg",
+  "raza": "Humano",
+  "clase": "Mago",
+  "elemento": "Veneno",
+  "atk": 47,
+  "hp": 145,
+  "efectos": [
+   "Al ser invocada, invoca 1 Calabaza Voraz de 20 / 60.",
+   "Cuando una Calabaza Voraz de tu campo es destruida, aplica 1 Veneno a todos los enemigos.",
+   "Al final de tu turno, invoca 1 Calabaza Voraz. No se acumula con otras copias.",
+   "**Noche de cosecha**: una vez por turno, en tu turno, puedes destruir todas tus Calabazas Voraces. Por cada una, todos los enemigos reciben 40 de daño. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Falcedrax",
+  "tipo": "monstruo",
+  "costo": 9,
+  "img": "../imagenes/monstruos/falcedrax.jpg",
+  "raza": "Dragón",
+  "clase": "Segador",
+  "elemento": "Acero",
+  "atk": 113,
+  "hp": 180,
+  "efectos": [
+   "Al ser invocado, lanza 8 cortes de 25 de daño a enemigos al azar.",
+   "Cuando causa daño a un enemigo con un ataque, le aplica Sangrado por 2 turnos. Sus ataques ignoran Armadura.",
+   "**Cosecha de acero**: cuando otro monstruo de cualquier campo es destruido, gana 15 de ATK mientras siga en el campo, hasta 90, y recupera 10 % de su HP máximo.",
+   "**Tempestad de guadañas**: una vez por turno, puedes pagar 3 de mana para que su ataque golpee a todos los enemigos. Por cada uno que destruya, el jugador rival recibe 50 de daño."
+  ]
+ },
+ {
   "nombre": "Magnastorm",
   "tipo": "reliquia",
   "costo": 2,
@@ -1212,6 +1399,19 @@ const GENERADOS=[
   "elemento": "Oscuridad",
   "atk": 25,
   "hp": 50,
+  "efectos": [],
+  "generado": true
+ },
+ {
+  "nombre": "Calabaza Voraz",
+  "tipo": "monstruo",
+  "costo": 0,
+  "img": "../imagenes/generados/calabaza-voraz.jpg",
+  "raza": "Espíritu",
+  "clase": "sin clase",
+  "elemento": "Veneno",
+  "atk": 20,
+  "hp": 60,
   "efectos": [],
   "generado": true
  },
