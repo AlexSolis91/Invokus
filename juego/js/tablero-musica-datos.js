@@ -1,0 +1,2 @@
+/* Generado por herramientas/pistas-mapas.py. ciclo: segundo en que la pista vuelve a empezar */
+const PISTAS_MAPA={"reino":{"pista":53,"ciclo":107.637},"bosque":{"pista":11,"ciclo":108.0},"nieve":{"pista":51,"ciclo":237.0},"canon":{"pista":2,"ciclo":102.4},"oasis":{"pista":5,"ciclo":102.0},"pantano":{"pista":16,"ciclo":116.308},"inframundo":{"pista":46,"ciclo":64.0},"cavernas":{"pista":22,"ciclo":96.027},"piramide":{"pista":9,"ciclo":104.0},"archipielago":{"pista":27,"ciclo":64.0},"fantasma":{"pista":17,"ciclo":121.714}};

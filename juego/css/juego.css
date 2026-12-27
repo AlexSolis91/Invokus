@@ -26,8 +26,8 @@ html,body{height:100%;overflow:hidden;background:#06151c;color:#eef1f2;font:500 
 .casilla.libre::after{content:"";position:absolute;inset:0;border-radius:5px;box-shadow:0 0 0 1.5px #9adfff66,inset 0 0 14px #58bfff33;opacity:0;transition:opacity .25s}
 .campo.eligiendo .casilla.libre.mia::after{opacity:1}
 .pieza{position:absolute;left:50%;top:50%;cursor:pointer;border:0;background:none;padding:0;color:inherit;font:inherit}
-.pieza>.carta,.pieza>.mini{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(var(--k,1));pointer-events:none;filter:drop-shadow(0 5px 5px #000b)}
-.pieza>.mini{transform:translate(-50%,-50%) scale(var(--k))}
+.pieza .carta,.pieza .mini{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(var(--k,1));pointer-events:none;filter:drop-shadow(0 5px 5px #000b)}
+.pieza .mini{transform:translate(-50%,-50%) scale(var(--k))}
 .pieza .zona{position:absolute;transform:translate(-50%,-50%)}
 .pieza:focus-visible .zona,.pieza.elegida .zona{box-shadow:0 0 0 2px #ffe08a,0 0 18px 4px #ffc84a;border-radius:6px}
 .pieza.objetivo .zona{box-shadow:0 0 0 2px #ff6b6b,0 0 16px 3px #ff3c3c;border-radius:6px}
@@ -138,12 +138,6 @@ html,body{height:100%;overflow:hidden;background:#06151c;color:#eef1f2;font:500 
 @keyframes chispa{0%{opacity:0;transform:none}12%{opacity:.9}70%{opacity:.5}100%{opacity:0;transform:translate(var(--d),-104vh)}}
 .inicio{position:relative;max-width:1240px;margin:auto;display:grid;gap:clamp(8px,1.6vh,18px)}
 .portada h1{line-height:0;text-align:center}
-.logo{width:min(100%,calc(clamp(130px,26vh,330px)*2.773));height:auto;overflow:visible;animation:logoEntra .9s cubic-bezier(.2,.9,.3,1.15) both}
-@keyframes logoEntra{from{opacity:0;transform:scale(1.35);filter:brightness(3)}}
-.lg-runas{transform-origin:600px 213px;animation:lgGira 60s linear infinite}@keyframes lgGira{to{transform:rotate(360deg)}}
-.lg-llama{transform-origin:600px 270px;animation:lgArde 2.6s ease-in-out infinite}@keyframes lgArde{0%,100%{transform:none}30%{transform:scale(.96,1.05) skewX(-2deg)}65%{transform:scale(1.03,.97) skewX(2deg)}}
-.lg-aura{animation:lgPulso 5s ease-in-out infinite}@keyframes lgPulso{50%{opacity:.6}}
-.lg-luz{animation:lgBarre 7s ease-in-out 1.2s infinite}@keyframes lgBarre{0%{transform:skewX(-20deg)}26%,100%{transform:translateX(1700px) skewX(-20deg)}}
 .portada h2{display:flex;align-items:center;justify-content:center;gap:16px;font:700 clamp(18px,2.7vh,25px)/1.1 "Almendra",serif;color:#ffe2a0;text-shadow:0 2px 6px #000;margin-bottom:clamp(6px,1.1vh,12px)}
 .portada h2::before,.portada h2::after{content:"";height:1px;width:min(20vw,230px);background:linear-gradient(90deg,#0000,#d79a45)}.portada h2::after{transform:scaleX(-1)}
 .mazos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(8px,1.4vh,14px) 14px}
@@ -286,7 +280,7 @@ html,body{height:100%;overflow:hidden;background:#06151c;color:#eef1f2;font:500 
 .ventana.final.pierde{--o:#ff5b6b;--f:#38060d}.ventana.final.empate{--o:#8fd0ff;--f:#0a2440}
 .ventana>.resultado{position:absolute;inset:0;max-width:none;max-height:none;border:0;padding:0;display:block;overflow:hidden;background:radial-gradient(ellipse 62% 74% at 50% 34%,color-mix(in srgb,var(--f) 82%,#0000),#03070dee 72%);animation:entra-f .35s both}
 .resultado>*{position:absolute}
-.rayos{left:50%;top:214px;width:1700px;height:1700px;margin:-850px;background:repeating-conic-gradient(color-mix(in srgb,var(--o) 26%,#0000) 0 5deg,#0000 9deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 12%,#0000 72%);mask:radial-gradient(closest-side,#000 12%,#0000 72%);animation:gira-f 70s linear infinite}
+.rayos{left:50%;top:214px;width:1700px;min-width:1700px;height:1700px;margin:-850px;background:repeating-conic-gradient(color-mix(in srgb,var(--o) 26%,#0000) 0 5deg,#0000 9deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 12%,#0000 72%);mask:radial-gradient(closest-side,#000 12%,#0000 72%);animation:gira-f 70s linear infinite}
 .pierde .rayos,.empate .rayos{opacity:.4}
 .emblema{left:50%;top:34px;width:360px;height:360px;margin-left:-180px;color:var(--o);animation:cae-f .6s cubic-bezier(.2,1.3,.4,1) both}
 .emblema svg{position:absolute;inset:0;stroke:currentColor;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--o) 70%,#0000))}
@@ -294,7 +288,7 @@ html,body{height:100%;overflow:hidden;background:#06151c;color:#eef1f2;font:500 
 .emblema img{position:absolute;left:56px;top:56px;width:248px;height:248px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #1b1204,0 0 60px color-mix(in srgb,var(--o) 60%,#0000)}
 .pierde .emblema img{filter:grayscale(.85) brightness(.65)}
 .resultado h3{left:0;right:0;top:362px;max-width:none;text-align:center;font:700 122px/1 "Almendra",serif;animation:titulo-f .55s .22s cubic-bezier(.2,1,.3,1) both}
-.resultado h3 span{padding:0 24px 12px;background:linear-gradient(#fffbe6 18%,var(--o) 52%,color-mix(in srgb,var(--o) 55%,#3a1d00) 86%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0009) drop-shadow(0 0 22px color-mix(in srgb,var(--o) 55%,#0000))}
+.resultado h3 span{text-shadow:none;padding:0 24px 12px;background:linear-gradient(#fffbe6 18%,var(--o) 52%,color-mix(in srgb,var(--o) 55%,#3a1d00) 86%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0009) drop-shadow(0 0 22px color-mix(in srgb,var(--o) 55%,#0000))}
 .adorno{left:50%;top:494px;width:900px;margin-left:-450px;display:flex;align-items:center;justify-content:center;gap:18px;font:700 25px/1.1 "Almendra",serif;color:#f3ead2;white-space:nowrap}
 .adorno::before,.adorno::after{content:"";width:210px;height:9px;background:var(--o);clip-path:polygon(0 50%,94% 38%,97% 0,100% 50%,97% 100%,94% 62%)}.adorno::after{transform:scaleX(-1)}
 .resultado dl{left:50%;top:544px;width:660px;margin:0 0 0 -330px;display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
@@ -345,3 +339,49 @@ b.bien,th.bien{color:#7df5a8}b.mal,th.mal{color:#ff9a9a}
 .grande .carta.monstruo .hoja{transform:translateY(84px)}.grande .dato{top:400px;width:190px;height:58px;flex-direction:row;gap:8px;padding:0;background:none;clip-path:none}.grande .dato .ico{width:38px;height:38px}.grande .dato strong{font-size:46px}
 .opcion-c.grande .mana strong{font:800 54px/1 "Alegreya Sans",sans-serif}.opcion-c.grande .dato strong{font:800 46px/1 "Alegreya Sans",sans-serif}
 .grande .nombre{top:374px}.grande .dato{top:409px;height:52px}.grande .carta.monstruo .hoja{transform:translateY(81px)}
+
+.final .sigue{font-size:19px;color:#ffe4a0;margin:2px 0 8px}
+
+/* Animaciones de Maldiciones y Auras: lienzos detrás y encima de la carta; costo, elemento, ATK y HP siempre arriba */
+.cuerpo{position:absolute;left:0;top:0;width:0;height:0}.capa-fx{position:absolute;pointer-events:none}.mini.datos{display:none;filter:none!important}.con-fx>.mini.datos{display:block}
+.datos .halo,.datos .borde,.datos .dentro>*:not(.pie){display:none}.mini.datos .dentro{background:none}.mini.datos .pie{background:none}
+.datos .pie span{text-shadow:0 0 4px #000,0 0 4px #000,0 1px 2px #000,0 0 7px #000}.datos .pie svg{filter:drop-shadow(0 0 2px #000)}.datos *,.datos *::before,.datos *::after{animation:none!important}
+
+/* ---------- Habilidad del personaje, sobre su retrato ---------- */
+.poder{position:absolute;left:4px;top:618px;width:138px;height:122px;z-index:4;padding:0;border:0;background:none;cursor:pointer}.poder[hidden]{display:none}
+.poder::before{content:"";position:absolute;left:29px;top:37px;width:80px;height:80px;border-radius:50%;box-sizing:border-box;border:3px solid #0000}
+.poder b{position:absolute;left:50%;top:0;translate:-50% 0;padding:4px 10px 5px;border-radius:14px;border:1px solid #7a5d2c;background:#0c141ff2;font:700 16px/1.1 "Alegreya Sans",sans-serif;color:#c9b88c;white-space:nowrap}
+.poder.listo b{color:#241603;background:linear-gradient(#ffe9a8,#e0a63a);border-color:#fff2c4}.poder.listo::before{border-color:#ffd772;box-shadow:0 0 16px #ffb51f,inset 0 0 12px #ffb51f99;animation:poder 1.6s ease-in-out infinite alternate}
+.poder.usado b{color:#8f9aa6;border-color:#3c4753}.poder:focus-visible{outline:0}.poder:hover b,.poder:focus-visible b{border-color:#fff;box-shadow:0 0 10px #ffd77288}
+@keyframes poder{to{box-shadow:0 0 28px #ffb51f,inset 0 0 18px #ffb51f}}@media (prefers-reduced-motion:reduce){.poder.listo::before{animation:none}}
+.poder-v{display:grid;gap:14px;max-width:520px;margin:6px auto 12px;text-align:left}.poder-v p{margin:0;display:grid;gap:3px;font-size:19px;line-height:1.3}.poder-v b{color:#ffe4a0}.poder-v em{font-style:normal;color:#ffc9a0}
+
+/* Reparto de la mano inicial */
+.repartiendo .mano.propia .naipe{pointer-events:none;transition:none}
+
+/* Consejos de la práctica del tutorial */
+#guiaD{position:absolute;left:14px;top:474px;width:292px;z-index:12;display:grid;grid-template-columns:56px 1fr;gap:11px;align-items:center;background:linear-gradient(#1f2d3f,#0d151f);border:2px solid #d5a344;border-radius:8px;padding:9px 12px 9px 9px;box-shadow:0 8px 24px #000c;animation:llega-g .35s ease-out;pointer-events:none}#guiaD img{width:56px;height:56px;object-fit:cover;border-radius:50%;border:2px solid #d5a344}#guiaD p{margin:0;font-size:17px;line-height:1.24;color:#fff}@keyframes llega-g{from{opacity:0;transform:translateX(-30px)}}
+/* En el teléfono el campo se reduce: letra más grande y sin retrato */
+@media (max-width:950px){#guiaD{grid-template-columns:1fr;top:466px;padding:7px 11px;border-width:3px}#guiaD img{display:none}#guiaD p{font-size:23px;line-height:1.15}}
+#fases.senalado,#pRival.senalado{animation:senala-g .8s ease-in-out infinite alternate}@keyframes senala-g{to{filter:brightness(1.35) drop-shadow(0 0 12px #ffc84a)}}
+.volver{position:fixed;left:16px;top:14px;z-index:3;text-decoration:none}
+@media (prefers-reduced-motion:reduce){#guiaD,.senalado{animation:none!important}}
+
+/* ---------- El duelo ocupa toda la pantalla: --bx y --by son lo que sobra a cada lado; --bl, --br, --bt y --bb descuentan la muesca del teléfono ---------- */
+#muesca{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.campo{--bx:0px;--by:0px;--bl:0px;--br:0px;--bt:0px;--bb:0px;--bz:1}
+.fondo{inset:auto;left:-300px;top:-180px;width:1944px;height:1116px;max-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000);mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000)}
+.campo>.velo,.campo>.niebla,.campo>.relampagos,.campo>.ventana{inset:calc(var(--by)*-1) calc(var(--bx)*-1);width:auto;height:auto}
+.campo>.banda{left:calc(var(--bx)*-1);right:calc(var(--bx)*-1)}
+.resultado>:not(.brasas){translate:0 var(--by)}
+#mano{top:calc(696px + var(--bb))}#manoRival{top:calc(93px - var(--bt))}
+.barra{top:calc(7px - var(--bt));transform:translateX(-50%) scale(var(--bz));transform-origin:50% 0}
+#pMio{left:calc(2px - var(--bl));bottom:calc(var(--bb)*-1);transform:scale(var(--bz));transform-origin:0 100%}
+#pRival{right:calc(2px - var(--br));top:calc(2px - var(--bt));transform:scale(var(--bz));transform-origin:100% 0}
+.poder{left:calc(4px - var(--bl));top:calc(618px + var(--bb));transform:scale(var(--bz));transform-origin:-2px 138px}
+.fases{right:calc(14px - var(--br));transform:translateY(-50%) scale(var(--bz));transform-origin:100% 50%}
+.faltan{right:calc(14px - var(--br));transform:scale(var(--bz));transform-origin:100% 57px}
+.utiles{right:calc(14px - var(--br));bottom:calc(14px - var(--bb));transform:scale(var(--bz));transform-origin:100% 100%}
+.vista{left:calc(14px - var(--bl));top:calc(14px - var(--bt));transform:scale(var(--bz));transform-origin:0 0;max-height:calc((736px + var(--bt) + var(--bb) - 134px*var(--bz))/var(--bz))}
+.placa-hp{left:calc(62px - var(--bl));bottom:calc(136px*var(--bz) - var(--bb))}.placa-hp.rival{right:calc(62px - var(--br));top:calc(138px*var(--bz) - var(--bt))}
+#guiaD{z-index:32;left:calc(14px - var(--bl));top:auto;bottom:calc(126px*var(--bz) + 8px - var(--bb))}

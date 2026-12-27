@@ -21,7 +21,7 @@ function cuadro(t){const dt=Math.min(.05,(t-ant)/1000),s=t/1000;ant=t;destello=M
  // reacciones, por encima de las cartas
  g2.clearRect(0,0,1344,756);g2.globalCompositeOperation='lighter';
  aros=aros.filter(a=>(a.t+=dt)<a.d);for(const a of aros){const p=a.t/a.d,R=a.R*(1-(1-p)**3);g2.save();g2.translate(a.x,a.y);g2.scale(1,.72);g2.globalAlpha=1-p;g2.strokeStyle=a.c;g2.shadowColor=a.c;g2.shadowBlur=14;g2.lineWidth=4*(1-p)+1;g2.beginPath();g2.arc(0,0,R,0,7);g2.stroke();g2.lineWidth=1.5;g2.beginPath();g2.arc(0,0,R*.78,0,7);g2.stroke();g2.rotate(p*1.6);for(let i=0;i<12;i++){g2.rotate(.5236);g2.beginPath();g2.moveTo(R*.8,0);g2.lineTo(R*.97,0);g2.stroke()}g2.restore()}
- parts=parts.filter(p=>(p.t+=dt)<p.d);for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy=p.vy*.96+90*dt;g2.globalAlpha=1-p.t/p.d;g2.fillStyle=p.c;g2.beginPath();g2.arc(p.x,p.y,p.r,0,7);g2.fill()}g2.globalAlpha=1;
+ parts=parts.filter(p=>(p.t+=dt)<p.d);for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy=p.vy*.96+90*dt;g2.globalAlpha=1-p.t/p.d;g2.fillStyle=p.c;g2.beginPath();g2.arc(p.x,p.y,p.r,0,7);g2.fill()}g2.globalAlpha=1;if(typeof hilos==='function')hilos(g2,s);
  if(!quieto||parts.length||aros.length||t<900)requestAnimationFrame(cuadro);else setTimeout(()=>requestAnimationFrame(cuadro),120)}
 [[-120,430,520,300,150,-40,19],[940,470,560,320,-170,-30,23],[-60,-90,480,260,120,40,26],[900,-60,560,240,-140,30,21],[420,610,560,220,110,-20,28]].forEach(([x,y,w,h,a,b,v])=>{const i=document.createElement('i');i.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;--x:${a}px;--y:${b}px;--v:${v}s`;$('niebla').append(i)});
 

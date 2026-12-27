@@ -1,0 +1,175 @@
+/* Sobres: 5 cartas distintas por sobre, todas con la misma probabilidad; la rareza se sortea aparte.
+   Una carta NUNCA cambia de sobre. Las nuevas entran donde haya menos y donde falte su arquetipo (herramientas/repartir-sobres.js). */
+const SOBRES=[
+{id:'arcana',n:'Explosión Arcana',portada:'Arcana',pos:'50% 0%',c:'#4aa8ff',f:'#0a1d44',h:'La magia se desborda y nadie sabe qué va a salir de ella.',cartas:['Arcana','Karonte','Roruk','Erenmus','Kobaltion','Gamasil','Ignadón','Petrauro','Arkael','Hirkanor','Ventharis','Ursakar','Akagetsu','Calabrixa','Falcedrax','Verdanix','Magmaryx','Azurfang','Valkirius','Egidion','Dravoltar','Nocthyra','Cáliz de la Vida','Espíritu Yamikai','Orbe de Viridia','Pacto de Sangre y Muerte']},
+{id:'oscuridad',n:'Tormenta de la Oscuridad',portada:'Noctharion',pos:'50% 0%',c:'#b06bff',f:'#1d0b38',h:'Cuando cae la noche, cada bando muestra lo que escondía.',cartas:['Kogarashi','Azekiel','Celotus','Morvenox','Vanargand','Cinerath','Tectodón','Sylvaron','Noctharion','Ossarkan','Magmarius','Selendur','Grifaldor','Vaelorn','Ferrumgar','Zafragor','Drakzar','Heliondra','Chronaris','Ignisar','Aetherion','Esmeryn','Oráculo del Destino','Vórtice Profundo','Lamento Encadenado','Apocalipsis Solar']},
+{id:'caos',n:'Poder del Caos',portada:'Dracodarkness',pos:'50% 40%',c:'#ff7a35',f:'#3a0d06',h:'Fuerzas que nunca debieron juntarse, en un mismo sobre.',cartas:['Barakus','Drakocias','Nautilus','Mekatronidas','Fulgoroth','Zahrakan','Akravex','Ascuara','Grand Pretorius','Astraeon','Dracodarkness','Musgarok','Zarzavor','Mortagar','Fuerza Nebular','Voltaryon','Hemorrath','Solferis','Astramor','Zodiarys','Hidrolanza','Vulkathar','Necromantis','Megatormenta','Mega Descarga','Llamado del Averno']},
+{id:'ancestral',n:'Despertar Ancestral',portada:'Radagorn',pos:'62% 30%',c:'#6fd15a',f:'#0d2a12',h:'Lo que dormía bajo la tierra acaba de abrir los ojos.',cartas:['Volcanus','Yagumaki el Castigo','Nagunko','Oceanus','Radagorn','Rapaxia','Tsunagor','Xenodactyl','Cernaris','Obsidrax','Aldebrand','Castor el Nórdico','Hrimgar','Monolithor','Sanguira','Magnastorm','Squegox','Frostward','Malakrath','Umbrakar','Lumenario','Grimnox','Bola de Fuego','Aliento de la Destrucción','Ritual de las Mil Almas']}];
+const PRECIO_SOBRE=200;
+/* Cartas que no salen en sobres. MERCADER: aparecen al azar con las demás. EVENTO: aún sin evento. COFRES: por jefe, `deidades` (1 % por victoria) y `cartas` (sus exclusivas normales, 10 %); como mucho una por cofre. Luego se sortea la rareza con RAREZA_JEFE */
+/* Porcentaje de cada carta en su sobre, según su fuerza (herramientas/probabilidades.py). Cada sobre suma 100. El Mercader usa los mismos números como referencia */
+const PORCENTAJES={2:['Calabrixa','Pacto de Sangre y Muerte','Erenmus','Roruk','Magmarius','Vaelorn','Vanargand','Kogarashi','Musgarok','Llamado del Averno','Mega Descarga','Mortagar','Hrimgar','Xenodactyl','Yagumaki el Castigo','Anubis'],3:['Ventharis','Hirkanor','Espíritu Yamikai','Cáliz de la Vida','Egidion','Arkael','Apocalipsis Solar','Grifaldor','Vórtice Profundo','Oráculo del Destino','Heliondra','Celotus','Mekatronidas','Dracodarkness','Solferis','Akravex','Megatormenta','Necromantis','Nagunko','Castor el Nórdico','Rapaxia','Bola de Fuego','Aldebrand'],4:['Dravoltar','Verdanix','Orbe de Viridia','Karonte','Magmaryx','Valkirius','Akagetsu','Arcana','Esmeryn','Ignisar','Chronaris','Lamento Encadenado','Drakzar','Selendur','Ossarkan','Aetherion','Hidrolanza','Astramor','Zodiarys','Vulkathar','Grand Pretorius','Voltaryon','Barakus','Fuerza Nebular','Ritual de las Mil Almas','Oceanus','Volcanus','Magnastorm','Lumenario','Frostward','Aliento de la Destrucción','Grimnox','Umbrakar'],5:['Petrauro','Falcedrax','Kobaltion','Nocthyra','Ignadón','Azurfang','Azekiel','Tectodón','Zafragor','Noctharion','Ferrumgar','Cinerath','Zahrakan','Hemorrath','Ascuara','Nautilus','Drakocias','Fulgoroth','Squegox','Cernaris','Monolithor','Malakrath','Tsunagor'],6:['Ursakar','Gamasil','Sylvaron','Morvenox','Zarzavor','Astraeon','Obsidrax','Sanguira','Radagorn']},PESO=Object.fromEntries(Object.entries(PORCENTAJES).flatMap(([p,l])=>l.map(n=>[n,+p])));
+/* Saca de L una carta al azar según su porcentaje; r va de 0 a 1 */
+function sacaCarta(L,r,nombre=x=>x){let x=r*L.reduce((a,c)=>a+PESO[nombre(c)],0),i=0;while(i<L.length-1&&x>=PESO[nombre(L[i])])x-=PESO[nombre(L[i++])];return L.splice(i,1)[0]}
+const SOLO_MERCADER=['Anubis'],SOLO_EVENTO=['Seth'],COFRES={Ra:{deidades:['Ra','Inmortal Osiris'],cartas:[]}},P_DEIDAD=1,P_CARTA_JEFE=10,RAREZA_JEFE=[70,20,8,2];
+const sobreDe=n=>SOBRES.find(s=>s.cartas.includes(n)),origen=n=>sobreDe(n)?'Sobre '+sobreDe(n).n:SOLO_MERCADER.includes(n)?'Solo con el Mercader':SOLO_EVENTO.includes(n)?'En un evento especial':'En el cofre de un jefe';
+/* Para qué sirve cada carta, en una línea */
+const RESUMEN={
+'Kogarashi':'Encadena enemigos y castiga con más daño a los que no pueden actuar.',
+'Volcanus':'Guardián que atrae los ataques, quema a quien lo golpea y crece con la Quemadura.',
+'Arcana':'Maga de golpes críticos que recupera Hechizos y Reliquias del cementerio.',
+'Barakus':'Rompe defensas: castiga a los Guardianes y reparte el daño entre los demás.',
+'Yagumaki el Castigo':'Apoyo que limpia Maldiciones, da mana al caer y puede entrar gratis.',
+'Azekiel':'Revive aliados una y otra vez y busca otros Paladines o monstruos de Luz.',
+'Karonte':'Levanta un ejército de Esqueletos y se fortalece con cada muerte.',
+'Roruk':'Cura al jugador y a sus aliados; ideal para resistir con monstruos de Natura.',
+'Nagunko':'Envenena con cada golpe y convierte el Veneno en mana.',
+'Erenmus':'Golpea dos veces por ataque y puede dañar también al jugador rival.',
+'Drakocias':'Congela a todo el campo rival y destruye a los congelados.',
+'Kobaltion':'Genera mana, roba cartas y salva a tus Dragones y monstruos de Rayo.',
+'Oceanus':'Devuelve cartas rivales a la mano y crece con el Agua de los cementerios.',
+'Gamasil':'Encadena invocaciones gratis de Agua y potencia a tu campo.',
+'Celotus':'Recicla monstruos de Agua: siempre trae a otro de vuelta.',
+'Nautilus':'Muro de Agua que protege a los débiles y se cura cuando los dañan.',
+'Radagorn':'Mientras más monstruos tenga el rival, más fuerte pega y más veces ataca.',
+'Mekatronidas':'Reparte impactos y ataca más veces por cada Reliquia equipada.',
+'Rapaxia':'Remata a los heridos, ignora la Provocación y roba Reliquias.',
+'Fulgoroth':'Controla con Confusión y Agotamiento cada vez que usas Hechizos.',
+'Zahrakan':'Esquiva golpes, devuelve daño y concede deseos a tu equipo.',
+'Morvenox':'Envenena a todo el campo y hace estallar los Venenos acumulados.',
+'Tsunagor':'Coloso caro que limpia el campo al llegar y ataca varias veces.',
+'Akravex':'Acumula Veneno muy rápido y remata a los envenenados.',
+'Ignadón':'Quema a todo el campo y gana ATK por cada enemigo en llamas.',
+'Ascuara':'Vuelve más fuerte la Quemadura y la convierte en daño al jugador rival.',
+'Petrauro':'Provoca, reparte Armadura y salva a un aliado de ser destruido.',
+'Arkael':'Daña a todos al llegar, limpia Maldiciones y revive al destruir enemigos.',
+'Xenodactyl':'Da mana al llegar, debilita al rival y ataca de nuevo a cambio de HP.',
+'Vanargand':'Empieza lento y crece cada turno; destroza a los enemigos congelados.',
+'Cernaris':'Une a la manada: da Espinas y hace que tus aliados ataquen juntos.',
+'Cinerath':'Centro de un mazo de Hechizos: los abarata, los potencia y los reutiliza.',
+'Grand Pretorius':'Tanque que rompe defensas y también daña al jugador rival.',
+'Tectodón':'Sacude todo el campo, encadena enemigos y castiga más a los encadenados.',
+'Obsidrax':'Agota al rival, encarece sus cartas y aplasta al más resistente.',
+'Aldebrand':'Paladín que crece con sus compañeros de Luz y vuelve una vez de la muerte.',
+'Hirkanor':'Equipa Reliquias gratis, crece con ellas y destruye las del rival.',
+'Sylvaron':'Curación masiva, mana extra y regreso de monstruos de Natura.',
+'Ventharis':'Dispara sin recibir respuesta y castiga cada invocación rival.',
+'Astraeon':'Acumula Estrellas para robar, ganar mana o arrasar con una Supernova.',
+'Noctharion':'Se cura al atacar, hace sangrar y golpea directo al jugador rival.',
+'Ossarkan':'Daña según los cementerios y revive monstruos del rival a tu favor.',
+'Dracodarkness':'Dragón que entra gratis con sacrificios y crece con los cementerios.',
+'Castor el Nórdico':'Más fuerte mientras más lleno esté el campo; da Furia a tu equipo.',
+'Hrimgar':'Congela al golpear y también al caer, y puede volver del cementerio.',
+'Magmarius':'Entra gratis cuando cae un aliado y multiplica la Quemadura.',
+'Musgarok':'Defensor que provoca y da Armadura a todo tu campo cada turno.',
+'Selendur':'Apoyo constante: genera mana, cura y agota a los enemigos.',
+'Zarzavor':'Envenena cada turno y se cura con el daño del Veneno.',
+'Grifaldor':'Da Evasión a tus monstruos de Aire y crece con cada golpe esquivado.',
+'Ursakar':'Defensor que ejerce control con congelaciones y daña al romper el hielo.',
+'Monolithor':'Muro que acumula Cargas al ser atacado y las suelta contra todos.',
+'Akagetsu':'Asesino de golpes críticos que arriesga su HP para atacar más.',
+'Vaelorn':'Marca a un enemigo para que todo tu equipo le haga más daño.',
+'Ferrumgar':'Protege y potencia a todos tus monstruos que llevan Reliquias.',
+'Mortagar':'Guerrero No Muerto que quema e invoca Esqueletos al destruir enemigos.',
+'Sanguira':'Hace sangrar a todos, da Vampirismo y toma el control de un enemigo.',
+'Calabrixa':'Llena tu campo de Calabazas que envenenan o explotan.',
+'Falcedrax':'Lluvia de cortes, Sangrado y más ATK con cada monstruo caído.',
+'Anubis':'Genera mana con cada invocación y cambia cartas caras por más cartas.',
+'Inmortal Osiris':'No puede morir una vez por turno y revive a un aliado cada turno.',
+'Ra':'Quema todo el campo y golpea al doble en el turno en que llega.',
+'Seth':'Siembra Confusión y pone a los enemigos a pelear entre ellos.',
+'Magnastorm':'Más ATK mientras más enemigos haya; con Fuego ataca a todos.',
+'Squegox':'Encadena al golpear, da mana al destruir y puede salvar al portador.',
+'Frostward':'Reduce el daño y congela a quien ataque al portador.',
+'Fuerza Nebular':'Golpes críticos que dan mana y dañan directo al jugador rival.',
+'Zafragor':'Junta Cristales para ganar ATK, quitar Auras y congelar.',
+'Malakrath':'Mucho ATK a cambio de HP; pudre al enemigo y se alimenta al destruir.',
+'Verdanix':'Cura a tu equipo al atacar y convierte la curación en mana.',
+'Magmaryx':'Quema al golpear y daña más a los enemigos en llamas.',
+'Voltaryon':'Críticos que rebotan en otros enemigos y te hacen robar cartas.',
+'Umbrakar':'Roba mana, silencia y hace que el rival descarte cartas.',
+'Hemorrath':'Hace sangrar, te cura al atacar y ejecuta a los malheridos.',
+'Solferis':'Protege con fuego y salva al portador de ser destruido.',
+'Drakzar':'Da un segundo golpe en cada ataque; mejor en manos de un Dragón.',
+'Heliondra':'Dispara a distancia y pasa parte del daño al jugador rival.',
+'Azurfang':'Roba, da mana, disipa Auras y regresa enemigos a la mano.',
+'Chronaris':'Mana cada turno y Hechizos que regresan del cementerio.',
+'Lumenario':'Cura a todos cada turno, protege con escudos y revive aliados.',
+'Grimnox':'Para mazos de Hechizos: más baratos, más fuertes y con daño extra.',
+'Astramor':'Defensa completa: Armadura, menos daño y Contraataque.',
+'Valkirius':'Más ATK por cada enemigo y daño a todos al final del turno.',
+'Egidion':'Bloquea el primer ataque de cada turno y encadena al atacante.',
+'Zodiarys':'Elige cada turno entre Contraataque o Sigilo para tu portador.',
+'Hidrolanza':'Crece con tus monstruos de Agua y atraviesa defensas.',
+'Vulkathar':'Más fuerte mientras más herido esté; derriba a los gigantes.',
+'Dravoltar':'Dispara solo cada turno y puede encadenar a quien golpea.',
+'Nocthyra':'Gana ATK con un campo lleno, agota al más fuerte y roba enemigos.',
+'Ignisar':'Mucho poder a cambio de tus propios HP; daña a todos cada turno.',
+'Aetherion':'Acumula Gotas con Hechizos y Reliquias para mana, cartas o daño.',
+'Esmeryn':'Más HP, curación y Armadura; al caer hace brotar otro monstruo.',
+'Necromantis':'Versátil: roba, da mana, recupera Reliquias o revive un monstruo.',
+'Cáliz de la Vida':'Limpia Maldiciones, cura a tu equipo y puede salvarte al borde de perder.',
+'Megatormenta':'Destruye Reliquias, disipa Auras y le quita mana al rival.',
+'Espíritu Yamikai':'Daño directo o Dragones Espectrales, según lo que necesites.',
+'Orbe de Viridia':'Cura a todos, aumenta el HP o intercambia la salud con un enemigo.',
+'Pacto de Sangre y Muerte':'Paga con tus HP para buscar, recuperar o invocar monstruos gratis.',
+'Bola de Fuego':'Mucho daño a un enemigo o a todos, con Quemadura.',
+'Aliento de la Destrucción':'Destruye al enemigo más peligroso o arrasa su campo.',
+'Oráculo del Destino':'Encuentra la carta que necesitas y recicla tu cementerio.',
+'Mega Descarga':'Elimina a los débiles o daña y encadena a todo el campo rival.',
+'Vórtice Profundo':'Regresa monstruos y Reliquias rivales a la mano o al mazo.',
+'Lamento Encadenado':'Control puro: encadena, silencia, agota y hace sangrar.',
+'Llamado del Averno':'Invoca Demonios o cambia la vida de un enemigo por la tuya.',
+'Apocalipsis Solar':'Limpia el campo completo cuando vas perdiendo.',
+'Ritual de las Mil Almas':'Más ataques y daño según las razas que haya en tu cementerio.'};
+/* ---- Dibujo del sobre ---- */
+const sobreHTML=s=>`<span class="sobre" style="--c:${s.c};--f:${s.f}"><span class="papel"><img src="${arte(s.portada)}" alt="" style="object-position:${s.pos}" draggable="false"><i class="velo2"></i><em>Invoria</em><b>${s.n}</b><small>5 cartas</small><i class="brillo"></i></span></span>`;
+/* Lista de lo que puede salir, con su descripción */
+async function verSobre(s){const p=$('panel'),T=[['monstruo','Monstruos'],['reliquia','Reliquias'],['hechizo','Hechizos']],C=s.cartas.map(n=>CARTAS.find(c=>c.nombre===n)).sort((a,b)=>a.nombre.localeCompare(b.nombre)),t=C.filter(c=>G.cartas[c.nombre]).length;
+ const r=new Promise(ok=>{p.innerHTML=`<div class="cabeza">${sobreHTML(s)}<div><h2>${s.n}</h2><p>Tienes ${t} de sus ${C.length} cartas.</p><p class="nota">Cada sobre trae 5 cartas distintas. El porcentaje de cada carta es su probabilidad de salir en cada lugar del sobre. Después se sortea su rareza: ${RANGOS.map(x=>`${x[0]} ${x[1]<1?x[1].toFixed(2):x[1]}\u00a0%`).join(' · ')}.</p></div></div><div class="lista">${T.map(([k,n])=>{const L=C.filter(c=>c.tipo===k);return `<h3>${n} (${L.length})</h3><div class="filas">${L.map(c=>{const l=G.cartas[c.nombre];return `<button class="fila" data-n="${c.nombre}"><img loading="lazy" src="${arte(c.nombre)}" alt=""><span><b>${c.nombre}</b><small>${c.elemento?`${c.elemento} · ${c.raza} · ${c.clase}`:n.slice(0,-1)} · Costo ${c.costo}</small><small class="sale">Probabilidad: ${PESO[c.nombre]}\u00a0%</small><span class="res">${RESUMEN[c.nombre]}</span></span><u${l?' class="si"':''}>${l?l.length+' de 3':'Te falta'}</u></button>`}).join('')}</div>`}).join('')}</div><div class="ops"><button class="op f">Volver</button></div><div class="detalle" hidden></div>`;$('velo').className='vitrina';$('velo').hidden=false;p.scrollTop=0;
+  const D=p.querySelector('.detalle');p.querySelector('.ops .op').onclick=()=>ok();p.querySelectorAll('.fila').forEach(b=>b.onclick=()=>fichaCarta(D,b.dataset.n,()=>b.focus()));p.querySelector('.ops .op').focus({preventScroll:true})});
+ await r;$('velo').hidden=true}
+/* Carta grande con sus 4 efectos */
+function fichaCarta(D,n,alCerrar){const c=CARTAS.find(c=>c.nombre===n);D.innerHTML=`<div class="sitio"></div><div class="ficha todo"><h2>${n}</h2><p class="res">${RESUMEN[n]}</p><ul>${c.efectos.map((x,i)=>`<li><b class="r${i}">${RANGOS[i][0]}.</b> ${resaltar(x)}</li>`).join('')}</ul><p class="nota">Una carta tiene el efecto de su rareza y los de las anteriores.</p><div class="ops"><button class="op f">Volver</button></div></div>`;D.hidden=false;cartaEn(D.querySelector('.sitio'),c,0);D.querySelector('.op').onclick=()=>{D.hidden=true;D.innerHTML='';alCerrar?.()};D.querySelector('.op').focus({preventScroll:true})}
+/* ---- Abrir ---- */
+function sorteaSobre(s){const L=[...s.cartas],o=[];for(let i=0;i<5;i++)o.push({n:sacaCarta(L,Math.random()),k:sortea(Math.random()*100)});return o.sort((a,b)=>a.k-b.k)}
+/* Se paga y se guarda todo antes de animar: si se cierra el juego a la mitad, no se pierde nada */
+function compraSobre(s){if(G.oro<PRECIO_SOBRE)return null;const o=sorteaSobre(s);G.oro-=PRECIO_SOBRE;G.abiertos=(G.abiertos||0)+1;for(const x of o){const l=G.cartas[x.n]||[];x.eti=!l.length?'Nueva':x.k>Math.max(...l)?'Mejor rareza':'';x.rec=guardaCarta(x.n,x.k);if(x.rec!==null)G.plata+=RANGOS[x.rec][3]}guarda();datos();return o}
+async function abreSobre(s){let o=compraSobre(s);if(!o)return;const A=$('apertura'),quieto=()=>window.RAPIDO||matchMedia('(prefers-reduced-motion:reduce)').matches,GR=['Común','Rara','Dorada','Secreta'];A.hidden=false;
+ for(;;){let saltar=false,sigue=null;const toca=()=>new Promise(r=>sigue=r),mov=(e,k,op)=>{if(!e)return Promise.resolve();const a=e.animate(k,{fill:'both',...op,duration:quieto()?1:op.duration,delay:quieto()?0:op.delay||0});return a.finished.catch(()=>{})},esp=ms=>pausa(quieto()?1:ms);
+  o.forEach(x=>{const i=new Image();i.src=arte(x.n)});
+  A.className='';A.style.setProperty('--c',s.c);A.innerHTML=`<div class="circulo"></div><div class="rayos"></div><div class="rafaga"></div><div class="escena"><div class="mitades"><div class="mitad a">${sobreHTML(s)}</div><div class="mitad b">${sobreHTML(s)}</div><i class="corte"></i></div><div class="abanico">${o.map(()=>'<div class="sitio"></div>').join('')}</div></div><button class="op saltar">Resumen</button>`;
+  A.querySelectorAll('.abanico .sitio').forEach(dorsoEn);A.querySelector('.saltar').onclick=e=>{e.stopPropagation();saltar=true;sigue?.()};A.onclick=()=>sigue?.();
+  /* 1. El sobre sube, flota, tiembla y se rasga */
+  const [a,b]=A.querySelectorAll('.mitad'),caja=A.querySelector('.mitades'),chispas=(n,cs)=>{if(quieto())return;const e=A.querySelector('.escena');for(let i=0;i<n;i++){const c=document.createElement('i'),g=Math.random()*6.283,d=140+Math.random()*330;c.className='chispa';c.style.background=cs[i%cs.length];e.append(c);c.animate([{transform:'translate(0,0) scale(1.3)',opacity:1},{transform:`translate(${Math.cos(g)*d}px,${Math.sin(g)*d+60}px) scale(0)`,opacity:0}],{duration:600+Math.random()*700,easing:'cubic-bezier(.1,.7,.3,1)'}).finished.then(()=>c.remove())}};
+  mov(A.querySelector('.abanico'),[{opacity:0},{opacity:0}],{duration:1});
+  const pasos=(async()=>{await mov(caja,[{transform:'translateY(70vh) rotate(-14deg) scale(.58)',opacity:0},{opacity:1,offset:.5},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.2,.9,.3,1.1)'});if(saltar)return;
+   await mov(caja,[{transform:'none'},{transform:'translateY(-10px) rotate(2deg)'},{transform:'translateY(4px) rotate(-2deg) scale(1.02)'},{transform:'rotate(1.5deg) scale(1.03)'},{transform:'rotate(-1.5deg) scale(1.03)'},{transform:'scale(.95)'}],{duration:820});if(saltar)return;
+   A.classList.add('corta');chispas(46,[s.c,'#fff','#ffe08a']);mov(a,[{transform:'none',opacity:1},{transform:'translate(-34%,-16%) rotate(-24deg)',opacity:1,offset:.4},{transform:'translate(-95%,-34%) rotate(-42deg)',opacity:0}],{duration:560,easing:'ease-out'});mov(b,[{transform:'none',opacity:1},{transform:'translate(34%,16%) rotate(20deg)',opacity:1,offset:.4},{transform:'translate(95%,40%) rotate(38deg)',opacity:0}],{duration:560,easing:'ease-out'});
+   mov(A.querySelector('.abanico'),[{opacity:0},{opacity:1}],{duration:160});const F=[...A.querySelectorAll('.abanico .sitio')];await Promise.all(F.map((e,i)=>mov(e,[{transform:'scale(.6)'},{transform:`translateX(${(i-2)*46}%) translateY(${Math.abs(i-2)*7}%) rotate(${(i-2)*9}deg) scale(.86)`,offset:.55},{transform:`translateX(${(i-2)*46}%) translateY(${Math.abs(i-2)*7}%) rotate(${(i-2)*9}deg) scale(.86)`,offset:.75},{transform:'scale(.9)'}],{duration:900,easing:'ease-out'})))})();
+  await Promise.race([pasos,(async()=>{while(!saltar){await Promise.race([toca(),pasos]);break}})()]);
+  /* 2. Una por una; la mejor va al final. Dorada y Secreta se animan siempre */
+  const E=A.querySelector('.escena');
+  for(let i=0;i<5;i++){const x=o[i],c=CARTAS.find(c=>c.nombre===x.n);if(saltar&&x.k<2)continue;
+   A.className='g'+x.k;E.innerHTML=`<div class="puntos">${o.map((_,j)=>`<i${j===i?' class="on"':j<i?' class="ya"':''}></i>`).join('')}<span>${i+1}/5</span></div><div class="gira"><div class="sitio cara"></div><div class="sitio espalda"></div></div><div class="letrero"><b class="r${x.k}">${GR[x.k]}</b><span class="nom">${x.n}</span><span class="res">${RESUMEN[x.n]}</span>${x.eti?`<span class="eti">${x.eti==='Nueva'?'¡Nueva!':x.eti}</span>`:''}${x.rec!==null?`<span class="eti cambio">Cuarta copia: +${RANGOS[x.rec][3]} de plata</span>`:''}</div>`;
+   const g=E.querySelector('.gira'),l=E.querySelector('.letrero'),raf=A.querySelector('.rafaga'),luz=()=>mov(raf,[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1)',offset:.25},{opacity:0,transform:'scale(1.7)'}],{duration:x.k>1?1100:650,easing:'ease-out'}),colores=[[s.c],['#e8f3ff','#a9c8ec'],['#ffe9a0','#f2bd3c','#fff'],['#ff5d8f','#ffd23f','#5dff9b','#4dc3ff','#c77dff']][x.k];
+   dorsoEn(g.querySelector('.espalda'));cartaEn(g.querySelector('.cara'),c,x.k);
+   if(!quieto())await esp(140);
+   if(x.k<2){await esp(x.k?240:60);if(x.k){luz();chispas(26,colores)}await mov(g,[{transform:'rotateY(180deg) scale(.9)'},{transform:'rotateY(90deg) scale(.95)',offset:.46},{transform:'rotateY(-7deg) scale(1.03)',offset:.76},{transform:'none'}],{duration:x.k?560:430,easing:'ease-out'})}
+   else{A.classList.add('carga');const n=14,te=Array.from({length:n+1},(_,j)=>({transform:`rotateY(180deg) translate(${(j%2?1:-1)*j*.55}px,${-j*1.1}px) rotate(${(j%2?1:-1)*j*.16}deg) scale(${.9+j*.004})`}));await mov(g,te,{duration:1150});
+    await mov(g,[{transform:'rotateY(180deg) scale(.94)'},{transform:'rotateY(-180deg) scale(.76)',offset:.5},{transform:'rotateY(-180deg) scale(.78)',offset:.6},{transform:'rotateY(-360deg) scale(1.08)',offset:.9},{transform:'rotateY(-360deg) scale(1)'}],{duration:1250,easing:'ease-in-out'});A.classList.remove('carga');A.classList.add('golpe');luz();chispas(60,colores.slice(0,3));await esp(480);
+    if(x.k===3){A.classList.add('prisma');luz();chispas(90,colores);await mov(g,[{transform:'none'},{transform:'scale(1.16)',offset:.3},{transform:'scale(1.16)',offset:.75},{transform:'none'}],{duration:1500,easing:'ease-in-out'})}else{luz();chispas(30,colores)}}
+   l.classList.add('ve');A.classList.add('vista');A.querySelector('.saltar').textContent=i<4?'Resumen':'Ver resumen';if(saltar&&x.k<2)continue;
+   if(quieto()&&window.RAPIDO)continue;const antes=saltar;await toca();if(antes)saltar=true}
+  /* 3. Resumen */
+  const cu=GR.map((n,k)=>[n,o.filter(x=>x.k===k).length]).filter(x=>x[1]),nu=o.filter(x=>x.eti==='Nueva').length,pl=o.reduce((q,x)=>q+(x.rec===null?0:RANGOS[x.rec][3]),0),t=s.cartas.filter(n=>G.cartas[n]).length;A.onclick=null;A.className='fin';
+  A.innerHTML=`<div class="circulo"></div><div class="cuadro"><h2>${s.n}</h2><p>${cu.map(([n,q])=>`${q} ${q>1?(n==='Común'?'Comunes':n+'s'):n}`).join(' · ')} · ${nu?`${nu} ${nu>1?'nuevas':'nueva'}`:'Ninguna nueva'}${pl?` · +${pl} de plata por copias de más`:''}</p><div class="cinco">${o.map((x,i)=>`<button class="art rar${x.k}" data-i="${i}" aria-label="${x.n}, ${GR[x.k]}"><span class="sitio"></span><small>${GR[x.k]}</small>${x.eti||x.rec!==null?`<span class="eti${x.rec!==null&&!x.eti?' cambio':''}">${x.eti||'+'+RANGOS[x.rec][3]+' plata'}</span>`:''}</button>`).join('')}</div><p class="avance"><span><i style="width:${t/s.cartas.length*100}%"></i></span>Llevas ${t} de las ${s.cartas.length} cartas de este sobre</p><div class="ops"><button class="op">Listo</button><button class="op f"${G.oro<PRECIO_SOBRE?' disabled':''}>Abrir otro · <i class="moneda"></i>${PRECIO_SOBRE}</button></div><p class="nota">Tienes ${G.oro} fichas de oro.</p></div><div class="detalle" hidden></div>`;
+  A.querySelectorAll('.art').forEach((e,i)=>{cartaEn(e.querySelector('.sitio'),CARTAS.find(c=>c.nombre===o[i].n),o[i].k);e.onclick=()=>fichaCarta(A.querySelector('.detalle'),o[i].n,()=>e.focus())});
+  const otra=await new Promise(r=>{const [x,y]=A.querySelectorAll('.cuadro .op');x.onclick=()=>r(false);y.onclick=()=>r(true);x.focus()});if(!otra)break;o=compraSobre(s);if(!o)break}
+ A.hidden=true;A.innerHTML=''}
+/* ---- Banco de pruebas (probar-sobres.html): abre gratis y elige la rareza que quieres ver ---- */
+async function bancoSobres(){const QUE=[['Al azar, como en el juego',null],['Una Rara',[0,0,0,0,1]],['Una Dorada',[0,0,0,0,2]],['Una Secreta',[0,0,0,0,3]],['Una de cada rareza',[0,0,1,2,3]]],azarSobre=sorteaSobre;let q=0;
+ sorteaSobre=s=>{const o=azarSobre(s);if(QUE[q][1])o.forEach((x,i)=>x.k=QUE[q][1][i]);return o};
+ for(;;){G.oro=999999;const p=$('panel'),i=await new Promise(ok=>{p.innerHTML=`<h2>Prueba de sobres</h2><p>Elige qué quieres ver y toca un sobre. Es gratis y no toca tu partida.</p><div class="opciones">${QUE.map(([t],j)=>`<button class="ver" data-q="${j}" aria-pressed="${j===q}">${t}</button>`).join('')}</div><div class="sobres banco">${SOBRES.map((s,j)=>`<div><button class="abre" data-s="${j}" aria-label="Abrir ${s.n}">${sobreHTML(s)}</button><button class="ver" data-v="${j}">Ver cartas</button></div>`).join('')}</div><p class="nota">${matchMedia('(prefers-reduced-motion:reduce)').matches?'Tu computadora tiene apagadas las animaciones, así que la apertura saldrá sin movimiento. Se encienden en Windows: Configuración → Accesibilidad → Efectos visuales.':'Haz clic en cualquier parte para pasar a la siguiente carta.'}</p><div class="ops"><button class="op" id="limpia">Vaciar colección de prueba</button></div>`;$('velo').className='vitrina';$('velo').hidden=false;
+   p.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q=+b.dataset.q;p.querySelectorAll('[data-q]').forEach(x=>x.setAttribute('aria-pressed',x===b))});p.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>ok(+b.dataset.s));p.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>ok(-1-b.dataset.v));$('limpia').onclick=()=>{G.cartas={};$('limpia').textContent='Colección vacía: todas saldrán como nuevas'}});
+  if(i<0)await verSobre(SOBRES[-1-i]);else{$('velo').hidden=true;await abreSobre(SOBRES[i])}}}

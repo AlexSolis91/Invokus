@@ -1,4 +1,4 @@
-/* Diseño de las cartas de Invokus, compartido por las muestras */
+/* Diseño de las cartas de Invoria, compartido por las muestras */
 @property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
 .carta,.carta *,.mini,.mini *{box-sizing:border-box;margin:0}
 /* ---------- Carta: se dibuja a 400x560 y se escala con --e ---------- */

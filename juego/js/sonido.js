@@ -1,4 +1,4 @@
-/* Efectos de sonido y música de Invokus, generados al momento con Web Audio (sin archivos) */
+/* Efectos de sonido y música de Invoria, generados al momento con Web Audio (sin archivos) */
 const Sonido=(()=>{
 const semilla=()=>Math.random();
 let ctx=null,sal=null;
@@ -23,10 +23,10 @@ function soplo(S,d,t,f,dur,vol,{tipo='bandpass',q=1,at=.005}={}){const {c}=S,s=c
 const NIVEL={clic:3,toque:3,carta:4,mana:3.5,golpe:2.2,romper:2.4,hielo:3.5,fuego:2.4,veneno:1.5,trueno:5,critico:1.8,herida:2.2,aura:1.8,mejora:1.5,escudo:1.8,equipar:1.6,efecto:1.4,hechizo:1.3,maldicion:1.7,turno:1.5,turnoRival:1.5,moneda:1.8};
 /* Archivos de sonido (sonidos-archivos.js): si existe uno con ese nombre, sustituye al generado */
 const archivos={};
-async function cargar(c){if(typeof SONIDOS==='undefined')return;await Promise.all(Object.entries(SONIDOS).map(async([k,v])=>{try{const b=await c.decodeAudioData(Uint8Array.from(atob(v.datos),x=>x.charCodeAt(0)).buffer);archivos[k]={b,nivel:v.nivel,pausa:v.pausa}}catch(e){console.warn('No se pudo cargar el sonido',k)}}))}
+async function cargar(c){if(typeof SONIDOS==='undefined')return;await Promise.all(Object.entries(SONIDOS).map(async([k,v])=>{try{const b=await c.decodeAudioData(Uint8Array.from(atob(v.datos),x=>x.charCodeAt(0)).buffer);let ini=0;if(/^(dado|agregar|quitar|boton)/.test(k)){const d=b.getChannelData(0);while(ini<d.length&&Math.abs(d[ini])<.01)ini++;ini=Math.max(0,ini/b.sampleRate-.002)}archivos[k]={b,ini,nivel:v.nivel,pausa:v.pausa}}catch(e){console.warn('No se pudo cargar el sonido',k)}}))}
 const activo={}; // un conteo o invocación nueva calla a la anterior para que no se encimen
 const unico=(k,g,t)=>{const tau={hp:.015,invocar:.12,golpe:.06}[k];if(!tau)return;activo[k]?.gain.cancelScheduledValues(t);activo[k]?.gain.setTargetAtTime(0,t,tau);activo[k]=g};
-function toca(S,k,t,dato){const a=archivos[k];if(a){const f=S.c.createBufferSource(),g=S.c.createGain();f.buffer=a.b;g.gain.value=a.nivel;f.connect(g);g.connect(S.e);unico(k,g,t);f.start(t);
+function toca(S,k,t,dato){const a=archivos[k];if(a){const f=S.c.createBufferSource(),g=S.c.createGain();f.buffer=a.b;g.gain.value=a.nivel;if(k==='paso'){f.playbackRate.value=.93+semilla()*.14;g.gain.value*=.8+semilla()*.3}f.connect(g);g.connect(S.e);unico(k,g,t);f.start(t,a.ini||0);
  return}if(!EFECTOS[k])return;const g=S.c.createGain();g.gain.value=NIVEL[k]||1;g.connect(S.e);unico(k,g,t);EFECTOS[k]({...S,e:g},t,dato)}
 /* Conteo de HP del jugador: más pulsos cuanto más HP pierde. La pantalla baja el número al mismo ritmo */
 const conteo=(n=100,v=1)=>({k:Math.max(7,Math.min(18,Math.round(6+n/16))),paso:.056/(v>1?1.6:1)});
@@ -89,9 +89,17 @@ function sonar(){if(!ctx||falla||typeof MUSICA==='undefined'||!MUSICA.length)ret
 /* La música generada suena en el menú, o si las pistas no cargan */
 const mezcla=()=>{if(sal)sal.m.gain.setTargetAtTime(pista?0:vol.musica*1.7,ctx.currentTime,.25)};
 function bucle(){if(!ctx||ctx.state!=='running'||pista)return;if(prox<ctx.currentTime)prox=ctx.currentTime+.08;while(prox<ctx.currentTime+1.6){if(vol.musica>0)compas(sal,num,prox,guerra);num++;prox+=PASO*8}}
-function despertar(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C();sal=montar(ctx,vol.musica*1.7,vol.efectos*.8);reloj=setInterval(bucle,250);cargar(ctx)}if(modo!=='menu'&&!pista)sonar();if(ctx.state==='suspended'&&!document.hidden)ctx.resume()}
-if(typeof document!=='undefined'){for(const e of ['pointerdown','keydown'])addEventListener(e,ev=>{if(ev.isTrusted)despertar()},{capture:true});document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden){ctx.suspend();pista?.pause()}else{ctx.resume();pista?.play().catch(()=>{})}})}
-return {conteo,EFECTOS,archivos,cargar,toca,compas,montar,PASO,
+function crea(){if(ctx)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ctx=new C();sal=montar(ctx,vol.musica*1.7,vol.efectos*.8);cargar(ctx);
+ /* Señal inaudible: con 30 s de silencio Chrome apaga la salida y el siguiente efecto llegaría tarde */
+ const s=ctx.createConstantSource?.();if(s){const g=ctx.createGain();g.gain.value=.00002;s.connect(g);g.connect(ctx.destination);s.start()}return true}
+function despertar(){if(!crea())return;if(!reloj)reloj=setInterval(bucle,250);if(modo!=='menu'&&!pista)sonar();if(ctx.state==='suspended'&&!document.hidden)ctx.resume()}
+if(typeof document!=='undefined'){for(const e of ['pointerdown','pointerup','touchend','click','keydown'])addEventListener(e,ev=>{if(ev.isTrusted)despertar()},{capture:true});document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden){ctx.suspend();pista?.pause()}else{ctx.resume();pista?.play().catch(()=>{})}})}
+return {conteo,EFECTOS,archivos,
+ /* Prepara los sonidos antes del primer clic, para que ese clic ya suene a tiempo */
+ adelanta:crea,listo:()=>ctx?.state==='running',
+ /* Intenta sonar sin esperar un toque. Responde si el navegador lo permitió */
+ async enciende(){despertar();if(!ctx)return false;await Promise.race([ctx.resume().catch(()=>{}),new Promise(r=>setTimeout(r,300))]);return ctx.state==='running'},
+ cargar,toca,compas,montar,PASO,
  suena(k,dato,tras=0){if(!ctx||ctx.state!=='running'||!vol.efectos||!EFECTOS[k]&&!archivos[k])return;const t=ctx.currentTime;if(t-(ult[k]||-1)<(archivos[k]?.pausa||.06))return;ult[k]=t;toca(sal,k,t+.005+tras,dato)},
  volumen(v){vol={...vol,...v};if(sal){mezcla();if(pista)deslizar(pista,meta(),120);sal.e.gain.setTargetAtTime(vol.efectos*.8,ctx.currentTime,.05)}},
  /* menu, duelo o final (baja la música para que se oiga la victoria o la derrota) */

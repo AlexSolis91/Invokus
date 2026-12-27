@@ -8,13 +8,13 @@ const CARTAS=[
   "raza": "Humano",
   "clase": "Asesino",
   "elemento": "Rayo",
-  "atk": 52,
-  "hp": 135,
+  "atk": 60,
+  "hp": 140,
   "efectos": [
-   "Al ser invocado, genera 1 de mana y tiene 50 % de probabilidad de aplicar Aturdimiento a un enemigo aleatorio.",
+   "Al ser invocado, genera 1 de mana y tiene 50 % de probabilidad de aplicar Encadenado a un enemigo aleatorio.",
    "Gana 10 % de ATK por cada monstruo en el campo enemigo.",
    "Los enemigos con Maldiciones de Control reciben 50 % más de daño de Kogarashi.",
-   "La primera vez que el rival invoca un monstruo en cada turno, 50 % de probabilidad de aplicar Aturdimiento a un enemigo aleatorio. No se acumula con otras copias."
+   "La primera vez que el rival invoca un monstruo en cada turno, 50 % de probabilidad de aplicar Encadenado a un enemigo aleatorio. No se acumula con otras copias."
   ]
  },
  {
@@ -25,12 +25,12 @@ const CARTAS=[
   "raza": "Dragón",
   "clase": "Guardián",
   "elemento": "Fuego",
-  "atk": 23,
-  "hp": 360,
+  "atk": 30,
+  "hp": 300,
   "efectos": [
    "Al ser invocado, y la primera vez que recibe un ataque en cada turno, aplica Incitar a hasta 2 enemigos aleatorios.",
    "Cuando recibe daño de un ataque, aplica Quemadura al atacante por 2 turnos.",
-   "Cuando un enemigo recibe daño de Quemadura, Volcanus aumenta su HP máximo y recupera HP, ambos en 10 % de su HP base (36). Máximo 3 veces por turno y hasta +100 % de HP máximo.",
+   "Cuando un enemigo recibe daño de Quemadura, Volcanus aumenta su HP máximo y recupera HP, ambos en 10 % de su HP base (30). Máximo 3 veces por turno y hasta +100 % de HP máximo.",
    "Cuando otro Dragón es invocado en tu campo, recibe Aura de Furia y Aura de Sigilo por 1 turno."
   ]
  },
@@ -42,7 +42,7 @@ const CARTAS=[
   "raza": "Humano",
   "clase": "Mago",
   "elemento": "Oscuridad",
-  "atk": 77,
+  "atk": 80,
   "hp": 120,
   "efectos": [
    "Una vez por turno, puedes descartar un Hechizo de tu mano para que Arcana pueda atacar 2 veces este turno.",
@@ -59,7 +59,7 @@ const CARTAS=[
   "raza": "Bestia",
   "clase": "Berserker",
   "elemento": "Tierra",
-  "atk": 70,
+  "atk": 80,
   "hp": 110,
   "efectos": [
    "Cuando ataca a un enemigo con Provocación o de clase Guardián, causa 25 % del daño infligido a los demás enemigos.",
@@ -76,8 +76,8 @@ const CARTAS=[
   "raza": "Demonio",
   "clase": "Nigromante",
   "elemento": "Oscuridad",
-  "atk": 32,
-  "hp": 115,
+  "atk": 30,
+  "hp": 120,
   "efectos": [
    "Al ser invocado, limpia una Maldición de un aliado a tu elección. Si ningún aliado tiene Maldiciones, uno recupera 10 % de su HP máximo.",
    "Cuando es destruido, genera 2 de mana.",
@@ -93,8 +93,8 @@ const CARTAS=[
   "raza": "Humano",
   "clase": "Paladín",
   "elemento": "Luz",
-  "atk": 35,
-  "hp": 545,
+  "atk": 40,
+  "hp": 400,
   "efectos": [
    "Puedes invocarlo por la mitad de su costo, con la mitad de su ATK y HP. Al ser invocado, revive un monstruo de tu cementerio con 50 % de su HP; si pagaste la mitad, debe ser de costo 4 o menos.",
    "Puedes descartarlo de tu mano para agregar de tu mazo a tu mano otro monstruo de clase Paladín o elemento Luz que no sea Azekiel.",
@@ -110,10 +110,10 @@ const CARTAS=[
   "raza": "No Muerto",
   "clase": "Nigromante",
   "elemento": "Oscuridad",
-  "atk": 56,
-  "hp": 175,
+  "atk": 60,
+  "hp": 180,
   "efectos": [
-   "Al ser invocado, invoca hasta 2 Esqueletos de 25 / 50. Cuando un Esqueleto aliado es destruido, Karonte gana 1 contador de Huesos.",
+   "Al ser invocado, invoca hasta 2 Esqueletos de 30 / 50. Cuando un Esqueleto aliado es destruido, Karonte gana 1 contador de Huesos.",
    "Cuando un monstruo de cualquier campo que no sea Esqueleto es destruido y enviado al cementerio, invoca un Esqueleto. Cada Esqueleto aliado invocado le da 5 % de ATK y HP máximo, hasta +100 %.",
    "Una vez por turno, en tu turno, puedes consumir 5 Huesos para revivir en tu campo un monstruo de cualquier cementerio con 100 % de su HP, Aura de Furia y Aura de Frenesí por 2 turnos.",
    "Una vez por turno, si Karonte fuera a ser destruido, destruye un Esqueleto aliado en su lugar. Karonte queda con 50 % de su HP máximo y recuperas una carta a tu elección de tu cementerio a tu mano."
@@ -127,8 +127,8 @@ const CARTAS=[
   "raza": "Espíritu",
   "clase": "Mago",
   "elemento": "Natura",
-  "atk": 32,
-  "hp": 115,
+  "atk": 30,
+  "hp": 120,
   "efectos": [
    "Al final de tu turno, recuperas 5 % de tus HP de jugador por cada monstruo Natura en tu campo, hasta 15 %. No se acumula con otras copias.",
    "Al final de tu turno, aplica Aura de Regeneración por 2 turnos a los 2 aliados con menor porcentaje de HP.",
@@ -144,8 +144,8 @@ const CARTAS=[
   "raza": "Reptil",
   "clase": "Guerrero",
   "elemento": "Veneno",
-  "atk": 24,
-  "hp": 92,
+  "atk": 30,
+  "hp": 90,
   "efectos": [
    "Cuando causa daño con un ataque, aplica 1 Veneno al objetivo, monstruo o jugador.",
    "Cuando un enemigo recibe daño de Veneno, generas 1 de mana, máximo 2 por turno. No se acumula con otras copias.",
@@ -161,7 +161,7 @@ const CARTAS=[
   "raza": "Elfo",
   "clase": "Paladín",
   "elemento": "Luz",
-  "atk": 62,
+  "atk": 70,
   "hp": 100,
   "efectos": [
    "Al atacar, golpea 2 veces a enemigos aleatorios con 70 % de su ATK. Cada golpe tiene 50 % de probabilidad de dar Aura de Luz a un aliado aleatorio que no la tenga.",
@@ -178,7 +178,7 @@ const CARTAS=[
   "raza": "Dragón",
   "clase": "Ancestral",
   "elemento": "Hielo",
-  "atk": 79,
+  "atk": 90,
   "hp": 200,
   "efectos": [
    "Al ser invocada, aplica Congelación a todos los enemigos por 2 turnos.",
@@ -195,7 +195,7 @@ const CARTAS=[
   "raza": "Dragón",
   "clase": "Ancestral",
   "elemento": "Rayo",
-  "atk": 45,
+  "atk": 50,
   "hp": 160,
   "efectos": [
    "Puedes descartarlo de tu mano para robar 1 carta.",
@@ -212,11 +212,11 @@ const CARTAS=[
   "raza": "Tritón",
   "clase": "Segador",
   "elemento": "Agua",
-  "atk": 84,
-  "hp": 135,
+  "atk": 90,
+  "hp": 140,
   "efectos": [
    "Al inicio de tu turno, puedes descartar 1 carta para devolver un monstruo o Reliquia del campo rival a la mano de su dueño.",
-   "Gana 10 de ATK y 25 de HP máximo por cada monstruo de Agua en ambos cementerios, máximo 8.",
+   "Gana 10 de ATK y 30 de HP máximo por cada monstruo de Agua en ambos cementerios, máximo 8.",
    "Una vez por turno, en tu turno, si está en tu cementerio, puedes enviar 2 monstruos de Agua de tu mano al cementerio. Oceanus vuelve a tu mazo, lo revuelves y robas 2 cartas. Los monstruos de Agua robados se invocan sin pagar mana.",
    "Una vez por turno, paga 5 de mana para revivir en tu campo un monstruo de Agua de cualquier cementerio con 100 % de su HP. Si lo haces, todos tus monstruos ganan Aura de Frenesí por 2 turnos."
   ]
@@ -229,7 +229,7 @@ const CARTAS=[
   "raza": "Naga",
   "clase": "Berserker",
   "elemento": "Agua",
-  "atk": 78,
+  "atk": 90,
   "hp": 180,
   "efectos": [
    "Cuando un monstruo es enviado de tu campo o mano al cementerio, un monstruo aleatorio de tu campo gana Aura de Furia y Aura de Contraataque hasta el final del turno siguiente.",
@@ -246,8 +246,8 @@ const CARTAS=[
   "raza": "Dragón",
   "clase": "Ancestral",
   "elemento": "Agua",
-  "atk": 41,
-  "hp": 145,
+  "atk": 50,
+  "hp": 150,
   "efectos": [
    "Una vez por turno, cuando es destruido y enviado al cementerio, puedes recuperar a tu mano un monstruo de Agua de tu cementerio que no sea Celotus.",
    "Al ser invocado, genera 1 de mana por cada monstruo de Agua en tu campo.",
@@ -263,8 +263,8 @@ const CARTAS=[
   "raza": "Tritón",
   "clase": "Guardián",
   "elemento": "Agua",
-  "atk": 30,
-  "hp": 470,
+  "atk": 40,
+  "hp": 360,
   "efectos": [
    "Mientras haya en tu campo otro monstruo con menos HP que Nautilus, tiene Provocación.",
    "Puedes sacrificar un monstruo de Agua de costo 4 o más de tu campo para invocar a Nautilus de tu mano sin pagar mana.",
@@ -280,8 +280,8 @@ const CARTAS=[
   "raza": "Dragón",
   "clase": "Ancestral",
   "elemento": "Natura",
-  "atk": 89,
-  "hp": 205,
+  "atk": 100,
+  "hp": 210,
   "efectos": [
    "Al final del turno rival, por cada monstruo en el campo rival, recupera 7 % de su HP máximo y gana 25 % de ATK hasta el final de tu próximo turno.",
    "Cuando tú o un monstruo de tu campo recuperan HP, genera 1 de mana.",
@@ -297,7 +297,7 @@ const CARTAS=[
   "raza": "Autómata",
   "clase": "Guerrero",
   "elemento": "Acero",
-  "atk": 77,
+  "atk": 80,
   "hp": 120,
   "efectos": [
    "Al ser invocado, causa 100 de daño en 5 impactos de 20, cada uno a un enemigo aleatorio (puede repetir sobre un enemigo).",
@@ -314,7 +314,7 @@ const CARTAS=[
   "raza": "Ave",
   "clase": "Asesino",
   "elemento": "Aire",
-  "atk": 62,
+  "atk": 70,
   "hp": 100,
   "efectos": [
    "Causa 30 % más de daño con sus ataques a los enemigos con menos de 50 % de su HP.",
@@ -331,7 +331,7 @@ const CARTAS=[
   "raza": "Humano",
   "clase": "Mago",
   "elemento": "Rayo",
-  "atk": 63,
+  "atk": 70,
   "hp": 160,
   "efectos": [
    "Al ser invocado, aplica Confusión por 1 turno al enemigo con más ATK.",
@@ -348,7 +348,7 @@ const CARTAS=[
   "raza": "Genio",
   "clase": "Guerrero",
   "elemento": "Aire",
-  "atk": 70,
+  "atk": 80,
   "hp": 190,
   "efectos": [
    "Al ser invocado, gana Aura de Evasión por 2 turnos.",
@@ -365,7 +365,7 @@ const CARTAS=[
   "raza": "Dragón",
   "clase": "Segador",
   "elemento": "Veneno",
-  "atk": 53,
+  "atk": 60,
   "hp": 200,
   "efectos": [
    "Al ser invocado, aplica 2 Venenos a todos los enemigos.",
@@ -382,7 +382,7 @@ const CARTAS=[
   "raza": "Kaiju",
   "clase": "Berserker",
   "elemento": "Agua",
-  "atk": 100,
+  "atk": 120,
   "hp": 270,
   "efectos": [
    "No puede recibir Maldiciones de Control.",
@@ -399,12 +399,12 @@ const CARTAS=[
   "raza": "Arácnido",
   "clase": "Asesino",
   "elemento": "Veneno",
-  "atk": 62,
+  "atk": 70,
   "hp": 100,
   "efectos": [
    "Cuando ataca a un enemigo, le aplica 1 Veneno antes de causar el daño.",
    "Causa 25 % más de daño con sus ataques a los enemigos con 2 Venenos o más y, si los daña, les aplica Sangrado por 2 turnos.",
-   "Una vez por turno, cuando causa daño con un ataque a un enemigo con 3 Venenos o más, le aplica Aturdimiento por 1 turno.",
+   "Una vez por turno, cuando causa daño con un ataque a un enemigo con 3 Venenos o más, le aplica Encadenado por 1 turno.",
    "Una vez por turno, después de causar daño a un enemigo con un ataque, duplica sus Venenos. Si así llega a 5, esos Venenos causan su daño de inmediato, sin gastarse. No se acumula con otras copias."
   ]
  },
@@ -416,8 +416,8 @@ const CARTAS=[
   "raza": "Dinosaurio",
   "clase": "Berserker",
   "elemento": "Fuego",
-  "atk": 91,
-  "hp": 145,
+  "atk": 100,
+  "hp": 150,
   "efectos": [
    "Al ser invocado, aplica Quemadura por 2 turnos a todos los enemigos.",
    "Gana 10 % de ATK por cada enemigo con Quemadura.",
@@ -433,7 +433,7 @@ const CARTAS=[
   "raza": "Espíritu",
   "clase": "Mago",
   "elemento": "Fuego",
-  "atk": 31,
+  "atk": 30,
   "hp": 120,
   "efectos": [
    "Al ser invocada, aplica Quemadura por 2 turnos a un enemigo a tu elección.",
@@ -450,8 +450,8 @@ const CARTAS=[
   "raza": "Gólem",
   "clase": "Guardián",
   "elemento": "Tierra",
-  "atk": 28,
-  "hp": 435,
+  "atk": 30,
+  "hp": 340,
   "efectos": [
    "Al ser invocado, gana Aura de Provocación durante los próximos 2 turnos del rival.",
    "Al final de tu turno, el aliado con menos HP gana Aura de Armadura equivalente al 20 % del HP máximo de Petrauro hasta el final del turno rival.",
@@ -467,8 +467,8 @@ const CARTAS=[
   "raza": "Ángel",
   "clase": "Guerrero",
   "elemento": "Luz",
-  "atk": 106,
-  "hp": 165,
+  "atk": 120,
+  "hp": 170,
   "efectos": [
    "Una vez por turno, en tu turno, puedes descartarlo de tu mano para generar 3 de mana.",
    "Al ser invocado, causa 50 de daño a todos los enemigos y limpia 1 Maldición de cada aliado.",
@@ -484,7 +484,7 @@ const CARTAS=[
   "raza": "Dinosaurio",
   "clase": "Cazador",
   "elemento": "Acero",
-  "atk": 70,
+  "atk": 80,
   "hp": 110,
   "efectos": [
    "Al ser invocado, genera 2 de mana.",
@@ -501,10 +501,10 @@ const CARTAS=[
   "raza": "Bestia",
   "clase": "Guerrero",
   "elemento": "Hielo",
-  "atk": 52,
+  "atk": 60,
   "hp": 140,
   "efectos": [
-   "Al inicio de tu turno, rompe 1 de sus 5 Cadenas. Cada Cadena rota le da 6 de ATK y 15 de HP máximo.",
+   "Al inicio de tu turno, rompe 1 de sus 5 Cadenas. Cada Cadena rota le da 10 de ATK y 20 de HP máximo.",
    "Una vez por turno, cuando causa daño a un enemigo con un ataque, tiene 40 % de probabilidad de aplicarle Congelación por 1 turno.",
    "Causa 50 % más de daño con sus ataques a los enemigos con Congelación, y sus ataques no rompen el cristal.",
    "También rompe 1 Cadena cuando destruye a un enemigo con su ataque. Con las 5 rotas queda libre: ataca 2 veces por turno y no puede recibir Maldiciones de Control."
@@ -518,7 +518,7 @@ const CARTAS=[
   "raza": "Bestia",
   "clase": "Ancestral",
   "elemento": "Natura",
-  "atk": 45,
+  "atk": 50,
   "hp": 160,
   "efectos": [
    "Al ser invocado, todos tus aliados ganan Aura de Espinas por 2 turnos.",
@@ -535,8 +535,8 @@ const CARTAS=[
   "raza": "Espectro",
   "clase": "Mago",
   "elemento": "Fuego",
-  "atk": 84,
-  "hp": 135,
+  "atk": 90,
+  "hp": 140,
   "efectos": [
    "Al ser invocado, revela las 3 primeras cartas de tu mazo: añade a tu mano 1 Hechizo a tu elección de entre ellas. Devuelve el resto y revuelve el mazo.",
    "Cuando activas un Hechizo, causa daño igual al 50 % de su ATK a un enemigo a tu elección. Máximo 2 veces por turno.",
@@ -552,7 +552,7 @@ const CARTAS=[
   "raza": "Humano",
   "clase": "Paladín",
   "elemento": "Acero",
-  "atk": 82,
+  "atk": 90,
   "hp": 220,
   "efectos": [
    "Al ser invocado, gana Aura de Armadura equivalente al 40 % de su HP máximo por 2 turnos.",
@@ -569,13 +569,13 @@ const CARTAS=[
   "raza": "Dinosaurio",
   "clase": "Guerrero",
   "elemento": "Tierra",
-  "atk": 61,
-  "hp": 235,
+  "atk": 70,
+  "hp": 240,
   "efectos": [
    "Al ser invocado, un terremoto causa 40 de daño a todos los enemigos.",
    "Recibe 20 % menos de daño. Cuando recibe daño de un ataque, gana 10 de ATK mientras siga en el campo, hasta 50.",
-   "Coletazo: una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Aturdimiento por 1 turno. Otro enemigo al azar recibe el 50 % de ese daño y también Aturdimiento.",
-   "Cataclismo: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana para causar a todos los enemigos daño igual al 100 % de su ATK. Los que tengan Aturdimiento reciben el doble. No se acumula con otras copias."
+   "Coletazo: una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Encadenado por 1 turno. Otro enemigo al azar recibe el 50 % de ese daño y también Encadenado.",
+   "Cataclismo: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana para causar a todos los enemigos daño igual al 100 % de su ATK. Los que tengan Encadenado reciben el doble. No se acumula con otras copias."
   ]
  },
  {
@@ -586,11 +586,11 @@ const CARTAS=[
   "raza": "Gólem",
   "clase": "Mago",
   "elemento": "Tierra",
-  "atk": 74,
+  "atk": 80,
   "hp": 190,
   "efectos": [
    "Al ser invocado, su gravedad aplica Agotamiento por 2 turnos a todos los enemigos.",
-   "Al final de tu turno, lanza 3 cubos. Cada uno causa 25 de daño a un enemigo al azar.",
+   "Al final de tu turno, lanza 3 cubos. Cada uno causa 30 de daño a un enemigo al azar.",
    "La primera carta que el rival juega en cada uno de sus turnos le cuesta 2 de mana más, hasta un costo de 10. No se acumula con otras copias.",
    "Colapso: una vez por turno, en tu turno, puedes pagar 3 de mana para que un enemigo a tu elección pierda 50 % de su HP máximo, hasta 200. Si es destruido, los demás enemigos reciben 60 de daño. No se acumula con otras copias."
   ]
@@ -603,7 +603,7 @@ const CARTAS=[
   "raza": "Humano",
   "clase": "Paladín",
   "elemento": "Luz",
-  "atk": 70,
+  "atk": 80,
   "hp": 190,
   "efectos": [
    "Al ser invocado, gana Aura de Escudo Sagrado.",
@@ -620,12 +620,12 @@ const CARTAS=[
   "raza": "Bestia",
   "clase": "Guerrero",
   "elemento": "Acero",
-  "atk": 76,
-  "hp": 205,
+  "atk": 90,
+  "hp": 210,
   "efectos": [
    "Al ser invocado, puedes equiparle 1 Reliquia de tu mano sin pagar mana.",
    "Gana 10 de ATK y 20 de HP máximo por cada Reliquia en tu campo.",
-   "Martillazo: una vez por turno, cuando causa daño a un enemigo con un ataque, destruye todas sus Reliquias y generas 1 de mana por cada una. Si no tenía, le aplica Aturdimiento por 1 turno.",
+   "Martillazo: una vez por turno, cuando causa daño a un enemigo con un ataque, destruye todas sus Reliquias y generas 1 de mana por cada una. Si no tenía, le aplica Encadenado por 1 turno.",
    "Forja de guerra: una vez por turno, en tu turno, puedes equipar a un aliado 1 Reliquia de tu mazo o cementerio sin pagar mana. Con 3 o más Reliquias equipadas, Hirkanor ataca 1 vez más por turno. No se acumula con otras copias."
   ]
  },
@@ -637,8 +637,8 @@ const CARTAS=[
   "raza": "Espíritu",
   "clase": "Ancestral",
   "elemento": "Natura",
-  "atk": 57,
-  "hp": 205,
+  "atk": 70,
+  "hp": 210,
   "efectos": [
    "Al ser invocado, cada aliado recupera 30 % de su HP máximo y tú recuperas 100 HP.",
    "Al inicio de tu turno, genera 1 de mana por cada otro monstruo Natura en tu campo, hasta 2. No se acumula con otras copias.",
@@ -654,7 +654,7 @@ const CARTAS=[
   "raza": "Espectro",
   "clase": "Cazador",
   "elemento": "Aire",
-  "atk": 70,
+  "atk": 80,
   "hp": 110,
   "efectos": [
    "Dispara a distancia: sus ataques no activan Contraataque ni las Auras de Fuego, Espinas, Tóxica y Gélida.",
@@ -671,7 +671,7 @@ const CARTAS=[
   "raza": "Astral",
   "clase": "Mago",
   "elemento": "Luz",
-  "atk": 113,
+  "atk": 130,
   "hp": 180,
   "efectos": [
    "Al ser invocado, causa 120 de daño a un enemigo a tu elección.",
@@ -688,12 +688,12 @@ const CARTAS=[
   "raza": "Vampiro",
   "clase": "Asesino",
   "elemento": "Oscuridad",
-  "atk": 77,
+  "atk": 80,
   "hp": 120,
   "efectos": [
    "Al ser invocado, gana Aura de Vampirismo por 2 turnos.",
    "Una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Sangrado por 2 turnos. Causa 20 % más de daño a enemigos con Sangrado.",
-   "Cuando destruye a un enemigo con su ataque, absorbe su alma: gana 15 de ATK y 30 de HP máximo mientras siga en el campo, hasta 4 veces.",
+   "Cuando destruye a un enemigo con su ataque, absorbe su alma: gana 20 de ATK y 30 de HP máximo mientras siga en el campo, hasta 4 veces.",
    "Paso sombrío: una vez por turno, después de atacar a un enemigo, ataca directamente al jugador rival con 70 % de su ATK, aunque controle monstruos. Recuperas HP igual al daño causado."
   ]
  },
@@ -705,7 +705,7 @@ const CARTAS=[
   "raza": "No Muerto",
   "clase": "Nigromante",
   "elemento": "Oscuridad",
-  "atk": 63,
+  "atk": 70,
   "hp": 160,
   "efectos": [
    "Al ser invocado, puedes enviar las 2 primeras cartas de tu mazo al cementerio. Si alguna es un monstruo, invoca 1 Esqueleto.",
@@ -722,7 +722,7 @@ const CARTAS=[
   "raza": "Dragón",
   "clase": "Segador",
   "elemento": "Oscuridad",
-  "atk": 78,
+  "atk": 90,
   "hp": 180,
   "efectos": [
    "Puedes destruir un monstruo de Oscuridad o Dragón de tu campo para invocar esta carta de tu mano sin pagar mana.",
@@ -739,13 +739,13 @@ const CARTAS=[
   "raza": "Humano",
   "clase": "Guerrero",
   "elemento": "Tierra",
-  "atk": 58,
-  "hp": 155,
+  "atk": 60,
+  "hp": 160,
   "efectos": [
    "Gana 10 de ATK por cada monstruo en ambos campos.",
    "Cuando destruye a un enemigo con su ataque, recupera 20 % de su HP máximo.",
    "Grito de guerra: al ser invocado, tus demás monstruos ganan Aura de Furia hasta el final del turno.",
-   "Si hay 5 monstruos o más en ambos campos, ataca 1 vez más por turno y sus ataques aplican Aturdimiento."
+   "Si hay 5 monstruos o más en ambos campos, ataca 1 vez más por turno y sus ataques aplican Encadenado."
   ]
  },
  {
@@ -756,7 +756,7 @@ const CARTAS=[
   "raza": "Humano",
   "clase": "Guerrero",
   "elemento": "Hielo",
-  "atk": 62,
+  "atk": 70,
   "hp": 100,
   "efectos": [
    "Al ser destruido y enviado al cementerio, aplica Congelación a hasta 2 enemigos al azar por 2 turnos.",
@@ -773,8 +773,8 @@ const CARTAS=[
   "raza": "Demonio",
   "clase": "Berserker",
   "elemento": "Fuego",
-  "atk": 76,
-  "hp": 205,
+  "atk": 90,
+  "hp": 210,
   "efectos": [
    "Cuando un aliado es destruido y enviado al cementerio, puedes revelar esta carta en tu mano e invocarla sin pagar mana. Si es invocada de esta forma, aplica Quemadura a todos los enemigos por 3 turnos.",
    "Mientras esté en el campo, los enemigos con Quemadura no pueden recuperar HP.",
@@ -790,8 +790,8 @@ const CARTAS=[
   "raza": "Gólem",
   "clase": "Guardián",
   "elemento": "Natura",
-  "atk": 18,
-  "hp": 285,
+  "atk": 30,
+  "hp": 250,
   "efectos": [
    "Al ser invocado, aplica Aura de Armadura del 30 % al aliado con menos HP en el campo.",
    "Al final de tu turno, gana Aura de Provocación hasta el final del turno rival.",
@@ -807,8 +807,8 @@ const CARTAS=[
   "raza": "Humano",
   "clase": "Mago",
   "elemento": "Luz",
-  "atk": 56,
-  "hp": 168,
+  "atk": 60,
+  "hp": 170,
   "efectos": [
    "Al final de tu turno, si Selendur atacó en este turno, generas 2 de mana.",
    "Una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Agotamiento por 2 turnos.",
@@ -824,7 +824,7 @@ const CARTAS=[
   "raza": "Espectro",
   "clase": "Segador",
   "elemento": "Veneno",
-  "atk": 63,
+  "atk": 70,
   "hp": 160,
   "efectos": [
    "Cuando causa daño a un enemigo con un ataque, le aplica 1 Veneno y recupera HP igual al 20 % de ese daño.",
@@ -841,11 +841,11 @@ const CARTAS=[
   "raza": "Ave",
   "clase": "Guardián",
   "elemento": "Aire",
-  "atk": 64,
-  "hp": 175,
+  "atk": 70,
+  "hp": 180,
   "efectos": [
    "Al ser invocado, tus monstruos de Aire ganan Aura de Evasión por 2 turnos.",
-   "Cuando un monstruo de tu campo esquiva un golpe, Grifaldor gana 15 de ATK mientras siga en el campo, hasta 60.",
+   "Cuando un monstruo de tu campo esquiva un golpe, Grifaldor gana 20 de ATK mientras siga en el campo, hasta 80.",
    "**Vuelo en picada**: su primer ataque de cada turno causa 40 % más de daño. Si destruye al enemigo, puede atacar 1 vez más este turno.",
    "**Vendaval**: una vez por turno, en tu turno, puedes pagar 2 de mana para devolver a la mano de su dueño un monstruo rival de costo 4 o menos. Todos tus monstruos ganan Aura de Evasión hasta el final del turno rival. No se acumula con otras copias."
   ]
@@ -858,8 +858,8 @@ const CARTAS=[
   "raza": "Bestia",
   "clase": "Guardián",
   "elemento": "Hielo",
-  "atk": 61,
-  "hp": 235,
+  "atk": 70,
+  "hp": 240,
   "efectos": [
    "Al ser invocado, gana Aura de Provocación y Aura Gélida hasta el final del turno rival.",
    "Al final de tu turno, si un enemigo tiene Congelación, gana Aura de Armadura del 25 % hasta el final del turno rival.",
@@ -875,13 +875,13 @@ const CARTAS=[
   "raza": "Gólem",
   "clase": "Guardián",
   "elemento": "Rayo",
-  "atk": 33,
-  "hp": 510,
+  "atk": 40,
+  "hp": 380,
   "efectos": [
-   "Cuando recibe un ataque, acumula 1 Carga, máximo 5. Cada Carga le da 12 de ATK mientras siga en el campo.",
+   "Cuando recibe un ataque, acumula 1 Carga, máximo 5. Cada Carga le da 10 de ATK mientras siga en el campo.",
    "Al final de tu turno, gana Aura de Provocación hasta el final del turno rival.",
    "**Descarga del núcleo**: una vez por turno, en tu turno, puedes consumir 3 Cargas para causar 80 de daño a todos los enemigos.",
-   "**Sobrecarga**: una vez por duelo, si fuera a ser destruido, queda con 25 % de su HP máximo, acumula 5 Cargas y aplica Aturdimiento por 1 turno a todos los enemigos."
+   "**Sobrecarga**: una vez por duelo, si fuera a ser destruido, queda con 25 % de su HP máximo, acumula 5 Cargas y aplica Encadenado por 1 turno a todos los enemigos."
   ]
  },
  {
@@ -892,7 +892,7 @@ const CARTAS=[
   "raza": "Demonio",
   "clase": "Asesino",
   "elemento": "Rayo",
-  "atk": 77,
+  "atk": 80,
   "hp": 120,
   "efectos": [
    "Cuando destruye a un enemigo con su ataque, gana Aura de Frenesí por 2 turnos.",
@@ -909,8 +909,8 @@ const CARTAS=[
   "raza": "Elfo",
   "clase": "Cazador",
   "elemento": "Aire",
-  "atk": 55,
-  "hp": 85,
+  "atk": 60,
+  "hp": 90,
   "efectos": [
    "Al ser invocado, marca a un enemigo a tu elección. El marcado recibe 20 % más de daño de tus monstruos mientras Vaelorn siga en el campo.",
    "Sus ataques contra el marcado ignoran Provocación y no activan Contraataque.",
@@ -926,8 +926,8 @@ const CARTAS=[
   "raza": "Gólem",
   "clase": "Guardián",
   "elemento": "Acero",
-  "atk": 56,
-  "hp": 215,
+  "atk": 60,
+  "hp": 220,
   "efectos": [
    "Cuando equipas una Reliquia a un monstruo de tu campo, ese monstruo recupera 15 % de su HP máximo.",
    "Al final de tu turno, si tiene una Reliquia equipada, gana Aura de Provocación y Aura de Armadura del 25 % hasta el final del turno rival.",
@@ -943,10 +943,10 @@ const CARTAS=[
   "raza": "No Muerto",
   "clase": "Guerrero",
   "elemento": "Fuego",
-  "atk": 58,
-  "hp": 155,
+  "atk": 60,
+  "hp": 160,
   "efectos": [
-   "Cuando destruye a un enemigo con su ataque, invoca 1 Esqueleto de 25 / 50.",
+   "Cuando destruye a un enemigo con su ataque, invoca 1 Esqueleto de 30 / 50.",
    "Gana 15 % de ATK por cada otro No Muerto en tu campo, hasta 60 %.",
    "**Espada rúnica**: cuando causa daño a un enemigo con un ataque, le aplica Quemadura por 2 turnos. Causa 30 % más de daño a enemigos con Quemadura.",
    "**Juramento eterno**: una vez por turno, en tu turno, si está en tu cementerio, puedes destruir 2 No Muertos de tu campo para invocarlo sin pagar mana, con Aura de Furia y Aura de Frenesí por 2 turnos."
@@ -960,12 +960,12 @@ const CARTAS=[
   "raza": "Vampiro",
   "clase": "Mago",
   "elemento": "Oscuridad",
-  "atk": 68,
-  "hp": 175,
+  "atk": 80,
+  "hp": 180,
   "efectos": [
    "Al ser invocada, aplica Sangrado por 2 turnos a todos los enemigos.",
    "Al inicio de tu turno, todos tus monstruos ganan Aura de Vampirismo hasta el final del turno.",
-   "**Nube de murciélagos**: cuando un monstruo de tu campo recupera HP, un enemigo al azar recibe 25 de daño. Máximo 5 veces por turno. No se acumula con otras copias.",
+   "**Nube de murciélagos**: cuando un monstruo de tu campo recupera HP, un enemigo al azar recibe 30 de daño. Máximo 5 veces por turno. No se acumula con otras copias.",
    "**Beso carmesí**: una vez por turno, en tu turno, puedes pagar 3 de mana para tomar el control de un enemigo con Sangrado y sin Reliquias hasta el final del turno. Puede atacar. No se acumula con otras copias."
   ]
  },
@@ -977,10 +977,10 @@ const CARTAS=[
   "raza": "Humano",
   "clase": "Mago",
   "elemento": "Veneno",
-  "atk": 47,
-  "hp": 145,
+  "atk": 50,
+  "hp": 150,
   "efectos": [
-   "Al ser invocada, invoca 1 Calabaza Voraz de 20 / 60.",
+   "Al ser invocada, invoca 1 Calabaza Voraz de 30 / 60.",
    "Cuando una Calabaza Voraz de tu campo es destruida, aplica 1 Veneno a todos los enemigos.",
    "Al final de tu turno, invoca 1 Calabaza Voraz. No se acumula con otras copias.",
    "**Noche de cosecha**: una vez por turno, en tu turno, puedes destruir todas tus Calabazas Voraces. Por cada una, todos los enemigos reciben 40 de daño. No se acumula con otras copias."
@@ -994,13 +994,81 @@ const CARTAS=[
   "raza": "Dragón",
   "clase": "Segador",
   "elemento": "Acero",
-  "atk": 113,
+  "atk": 130,
   "hp": 180,
   "efectos": [
-   "Al ser invocado, lanza 8 cortes de 25 de daño a enemigos al azar.",
+   "Al ser invocado, lanza 8 cortes de 30 de daño a enemigos al azar.",
    "Cuando causa daño a un enemigo con un ataque, le aplica Sangrado por 2 turnos. Sus ataques ignoran Armadura.",
-   "**Cosecha de acero**: cuando otro monstruo de cualquier campo es destruido, gana 15 de ATK mientras siga en el campo, hasta 90, y recupera 10 % de su HP máximo.",
+   "**Cosecha de acero**: cuando otro monstruo de cualquier campo es destruido, gana 20 de ATK mientras siga en el campo, hasta 120, y recupera 10 % de su HP máximo.",
    "**Tempestad de guadañas**: una vez por turno, puedes pagar 3 de mana para que su ataque golpee a todos los enemigos. Por cada uno que destruya, el jugador rival recibe 50 de daño."
+  ]
+ },
+ {
+  "nombre": "Anubis",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/anubis.jpg",
+  "raza": "Deidad",
+  "clase": "Ancestral",
+  "elemento": "Tierra",
+  "atk": 100,
+  "hp": 200,
+  "efectos": [
+   "Cada vez que otro monstruo es invocado en cualquier campo, generas 1 de mana, o 2 si su costo es 5 o más. No se acumula con otras copias.",
+   "**Ofrenda**: una vez por turno, en tu turno, puedes descartar 1 carta para robar 1. Si la descartada es de costo 5 o más, robas 2.",
+   "Cuando es destruido y enviado al cementerio, puedes descartar 1 carta de costo 5 o más. Si lo haces, Anubis vuelve a tu mazo, lo barajas y generas 5 de mana.",
+   "**Juicio de las almas**: una vez por turno, en tu turno, puedes pagar 4 de mana para destruir un enemigo a tu elección. Luego revives en tu campo un monstruo de costo 5 o menos de tu cementerio con 50 % de su HP. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Inmortal Osiris",
+  "tipo": "monstruo",
+  "costo": 10,
+  "img": "../imagenes/monstruos/inmortal-osiris.jpg",
+  "raza": "Deidad",
+  "clase": "Paladín",
+  "elemento": "Luz",
+  "atk": 130,
+  "hp": 290,
+  "efectos": [
+   "Al ser invocado, devuelve hasta 2 monstruos rivales a la mano de su dueño. Si devolviste solo 1, regresa 2 cartas a tu elección de tu cementerio a tu mazo, barájalo y roba 1 carta. Si es un monstruo, puedes invocarlo sin pagar mana.",
+   "**Inmortal**: una vez por turno, si fuera a ser destruido, no lo es y recupera 50 % de su HP máximo.",
+   "**Señor de la resurrección**: al inicio de tu turno, revives en tu campo un monstruo a tu elección de tu cementerio con 100 % de su HP y Aura de Escudo Sagrado. No se acumula con otras copias.",
+   "**Juicio eterno**: una vez por duelo, si está en tu cementerio al inicio de tu turno, revive con 100 % de su HP y destruye a todos los enemigos."
+  ]
+ },
+ {
+  "nombre": "Ra",
+  "tipo": "monstruo",
+  "costo": 10,
+  "img": "../imagenes/monstruos/ra.jpg",
+  "raza": "Deidad",
+  "clase": "Ancestral",
+  "elemento": "Fuego",
+  "atk": 150,
+  "hp": 240,
+  "efectos": [
+   "En tu turno, si está en tu mano, puedes regresar 10 cartas de tu cementerio a tu mazo y barajarlo para invocarlo sin pagar mana. Roba 1 carta por cada Hechizo que regresaste.",
+   "**Calor abrasador**: al final de tu turno, causa 60 de daño a todos los enemigos y les aplica Quemadura por 2 turnos.",
+   "**Dios del sol**: causa el doble de daño durante el turno en que es invocado. Hasta el final de tu próximo turno, no le afectan los efectos de las cartas rivales.",
+   "**Eclipse**: una vez por duelo, al ser invocado, destruye todos los monstruos y Reliquias del campo rival. El jugador rival recibe 50 de daño por cada carta destruida, hasta 300."
+  ]
+ },
+ {
+  "nombre": "Seth",
+  "tipo": "monstruo",
+  "costo": 9,
+  "img": "../imagenes/monstruos/seth.jpg",
+  "raza": "Deidad",
+  "clase": "Berserker",
+  "elemento": "Oscuridad",
+  "atk": 110,
+  "hp": 260,
+  "efectos": [
+   "Al ser invocado, aplica Confusión a todos los enemigos por 2 turnos.",
+   "**Discordia**: cuando un enemigo causa daño a uno de sus aliados con un ataque, el jugador rival recibe ese mismo daño. La primera vez de cada turno, además robas 1 carta.",
+   "**Usurpador**: una vez por turno, cuando Seth destruye un enemigo con un ataque, lo revives en tu campo con 50 % de su HP.",
+   "**Trono del caos**: una vez por turno, en tu turno, puedes pagar 4 de mana para destruir un enemigo a tu elección y aplicar Posesión a todos los demás. No se acumula con otras copias."
   ]
  },
  {
@@ -1009,7 +1077,7 @@ const CARTAS=[
   "costo": 2,
   "img": "../imagenes/reliquias/magnastorm.jpg",
   "efectos": [
-   "El portador gana 10 de ATK, más 5 de ATK por cada monstruo en el campo rival.",
+   "El portador gana 10 de ATK, más 10 de ATK por cada monstruo en el campo rival.",
    "Si el portador es de Fuego y hay 2 o más enemigos, puede atacar a todos a la vez. El 150 % de su ATK se reparte en partes iguales entre ellos.",
    "Al inicio de tu fase de batalla, si el portador tiene una Maldición, puedes consumirla. Si lo haces, todos sus ataques de este turno son críticos.",
    "Una vez por partida, si esta carta está en tu cementerio cuando uno de tus monstruos es destruido, puedes equiparla a otro monstruo de tu campo sin pagar mana. Si lo haces, generas 5 de mana."
@@ -1022,9 +1090,9 @@ const CARTAS=[
   "img": "../imagenes/reliquias/squegox.jpg",
   "efectos": [
    "El portador gana 10 de ATK. Cuando destruye a un enemigo con su ataque, generas 2 de mana. Máximo 2 veces por turno.",
-   "Cuando el portador causa daño a un enemigo con un ataque, tiene 60 % de probabilidad de aplicarle Aturdimiento.",
+   "Cuando el portador causa daño a un enemigo con un ataque, tiene 60 % de probabilidad de aplicarle Encadenado.",
    "Si el portador fuera a ser destruido, puedes destruir esta carta en su lugar. El portador se cura 30 % de su HP máximo.",
-   "Al final de tu fase de batalla, si el rival controla 2 o más monstruos con Aturdimiento, puedes robar 3 cartas y luego descartar 1. Si descartas una Reliquia o un Hechizo, destruyes un monstruo rival a tu elección."
+   "Al final de tu fase de batalla, si el rival controla 2 o más monstruos con Encadenado, puedes robar 3 cartas y luego descartar 1. Si descartas una Reliquia o un Hechizo, destruyes un monstruo rival a tu elección."
   ]
  },
  {
@@ -1057,7 +1125,7 @@ const CARTAS=[
   "costo": 3,
   "img": "../imagenes/reliquias/zafragor.jpg",
   "efectos": [
-   "El portador gana 10 de ATK. Al equiparse, Zafragor gana 1 Cristal, y otro cada vez que el portador causa daño a un enemigo con un ataque, hasta 5. Cada Cristal da 5 de ATK más.",
+   "El portador gana 10 de ATK. Al equiparse, Zafragor gana 1 Cristal, y otro cada vez que el portador causa daño a un enemigo con un ataque, hasta 5. Cada Cristal da 10 de ATK más.",
    "Garra rompeauras: una vez por turno, antes de que el portador ataque a un enemigo, le quita 1 Aura a tu elección.",
    "Agarre glacial: una vez por turno, en tu turno, puedes consumir 3 Cristales para causar 100 de daño a un enemigo y aplicarle Congelación por 2 turnos.",
    "Con 5 Cristales, el portador ataca 1 vez más por turno. Si el portador es destruido, puedes equipar Zafragor a otro monstruo de tu campo sin pagar mana, con todos sus Cristales."
@@ -1069,7 +1137,7 @@ const CARTAS=[
   "costo": 4,
   "img": "../imagenes/reliquias/malakrath.jpg",
   "efectos": [
-   "El portador gana 30 de ATK. Al final de tu turno, pierde 10 % de su HP máximo, sin bajar de 1 HP.",
+   "El portador gana 30 de ATK. Al final de tu turno, pierde 10 % de su HP máximo, sin bajar de 10 HP.",
    "Una vez por turno, cuando el portador causa daño a un enemigo con un ataque, le aplica Putrefacción por 2 turnos. El portador causa 20 % más de daño a los enemigos con Putrefacción.",
    "Festín: cuando el portador destruye a un enemigo con su ataque, recupera 30 % de su HP máximo y el jugador rival pierde HP igual al 30 % del HP máximo del monstruo destruido.",
    "Ojo del tirano: una vez por turno, en tu turno, puedes pagar 2 de mana para aplicar Posesión a un enemigo. En su próximo turno, atacará a uno de sus propios aliados."
@@ -1093,7 +1161,7 @@ const CARTAS=[
   "costo": 3,
   "img": "../imagenes/reliquias/magmaryx.jpg",
   "efectos": [
-   "El portador gana 15 de ATK. Cuando causa daño a un enemigo con un ataque, le aplica Quemadura por 2 turnos.",
+   "El portador gana 20 de ATK. Cuando causa daño a un enemigo con un ataque, le aplica Quemadura por 2 turnos.",
    "Los ataques del portador causan 25 % más de daño a los enemigos con Quemadura.",
    "Latigazo: una vez por turno, cuando el portador causa daño a un enemigo con un ataque, otros 2 enemigos al azar reciben 50 % de ese daño y Quemadura por 2 turnos.",
    "Erupción: una vez por turno, en tu turno, puedes pagar 2 de mana. Cada enemigo con Quemadura recibe daño igual al 25 % de su HP máximo y el jugador rival recibe 40 por cada uno."
@@ -1108,7 +1176,7 @@ const CARTAS=[
    "El portador gana 10 de ATK y 15 % de probabilidad de golpe crítico.",
    "Cuando el portador daña a un enemigo con un golpe crítico, el disco rebota: otro enemigo al azar recibe 60 % de ese daño. Si no hay otro, lo recibe el jugador rival. Máximo 2 veces por turno.",
    "Una vez por turno, en tu turno, cuando el portador hace un golpe crítico, robas 1 carta.",
-   "El primer ataque del portador en cada uno de tus turnos es un golpe crítico seguro. Si daña a un enemigo, le aplica Aturdimiento."
+   "El primer ataque del portador en cada uno de tus turnos es un golpe crítico seguro. Si daña a un enemigo, le aplica Encadenado."
   ]
  },
  {
@@ -1129,9 +1197,9 @@ const CARTAS=[
   "costo": 3,
   "img": "../imagenes/reliquias/hemorrath.jpg",
   "efectos": [
-   "El portador gana 15 de ATK. Cuando causa daño a un enemigo con un ataque, le aplica Sangrado por 2 turnos.",
+   "El portador gana 20 de ATK. Cuando causa daño a un enemigo con un ataque, le aplica Sangrado por 2 turnos.",
    "Cuando el portador causa daño a un enemigo con un ataque, el portador y tú recuperan HP igual al 20 % de ese daño.",
-   "El portador gana 5 de ATK más por cada monstruo en ambos cementerios, hasta 50.",
+   "El portador gana 10 de ATK más por cada monstruo en ambos cementerios, hasta 50.",
    "Ejecución: una vez por turno, si el ataque del portador deja a un enemigo con 30 % de su HP máximo o menos, lo destruye."
   ]
  },
@@ -1153,7 +1221,7 @@ const CARTAS=[
   "costo": 4,
   "img": "../imagenes/reliquias/drakzar.jpg",
   "efectos": [
-   "El portador gana 15 de ATK, o 35 si es un Dragón.",
+   "El portador gana 20 de ATK, o 40 si es un Dragón.",
    "Hojas gemelas: una vez por turno, después de que el portador ataca, da un segundo golpe con 40 % de su ATK.",
    "El segundo golpe funciona en todos sus ataques. Además, cuando el portador destruye a un enemigo con su ataque, gana Aura de Furia hasta el final del turno.",
    "El segundo golpe pasa a 80 % de su ATK y puede ser un golpe crítico."
@@ -1165,7 +1233,7 @@ const CARTAS=[
   "costo": 3,
   "img": "../imagenes/reliquias/heliondra.jpg",
   "efectos": [
-   "El portador gana 15 de ATK y dispara a distancia: sus ataques no activan Contraataque ni las Auras de Fuego, Espinas, Tóxica y Gélida.",
+   "El portador gana 20 de ATK y dispara a distancia: sus ataques no activan Contraataque ni las Auras de Fuego, Espinas, Tóxica y Gélida.",
    "Una vez por turno, cuando el portador causa daño a un enemigo con un ataque, el jugador rival recibe 40 % de ese daño.",
    "Disparo solar: una vez por turno, en tu turno, puedes pagar 1 de mana para causar 90 de daño a un enemigo. Si es de Oscuridad o No Muerto, causa 180.",
    "El portador ataca 1 vez más por turno y causa 50 % más de daño a los enemigos con todo su HP."
@@ -1237,7 +1305,7 @@ const CARTAS=[
   "costo": 2,
   "img": "../imagenes/reliquias/valkirius.jpg",
   "efectos": [
-   "El portador gana 20 % de ATK por cada monstruo del enemigo, pero al final del turno pierde 15 de HP.",
+   "El portador gana 20 % de ATK por cada monstruo del enemigo, pero al final del turno pierde 20 de HP.",
    "Cuando el portador destruye a un enemigo con su ataque, recupera 40 HP.",
    "Runas de sangre: al final de tu turno, cada enemigo recibe 30 de daño.",
    "Al inicio de tu fase de batalla, si hay 3 enemigos o más, el portador ataca 1 vez más en este turno y sus ataques causan 25 % más de daño."
@@ -1251,7 +1319,7 @@ const CARTAS=[
   "efectos": [
    "1 vez por turno, el portador no recibe daño del primer ataque. Si el portador es destruido, devuelve esta carta a tu mazo y barájalo.",
    "Cuando Egidion evita el daño de un ataque, el atacante recibe 40 de daño.",
-   "Cuando Egidion evita el daño de un ataque enemigo, aplica Aturdimiento al atacante hasta el final de su próximo turno.",
+   "Cuando Egidion evita el daño de un ataque enemigo, aplica Encadenado al atacante hasta el final de su próximo turno.",
    "Tres escudos: al final de tu turno, hasta 2 de tus demás monstruos, a tu elección, ganan Aura de Escudo Sagrado hasta el final del turno rival."
   ]
  },
@@ -1263,8 +1331,92 @@ const CARTAS=[
   "efectos": [
    "Al inicio del turno del rival, el portador puede ganar Aura de Contraataque o Aura de Sigilo (solo 1 de las dos).",
    "Si eliges Contraataque, el portador recibe 25 % menos de daño en ese turno. Si eliges Sigilo, recupera 15 % de su HP máximo.",
-   "Al inicio de tu turno, generas 1 de mana y el portador gana 15 de ATK hasta el final del turno.",
+   "Al inicio de tu turno, generas 1 de mana y el portador gana 20 de ATK hasta el final del turno.",
    "Alineación: otro de tus monstruos, a tu elección, también puede ganar una de las dos Auras, con el beneficio de la Rara. El Contraataque que da Zodiarys causa 50 % más de daño."
+  ]
+ },
+ {
+  "nombre": "Hidrolanza",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/hidrolanza.jpg",
+  "efectos": [
+   "Al final de tu fase de batalla, el portador gana 10 % de ATK por cada monstruo de Agua en tu campo, hasta 100 %. Si el portador es de Agua, el daño que cause a un enemigo con un ataque también lo recibe el jugador rival.",
+   "Punta perforante: los ataques del portador ignoran Escudo Sagrado y Armadura.",
+   "Marea creciente: el portador también gana el aumento de ATK de la Común al inicio de tu fase de batalla.",
+   "Torbellino: una vez por turno, cuando el portador causa daño a un enemigo con un ataque, los demás enemigos reciben 50 % de ese daño. Si el portador es de Agua, reciben 100 %."
+  ]
+ },
+ {
+  "nombre": "Vulkathar",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/vulkathar.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK, y 10 más por cada 20 % de HP que le falte, hasta 40.",
+   "Golpe demoledor: los ataques del portador causan 40 % más de daño a los enemigos con más HP que él.",
+   "Última furia: una vez por duelo, si el portador fuera a ser destruido, queda con 10 HP y gana Aura de Furia hasta el final de tu próximo turno.",
+   "Runas desatadas: una vez por turno, en tu turno, el portador puede perder 30 % de su HP máximo, sin bajar de 10 HP, para causar a todos los enemigos daño igual al 75 % de su ATK."
+  ]
+ },
+ {
+  "nombre": "Dravoltar",
+  "tipo": "reliquia",
+  "costo": 5,
+  "img": "../imagenes/reliquias/dravoltar.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK. Al final de tu turno, dispara a un enemigo al azar y le causa 40 de daño. Sin enemigos, lo recibe el jugador rival.",
+   "Cada disparo tiene 50 % de probabilidad de aplicar Encadenado al enemigo.",
+   "Ráfaga: dispara 3 veces en lugar de 1, o 4 si el portador es de Rayo o Dragón.",
+   "Cañón de tormenta: una vez por turno, en tu turno, puedes pagar 3 de mana para causar 200 de daño a un enemigo. Si lo destruye, el daño sobrante lo recibe el jugador rival."
+  ]
+ },
+ {
+  "nombre": "Nocthyra",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/nocthyra.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK por cada otro monstruo en tu campo.",
+   "Decreto: al final de tu turno, aplica Agotamiento por 1 turno al enemigo con más ATK.",
+   "Tributo: una vez por turno, cuando otro monstruo de tu campo es destruido, robas 1 carta.",
+   "Soberanía: una vez por turno, en tu turno, puedes pagar 3 de mana para tomar el control de un enemigo de costo 4 o menos y sin Reliquias hasta el final del turno. Puede atacar."
+  ]
+ },
+ {
+  "nombre": "Ignisar",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/ignisar.jpg",
+  "efectos": [
+   "El portador gana 30 de ATK. Al final de tu turno, pierdes 20 HP.",
+   "Cuando pierdes HP por Ignisar, todos los enemigos reciben 30 de daño.",
+   "Pacto ardiente: una vez por turno, en tu turno, puedes perder 50 HP para generar 2 de mana.",
+   "Precio final: una vez por duelo, si tus HP fueran a llegar a 0, quedas con 100 HP e Ignisar es destruida."
+  ]
+ },
+ {
+  "nombre": "Aetherion",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/aetherion.jpg",
+  "efectos": [
+   "Al equiparse, gana 1 Gota, y otra cada vez que lanzas un Hechizo o equipas otra Reliquia, hasta 5. Cada Gota da 10 de ATK al portador.",
+   "Una vez por turno, en tu turno, puedes consumir 2 Gotas para generar 2 de mana.",
+   "Una vez por turno, en tu turno, puedes consumir 3 Gotas para robar 2 cartas.",
+   "Tormenta embotellada: una vez por turno, en tu turno, puedes consumir 5 Gotas para causar 150 de daño a todos los enemigos."
+  ]
+ },
+ {
+  "nombre": "Esmeryn",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/esmeryn.jpg",
+  "efectos": [
+   "El portador gana 40 de HP máximo. Al inicio de tu turno, recupera 10 % de su HP máximo, o 20 % si es de Natura.",
+   "Brote: cuando el portador recupera HP, gana 10 de ATK mientras lleve a Esmeryn, hasta 40.",
+   "Savia dura: al final de tu turno, el portador gana Aura de Armadura igual al 20 % de su HP máximo hasta el final del turno rival. Si es de Natura, otro de tus monstruos también.",
+   "Semilla de vida: una vez por turno, si el portador es destruido, invocas sin pagar mana un monstruo a tu elección de costo 4 o menos de tu mazo."
   ]
  },
  {
@@ -1382,9 +1534,69 @@ const CARTAS=[
   "img": "../imagenes/hechizos/mega-descarga.jpg",
   "efectos": [
    "Destruye el monstruo del campo del rival con menos ATK.",
-   "Causa 160 de daño al enemigo con más ATK y le aplica Aturdimiento.",
-   "Causa 90 de daño a todos los enemigos y les aplica Aturdimiento.",
+   "Causa 160 de daño al enemigo con más ATK y le aplica Encadenado.",
+   "Causa 90 de daño a todos los enemigos y les aplica Encadenado.",
    "Destruye los 2 enemigos con menos ATK. El jugador rival recibe 50 de daño por cada uno destruido."
+  ]
+ },
+ {
+  "nombre": "Vórtice Profundo",
+  "tipo": "hechizo",
+  "costo": 1,
+  "img": "../imagenes/hechizos/vortice-profundo.jpg",
+  "efectos": [
+   "Paga 1 de mana hasta 2 veces. Por cada mana pagado, destruyes una Reliquia del campo rival.",
+   "Paga 1 de mana hasta 2 veces. Por cada mana pagado, devuelves a la mano de su dueño un enemigo de costo 4 o menos.",
+   "Paga 2 de mana: devuelve al mazo de su dueño un enemigo a tu elección. Luego baraja ese mazo.",
+   "Una vez por duelo, paga 4 de mana: devuelve a la mano de su dueño todos los monstruos y Reliquias del campo rival."
+  ]
+ },
+ {
+  "nombre": "Lamento Encadenado",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/lamento-encadenado.jpg",
+  "efectos": [
+   "Aplica Encadenado y Silencio por 1 turno a un enemigo a tu elección.",
+   "Aplica Agotamiento y Sangrado por 2 turnos a todos los enemigos.",
+   "Enlaza a 2 enemigos a tu elección. Hasta el final del turno, cuando uno recibe daño de un ataque, el otro recibe el mismo daño.",
+   "Una vez por duelo: aplica Encadenado y Silencio por 1 turno a todos los enemigos."
+  ]
+ },
+ {
+  "nombre": "Llamado del Averno",
+  "tipo": "hechizo",
+  "costo": 3,
+  "img": "../imagenes/hechizos/llamado-del-averno.jpg",
+  "efectos": [
+   "Invoca 1 Demonio del Averno de 70 / 120.",
+   "Causa 150 de daño a un enemigo a tu elección y recuperas esa misma cantidad de HP.",
+   "Sacrifica un monstruo de tu campo para invocar 2 Demonios del Averno.",
+   "Una vez por duelo: destruye un enemigo a tu elección e invoca 1 Demonio del Averno que gana 50 % del ATK y HP base de ese monstruo."
+  ]
+ },
+ {
+  "nombre": "Apocalipsis Solar",
+  "tipo": "hechizo",
+  "costo": 7,
+  "img": "../imagenes/hechizos/apocalipsis-solar.jpg",
+  "efectos": [
+   "Causa 180 de daño a todos los enemigos y les aplica Quemadura por 2 turnos.",
+   "Destruye todos los monstruos y Reliquias de ambos campos.",
+   "Causa 240 de daño a todos los enemigos y 100 al jugador rival.",
+   "Una vez por duelo: destruye a todos los enemigos. El jugador rival recibe 50 de daño por cada uno."
+  ]
+ },
+ {
+  "nombre": "Ritual de las Mil Almas",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/ritual-de-las-mil-almas.jpg",
+  "efectos": [
+   "Elige un monstruo de tu campo. Este turno puede atacar 1 vez más por cada raza diferente entre los monstruos de tu cementerio, hasta 3.",
+   "Causa 50 de daño a todos los enemigos por cada raza diferente entre los monstruos de tu cementerio, hasta 200.",
+   "Revive en tu campo hasta 2 monstruos de razas diferentes de tu cementerio con 100 % de su HP. Al final del turno son destruidos.",
+   "Una vez por duelo: este turno, todos tus monstruos pueden atacar 1 vez más y ganan 20 de ATK por cada raza diferente entre los monstruos de tu cementerio, hasta 100."
   ]
  }
 ];
@@ -1397,7 +1609,7 @@ const GENERADOS=[
   "raza": "No Muerto",
   "clase": "sin clase",
   "elemento": "Oscuridad",
-  "atk": 25,
+  "atk": 30,
   "hp": 50,
   "efectos": [],
   "generado": true
@@ -1410,7 +1622,7 @@ const GENERADOS=[
   "raza": "Espíritu",
   "clase": "sin clase",
   "elemento": "Veneno",
-  "atk": 20,
+  "atk": 30,
   "hp": 60,
   "efectos": [],
   "generado": true
@@ -1425,6 +1637,19 @@ const GENERADOS=[
   "elemento": "Agua",
   "atk": 50,
   "hp": 90,
+  "efectos": [],
+  "generado": true
+ },
+ {
+  "nombre": "Demonio del Averno",
+  "tipo": "monstruo",
+  "costo": 0,
+  "img": "../imagenes/generados/demonio-del-averno.jpg",
+  "raza": "Demonio",
+  "clase": "sin clase",
+  "elemento": "Oscuridad",
+  "atk": 70,
+  "hp": 120,
   "efectos": [],
   "generado": true
  }

@@ -1,11 +1,11 @@
-/* Diseño de las cartas de Invokus. Requiere cartas.js */
+/* Diseño de las cartas de Invoria. Requiere cartas.js */
 const RAREZAS=['Común','Rara','Dorada','Secreta'];
 const COLOR={Fuego:'#ff7a3d',Agua:'#4aa8ff',Tierra:'#d9a55c',Aire:'#c4f1e4',Hielo:'#86dcff',Natura:'#4fd273',Veneno:'#c6e82f',Acero:'#b7c3d3',Rayo:'#ffe14a',Luz:'#fff2b8',Oscuridad:'#9a7dff',reliquia:'#4fe0bd',hechizo:'#e07bff'};
 [...CARTAS,...GENERADOS].forEach(c=>c.color=COLOR[c.elemento||c.tipo]);
 const W=400,H=560;
 /* Altura del dibujo que se muestra al recortarlo (0 = borde superior, 50 = centro), para que el personaje se aprecie bien */
 /* Altura del encuadre en %, o [horizontal, vertical] */
-const FOCO={Grifaldor:[50,14],Ursakar:[50,4],Monolithor:[50,0],Akagetsu:[50,24],Vaelorn:[60,14],Ferrumgar:[50,0],Mortagar:[50,0],Sanguira:[50,4],Calabrixa:[50,0],'Calabaza Voraz':[40,60],Falcedrax:[50,10],Zarzavor:[50,6],Magmarius:[48,4],'Castor el Nórdico':[58,6],Selendur:[50,8],Hrimgar:[42,20],Musgarok:[34,6],Valkirius:[42,60],Egidion:[62,50],'Oráculo del Destino':[72,6],'Mega Descarga':[50,38],Dracodarkness:[30,100,42],'Tectodón':[60,62],Obsidrax:[50,12],Aldebrand:[50,4],Hirkanor:[62,18],Sylvaron:[50,10],Ventharis:[60,12],Astraeon:[70,6],Noctharion:[50,6],Ossarkan:[58,8],'Grand Pretorius':[45,12],'Bola de Fuego':88,Cinerath:10,Cernaris:10,'Pacto de Sangre y Muerte':34,Vanargand:25,Xenodactyl:55,Arkael:12,Petrauro:14,Ascuara:4,'Ignadón':8,Akravex:46,Tsunagor:4,Morvenox:[50,22],Zahrakan:12,Fulgoroth:18,Rapaxia:12,Mekatronidas:14,'Dragón Espectral':[14,100],Esqueleto:0,Arcana:0,Azekiel:8,Erenmus:0,Gamasil:10,Karonte:9,Kogarashi:4,Nagunko:2,Oceanus:[62,0],Roruk:4,Volcanus:22,'Yagumaki el Castigo':10};
+const FOCO={Seth:[47,18],Ra:[50,20],'Inmortal Osiris':[50,0],Anubis:[50,0],Hidrolanza:[50,50],'Ritual de las Mil Almas':[50,40],'Lamento Encadenado':[38,10],'Llamado del Averno':[50,46],'Demonio del Averno':[68,30],'Apocalipsis Solar':[48,60],'Vórtice Profundo':[46,60],Grifaldor:[50,14],Ursakar:[50,4],Monolithor:[50,0],Akagetsu:[50,24],Vaelorn:[60,14],Ferrumgar:[50,0],Mortagar:[50,0],Sanguira:[50,4],Calabrixa:[50,0],'Calabaza Voraz':[40,60],Falcedrax:[50,10],Zarzavor:[50,6],Magmarius:[48,4],'Castor el Nórdico':[58,6],Selendur:[50,8],Hrimgar:[42,20],Musgarok:[34,6],Valkirius:[42,60],Egidion:[62,50],'Oráculo del Destino':[72,6],'Mega Descarga':[50,38],Dracodarkness:[30,100,42],'Tectodón':[60,62],Obsidrax:[50,12],Aldebrand:[50,4],Hirkanor:[62,18],Sylvaron:[50,10],Ventharis:[60,12],Astraeon:[70,6],Noctharion:[50,6],Ossarkan:[58,8],'Grand Pretorius':[45,12],'Bola de Fuego':88,Cinerath:10,Cernaris:10,'Pacto de Sangre y Muerte':34,Vanargand:25,Xenodactyl:55,Arkael:12,Petrauro:14,Ascuara:4,'Ignadón':8,Akravex:46,Tsunagor:4,Morvenox:[50,22],Zahrakan:12,Fulgoroth:18,Rapaxia:12,Mekatronidas:14,'Dragón Espectral':[14,100],Esqueleto:0,Arcana:0,Azekiel:8,Erenmus:0,Gamasil:10,Karonte:9,Kogarashi:4,Nagunko:2,Oceanus:[62,0],Roruk:4,Volcanus:22,'Yagumaki el Castigo':10};
 /* El tercer valor es la altura en el formato reducido, si necesita otra */
 const foco=(c,chica)=>{const [x,y,z]=[FOCO[c.nombre]??50].flat().length>1?FOCO[c.nombre]:[50,FOCO[c.nombre]??50];return `object-position:${x}% ${chica&&z!=null?z:y}%`};
 
@@ -72,7 +72,7 @@ function llama(costo){const i='l'+(++uid);return `<div class="mana"><svg viewBox
 function insignia(r){const id='m'+(++uid),p=PARADAS[r];
  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${p.map((c,i)=>`<stop offset="${i/(p.length-1)}" style="stop-color:${c}"/>`).join('')}</linearGradient></defs>`+anillo(id)}
 
-const resaltar=t=>t.replace(/ %/g,'\u00a0%').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/Auras? de (?:Protección Sagrada|Escudo Sagrado|\p{Lu}\p{L}+)|Aura (?:Gélida|Tóxica)|Congelación|Aturdimiento|Incitar|Quemadura|Debilidad|Sangrado|Confusión|Posesión|Agotamiento|Quebranto|Putrefacción|Silencio/gu,'<em>$&</em>');
+const resaltar=t=>t.replace(/ %/g,'\u00a0%').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/Auras? de (?:Protección Sagrada|Escudo Sagrado|\p{Lu}\p{L}+)|Aura (?:Gélida|Tóxica)|Congelación|Encadenado|Incitar|Quemadura|Debilidad|Sangrado|Confusión|Posesión|Agotamiento|Quebranto|Putrefacción|Silencio/gu,'<em>$&</em>');
 
 function crear(c,r){
  const t=c.tipo,el=document.createElement('article');
