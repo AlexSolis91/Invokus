@@ -261,14 +261,14 @@ const CARTAS=[
   "costo": 6,
   "img": "../imagenes/monstruos/nautilus.jpg",
   "raza": "Tritón",
-  "clase": "Guardián",
+  "clase": "Cazador",
   "elemento": "Agua",
-  "atk": 40,
-  "hp": 360,
+  "atk": 80,
+  "hp": 180,
   "efectos": [
-   "Mientras haya en tu campo otro monstruo con menos HP que Nautilus, tiene Provocación.",
+   "**Descarga abisal**: al ser invocado, aplica Encadenado por 1 turno al enemigo con más ATK.",
    "Puedes sacrificar un monstruo de Agua de costo 4 o más de tu campo para invocar a Nautilus de tu mano sin pagar mana.",
-   "Cuando otro monstruo de tu campo recibe daño, Nautilus recupera 15 % de su HP máximo. Máximo 2 veces por turno.",
+   "**Resaca del tridente**: una vez por turno, en tu turno, puedes pagar 3 de mana para devolver a la mano de su dueño a un enemigo con Encadenado, sin importar su costo. No se acumula con otras copias.",
    "Una vez por turno, en tu turno, si está en tu cementerio, no tienes monstruos en tu campo y el rival tiene 2 o más, puedes devolver a tu mazo 2 monstruos de tu cementerio que no sean Nautilus para invocarlo sin pagar mana. Por cada monstruo de Agua devuelto así, devuelve una carta del campo rival a la mano de su dueño."
   ]
  },

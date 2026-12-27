@@ -30,7 +30,7 @@ const RESUMEN={
 'Oceanus':'Devuelve cartas rivales a la mano y crece con el Agua de los cementerios.',
 'Gamasil':'Encadena invocaciones gratis de Agua y potencia a tu campo.',
 'Celotus':'Recicla monstruos de Agua: siempre trae a otro de vuelta.',
-'Nautilus':'Muro de Agua que protege a los débiles y se cura cuando los dañan.',
+'Nautilus':'Encadena al más fuerte y la marea se lo lleva.',
 'Radagorn':'Mientras más monstruos tenga el rival, más fuerte pega y más veces ataca.',
 'Mekatronidas':'Reparte impactos y ataca más veces por cada Reliquia equipada.',
 'Rapaxia':'Remata a los heridos, ignora la Provocación y roba Reliquias.',

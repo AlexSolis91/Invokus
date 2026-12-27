@@ -2,11 +2,11 @@
    Retrato: si existe `img` (../imagenes/npc/...png) se usa; mientras tanto se dibuja uno. */
 const NPCS={
 marcus:{n:'Marcus',of:'mensajero del reino',m:'reino',en:'plaza',g:'casco',c:'#a8433a',h:'Los caminos ya no son seguros y yo ya no corro como antes.'},
-guardia:{n:'Guardia de Libanus',of:'custodio de la entrada',m:'reino',en:'castillo',g:'casco',c:'#3f6ea8',h:'¡Alto! Nadie cruza esta puerta sin un buen motivo.'},
+guardia:{n:'Brenna',of:'custodia de la entrada',m:'reino',en:'castillo',g:'casco',c:'#3f6ea8',h:'¡Alto! Nadie cruza esta puerta sin un buen motivo.'},
 elda:{n:'Eldan',of:'curandero del bosque',m:'bosque',en:'cabana',g:'capucha',c:'#4f8a4a',h:'El bosque escucha todo. Habla bajo.'},
 tobin:{n:'Tobin',of:'guardabosques',m:'bosque',en:'sur',g:'barba',c:'#94602f',h:'Anoche los árboles cambiaron de lugar. Te lo juro.'},
 ingra:{n:'Ingvar',of:'guía de las cumbres',m:'nieve',en:'aldea',g:'capucha',c:'#7fb2d6',h:'Pisa donde yo piso o el hielo te traga.'},
-borin:{n:'Borin',of:'minero',m:'nieve',en:'mina',g:'barba',c:'#6d7686',h:'Aquí abajo hace menos frío que allá afuera.'},
+borin:{n:'Bertram',of:'tabernero de la mina',m:'nieve',en:'mina',g:'barba',c:'#6d7686',h:'Aquí el frío se cura con una jarra. O con dos.'},
 samira:{n:'Samira',of:'exploradora de ruinas',m:'canon',en:'aldea',g:'turbante',c:'#c9853a',h:'Cada piedra de este cañón tuvo un nombre.'},
 rocco:{n:'Rocco',of:'arriero',m:'canon',en:'sur',g:'barba',c:'#8a4a2c',h:'Mis mulas se niegan a pasar por el puente. Son más listas que yo.'},
 yazid:{n:'Yazid',of:'guardia del palacio',m:'oasis',en:'palacio',g:'turbante',c:'#2f8f8a',h:'El príncipe Zahrakan no recibe visitas. Yo sí.'},
@@ -15,8 +15,8 @@ morga:{n:'Morgan',of:'brujo del pantano',m:'pantano',en:'choza',g:'capucha',c:'#
 silas:{n:'Silas',of:'rastreador de la ciénaga',m:'pantano',en:'aldea',g:'barba',c:'#4c6f5a',h:'El agua está quieta. Mala señal.'},
 vesna:{n:'Veskar',of:'guardián de almas',m:'inframundo',en:'puerta',g:'capucha',c:'#7b3fa0',h:'Llegas vivo. Eso es raro por aquí.'},
 dorian:{n:'Dorian',of:'caballero caído',m:'inframundo',en:'cripta',g:'casco',c:'#5a4148',h:'Perdí mi nombre en una apuesta. Este es prestado.'},
-helga:{n:'Helgar',of:'maestro herrero',m:'cavernas',en:'taller',g:'turbante',c:'#b0552c',h:'Habla fuerte, que el yunque no descansa.'},
-pip:{n:'Pip',of:'buscador de cristales',m:'cavernas',en:'cristal',g:'casco',c:'#3fa7c4',h:'¡Mira cómo brilla! No, no lo toques.'},
+helga:{n:'Hakon',of:'maestro herrero',m:'cavernas',en:'taller',g:'turbante',c:'#b0552c',h:'Habla fuerte, que el yunque no descansa.'},
+pip:{n:'Oswin',of:'buscador de cristales',m:'cavernas',en:'cristal',g:'casco',c:'#3fa7c4',h:'Llevo media vida aquí abajo. La otra media la perdí buscando la salida.'},
 amenis:{n:'Amenis',of:'escriba real',m:'piramide',en:'sagrario',g:'turbante',c:'#d0a63a',h:'Todo lo que digas quedará escrito.'},
 kafra:{n:'Kafra',of:'custodio de tumbas',m:'piramide',en:'tesoro',g:'capucha',c:'#5b6aa8',h:'Los muertos son buenos vecinos: nunca hacen ruido. Casi nunca.'},
 marea:{n:'Capitana Marea',of:'navegante',m:'archipielago',en:'muelle',g:'turbante',c:'#2c5fa3',h:'Si flota, lo navego. Si se hunde, también.'},
@@ -24,22 +24,22 @@ otis:{n:'Otis',of:'guardián del faro',m:'archipielago',en:'faro',g:'barba',c:'#
 iris:{n:'Ismael',of:'último vecino',m:'fantasma',en:'plaza',g:'capucha',c:'#7f9f98',h:'¿Tú también oyes la campana?'},
 bruno:{n:'Bruno',of:'sepulturero',m:'fantasma',en:'iglesia',g:'barba',c:'#596173',h:'Cavo de día y tapo de noche. Alguien los abre otra vez.'}};
 /* Imagen propia de cada uno; las claves de arriba no cambian porque la partida guardada las usa. Número: alto en el mapa */
-{const ALTO={marcus:190,guardia:198,elda:194,tobin:188,ingra:206,borin:194,samira:184,rocco:192,yazid:196,nura:192,morga:196,silas:192,vesna:198,dorian:194,helga:176,pip:190,amenis:192,kafra:194,marea:182,otis:190,iris:192,bruno:196};for(const k in NPCS)Object.assign(NPCS[k],{alto:ALTO[k],img:k+'-cara.jpg',fig:k+'.png',busto:k+'-busto.webp'})}
+{const ALTO={marcus:190,guardia:188,elda:194,tobin:188,ingra:206,borin:192,samira:184,rocco:192,yazid:196,nura:192,morga:196,silas:192,vesna:198,dorian:194,helga:194,pip:186,amenis:192,kafra:194,marea:182,otis:190,iris:192,bruno:196};for(const k in NPCS)Object.assign(NPCS[k],{alto:ALTO[k],img:k+'-cara.jpg',fig:k+'.png',busto:k+'-busto.webp'})}
 /* fig: figura de cuerpo entero junto a la casilla; alto en puntos del mapa (el jugador mide unos 190) */
 const MERCADER={n:'El Mercader',c:'#8a5bb0',g:'capucha',img:'mercader-cara.jpg',fig:'mercader.png',alto:188};
 /* Duelistas. Los de FIJOS (dos por mapa) siempre están y dan revancha; los demás son caminantes. Tienen nombre propio, nunca el de una carta; mazo: la carta principal del mazo que usan. */
 const DUELISTAS={
-amadis:{n:'Amadis',of:'paladín del sol',mazo:'Aldebrand',alto:194,h:'El sol sale para todos. La victoria, no.'},
-ogrim:{n:'Ogrim',of:'caballero orco de la corona',mazo:'Barakus',alto:200,h:'¿Esperabas a un salvaje? Soy el más educado del reino.'},
+amadis:{n:'Azhrael',of:'paladín de escamas',mazo:'Aldebrand',alto:200,h:'Mi juramento es más viejo que tu reino.'},
+ogrim:{n:'Droggan',of:'puño de la corona',mazo:'Barakus',alto:204,h:'El rey me paga por no romper cosas. Hoy es mi día libre.'},
 corvan:{n:'Corvan',of:'arquero de la espesura',mazo:'Cernaris',alto:192,h:'Te sigo desde hace una hora. Haces mucho ruido.'},
-runhild:{n:'Runhild',of:'hacha de las cumbres',mazo:'Hrimgar',alto:186,h:'El frío no me molesta. Los que hablan mucho, sí.'},
-tharrok:{n:'Tharrok',of:'martillo del cañón',mazo:'Petrauro',alto:200,h:'Esa roca la partí yo. Tú pareces más blando.'},
-vorzhan:{n:'Vorzhan',of:'espada ardiente',mazo:'Volcanus',alto:200,h:'Mi espada nunca se apaga. Mi paciencia, sí.'},
+runhild:{n:'Torvald',of:'lobo de las cumbres',mazo:'Hrimgar',alto:196,h:'Con un ojo me basta para verte perder.'},
+tharrok:{n:'Skarn',of:'cuchillo del cañón',mazo:'Petrauro',alto:168,h:'Dos cuchillos, un mazo y ninguna vergüenza.'},
+vorzhan:{n:'Glubor',of:'corriente del cañón',mazo:'Celotus',alto:210,h:'Yo abrí este cañón. Me tomó mil años y no tengo prisa.'},
 nyssara:{n:'Nyssara',of:'envenenadora del pantano',mazo:'Akravex',alto:188,h:'Uno de estos frascos cura. Ya no recuerdo cuál.'},
 urzok:{n:'Urzok',of:'segador de cráneos',mazo:'Mortagar',alto:206,h:'Cada cráneo fue alguien que pidió revancha.'},
-malvyra:{n:'Malvyra',of:'dama del Inframundo',mazo:'Yagumaki el Castigo',alto:196,h:'Aquí abajo todos pierden algo. Empieza por el duelo.'},
+malvyra:{n:'Morthas',of:'heraldo del Inframundo',mazo:'Yagumaki el Castigo',alto:206,h:'Todos llegan a mí. Tú solo te adelantaste.'},
 brumdin:{n:'Brumdin',of:'señor de la forja',mazo:'Obsidrax',alto:158,h:'En estas cavernas mando yo. Pregúntale a mi martillo.'},
-sekhara:{n:'Sekhara',of:'lanza del faraón',mazo:'Cinerath',alto:194,h:'El oro de mi máscara es más viejo que tu reino.'},
+sekhara:{n:'Velkar',of:'prisionero de la pirámide',mazo:'Cinerath',alto:204,h:'Estas cadenas no me detienen. Solo avisan que llego.'},
 galdrec:{n:'Galdrec',of:'caballero sin descanso',mazo:'Noctharion',alto:208,h:'Mi armadura sigue aquí. Yo no estoy tan seguro.'},
 ilmareth:{n:'Ilmareth',of:'portador del farol',mazo:'Ventharis',alto:204,h:'Mi farol no alumbra el camino. Alumbra a quien te sigue.'},
 ramuk:{n:'Ramuk',of:'chamán de las astas',mazo:'Ursakar',alto:196,h:'Los árboles ya votaron. Dicen que pierdes.'},
