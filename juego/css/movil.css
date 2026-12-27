@@ -1,3 +1,5 @@
+/* El juego ya es oscuro: así el modo oscuro del teléfono no le invierte los colores */
+:root{color-scheme:dark}
 /* El juego en el teléfono es solo horizontal */
 .girar{position:fixed;inset:0;z-index:300;display:none;place-content:center;justify-items:center;gap:22px;text-align:center;background:radial-gradient(circle at 50% 40%,#14304a,#050c14 70%);color:#fff;padding:30px;font:700 24px/1.25 "Almendra",serif}
 .girar svg{width:120px;height:120px;fill:none;stroke:#ffd772;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:gira-tel 2.6s ease-in-out infinite}@keyframes gira-tel{0%,25%{transform:none}60%,100%{transform:rotate(-90deg)}}
