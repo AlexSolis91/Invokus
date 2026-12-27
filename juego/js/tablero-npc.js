@@ -1,6 +1,7 @@
 /* Personajes fijos del mapa: 2 que dan misiones y 2 duelistas con revancha en cada tierra, más el Mercader.
    Retrato: si existe `img` (../imagenes/npc/...png) se usa; mientras tanto se dibuja uno. */
 const NPCS={
+galek:{n:'Galek',of:'viejo guardián de Libanus',m:'reino',cas:59,g:'casco',c:'#5f7f8f',h:'He visto salir a muchos por esa puerta. A ti quiero verte volver.'},
 marcus:{n:'Marcus',of:'mensajero del reino',m:'reino',en:'plaza',g:'casco',c:'#a8433a',h:'Los caminos ya no son seguros y yo ya no corro como antes.'},
 guardia:{n:'Brenna',of:'custodia de la entrada',m:'reino',en:'castillo',g:'casco',c:'#3f6ea8',h:'¡Alto! Nadie cruza esta puerta sin un buen motivo.'},
 elda:{n:'Eldan',of:'curandero del bosque',m:'bosque',en:'cabana',g:'capucha',c:'#4f8a4a',h:'El bosque escucha todo. Habla bajo.'},
@@ -24,53 +25,53 @@ otis:{n:'Otis',of:'guardián del faro',m:'archipielago',en:'faro',g:'barba',c:'#
 iris:{n:'Ismael',of:'último vecino',m:'fantasma',en:'plaza',g:'capucha',c:'#7f9f98',h:'¿Tú también oyes la campana?'},
 bruno:{n:'Bruno',of:'sepulturero',m:'fantasma',en:'iglesia',g:'barba',c:'#596173',h:'Cavo de día y tapo de noche. Alguien los abre otra vez.'}};
 /* Imagen propia de cada uno; las claves de arriba no cambian porque la partida guardada las usa. Número: alto en el mapa */
-{const ALTO={marcus:190,guardia:188,elda:194,tobin:188,ingra:206,borin:192,samira:184,rocco:192,yazid:196,nura:192,morga:196,silas:192,vesna:198,dorian:194,helga:194,pip:186,amenis:192,kafra:194,marea:182,otis:190,iris:192,bruno:196};for(const k in NPCS)Object.assign(NPCS[k],{alto:ALTO[k],img:k+'-cara.jpg',fig:k+'.png',busto:k+'-busto.webp'})}
+{const ALTO={galek:200,marcus:190,guardia:188,elda:194,tobin:188,ingra:206,borin:192,samira:184,rocco:192,yazid:196,nura:192,morga:196,silas:192,vesna:198,dorian:194,helga:194,pip:186,amenis:192,kafra:194,marea:182,otis:190,iris:192,bruno:196};for(const k in NPCS)Object.assign(NPCS[k],{alto:ALTO[k],img:k+'-cara.jpg',fig:k+'.png',busto:k+'-busto.webp'})}
 /* fig: figura de cuerpo entero junto a la casilla; alto en puntos del mapa (el jugador mide unos 190) */
 const MERCADER={n:'El Mercader',c:'#8a5bb0',g:'capucha',img:'mercader-cara.jpg',fig:'mercader.png',alto:188};
-/* Duelistas. Los de FIJOS (dos por mapa) siempre están y dan revancha; los demás son caminantes. Tienen nombre propio, nunca el de una carta; mazo: la carta principal del mazo que usan. */
+/* Duelistas. Los de FIJOS (dos por mapa) siempre están y dan revancha; los demás son caminantes. Tienen nombre propio, nunca el de una carta; mazo: la carta principal del mazo que usan; dif: 0 fácil, 1 moderado, 2 difícil, 3 muy difícil (los más fuertes, en las regiones lejanas). */
 const DUELISTAS={
-amadis:{n:'Azhrael',of:'paladín de escamas',mazo:'Aldebrand',alto:200,h:'Mi juramento es más viejo que tu reino.'},
-ogrim:{n:'Droggan',of:'puño de la corona',mazo:'Barakus',alto:204,h:'El rey me paga por no romper cosas. Hoy es mi día libre.'},
-corvan:{n:'Corvan',of:'arquero de la espesura',mazo:'Cernaris',alto:192,h:'Te sigo desde hace una hora. Haces mucho ruido.'},
-runhild:{n:'Torvald',of:'lobo de las cumbres',mazo:'Hrimgar',alto:196,h:'Con un ojo me basta para verte perder.'},
-tharrok:{n:'Skarn',of:'cuchillo del cañón',mazo:'Petrauro',alto:168,h:'Dos cuchillos, un mazo y ninguna vergüenza.'},
-vorzhan:{n:'Glubor',of:'corriente del cañón',mazo:'Celotus',alto:210,h:'Yo abrí este cañón. Me tomó mil años y no tengo prisa.'},
-nyssara:{n:'Nyssara',of:'envenenadora del pantano',mazo:'Akravex',alto:188,h:'Uno de estos frascos cura. Ya no recuerdo cuál.'},
-urzok:{n:'Urzok',of:'segador de cráneos',mazo:'Mortagar',alto:206,h:'Cada cráneo fue alguien que pidió revancha.'},
-malvyra:{n:'Morthas',of:'heraldo del Inframundo',mazo:'Yagumaki el Castigo',alto:206,h:'Todos llegan a mí. Tú solo te adelantaste.'},
-brumdin:{n:'Brumdin',of:'señor de la forja',mazo:'Obsidrax',alto:158,h:'En estas cavernas mando yo. Pregúntale a mi martillo.'},
-sekhara:{n:'Velkar',of:'prisionero de la pirámide',mazo:'Cinerath',alto:204,h:'Estas cadenas no me detienen. Solo avisan que llego.'},
-galdrec:{n:'Galdrec',of:'caballero sin descanso',mazo:'Noctharion',alto:208,h:'Mi armadura sigue aquí. Yo no estoy tan seguro.'},
-ilmareth:{n:'Ilmareth',of:'portador del farol',mazo:'Ventharis',alto:204,h:'Mi farol no alumbra el camino. Alumbra a quien te sigue.'},
-ramuk:{n:'Ramuk',of:'chamán de las astas',mazo:'Ursakar',alto:196,h:'Los árboles ya votaron. Dicen que pierdes.'},
-hjalvar:{n:'Hjalvar',of:'escudo del norte',mazo:'Kogarashi',alto:194,h:'He esperado inviernos enteros. Puedo esperar tu turno.'},
-azhimar:{n:'Azhimar',of:'vidente errante',mazo:'Selendur',alto:196,h:'Ya vi este duelo en un sueño. No te gustó el final.'},
-kaelbor:{n:'Kaelbor',of:'mercenario sin bandera',mazo:'Ferrumgar',alto:194,h:'Cobro por pelear. A ti te lo dejo gratis.'},
-gorvald:{n:'Gorvald',of:'viejo señor de la ciénaga',mazo:'Zarzavor',alto:196,h:'El pantano se tragó mi castillo. A mí no pudo.'},
-zodrik:{n:'Zodrik',of:'rúnico de los cristales',mazo:'Kobaltion',alto:198,h:'Cada runa de mi piel es un duelo ganado. Queda espacio.'},
-horakh:{n:'Horakh',of:'halcón del faraón',mazo:'Magmarius',alto:200,h:'Te vi llegar desde lo más alto de la pirámide.'},
-thalorin:{n:'Thalorin',of:'mago de las mareas',mazo:'Oceanus',alto:200,h:'La marea sube cuando yo lo pido. Casi siempre.'},
-varkoss:{n:'Varkoss',of:'náufrago sin tumba',mazo:'Gamasil',alto:182,h:'Mi barco se hundió hace cien años. Yo salí caminando.'},
-idris:{n:'Idris',of:'guardián de los pozos',mazo:'Musgarok',alto:192,h:'El agua es de todos. La victoria, de uno.'},
-rashid:{n:'Rashid',of:'primera hoja del sultán',mazo:'Grifaldor',alto:196,h:'El sultán me paga por ganar. Lo demás lo hago por gusto.'},
-krannoc:{n:'Krannoc',of:'lancero sin carne',mazo:'Ossarkan',alto:192,h:'Perdí la carne, no la costumbre de ganar.'},
-joram:{n:'Joram',of:'espadachín errante',mazo:'Castor el Nórdico',alto:190,h:'No busco pelea. Pero nunca la dejo pasar.'},
-siraj:{n:'Siraj',of:'hoja del viento',mazo:'Rapaxia',alto:192,h:'Si ves mi espada, ya es tarde.'},
-lucan:{n:'Lucan',of:'cazador de la niebla',mazo:'Xenodactyl',alto:198,h:'La niebla no me esconde. Te esconde a ti la salida.'},
-kester:{n:'Kester',of:'contrabandista',mazo:'Nagunko',alto:194,h:'Todo tiene precio. Dejarte pasar también.'},
-grumak:{n:'Grumak',of:'guardia sin castillo',mazo:'Hirkanor',alto:204,h:'Mi castillo cayó. Yo sigo de pie.'},
-renjiro:{n:'Renjiro',of:'guerrero sin amo',mazo:'Akagetsu',alto:200,h:'Un solo golpe. Una sola carta.'},
-ithren:{n:'Ithren',of:'lancero exiliado',mazo:'Ascuara',alto:196,h:'Mi gente me echó por jugar con fuego.'},
-fenrik:{n:'Fenrik',of:'ladrón de reliquias',mazo:'Mekatronidas',alto:190,h:'Bonito mazo. ¿Seguro que es tuyo?'},
-zelira:{n:'Zelira',of:'cazarrecompensas',mazo:'Sanguira',alto:194,h:'Alguien pagó por verte perder. No digo quién.'},
-nimroth:{n:'Nimroth',of:'arquero del ocaso',mazo:'Vaelorn',alto:194,h:'Disparo a lo que se mueve en la niebla. Tú te moviste.'},
-ashkar:{n:'Ashkar',of:'lanza del silencio',mazo:'Nautilus',alto:198,h:'Shh… La niebla está escuchando.'},
-dargan:{n:'Dargan',of:'verdugo errante',mazo:'Dracodarkness',alto:196,h:'No es personal. Casi nunca lo es.'},
-tariq:{n:'Tariq',of:'jinete sin montura',mazo:'Ignadón',alto:194,h:'Perdí mi montura en un duelo. Hoy la recupero.'},
-farid:{n:'Farid',of:'príncipe desterrado',mazo:'Arcana',alto:194,h:'Me quitaron el trono, no el mazo.'},
-leoric:{n:'Leoric',of:'martillo peregrino',mazo:'Erenmus',alto:202,h:'Camino de templo en templo y de duelo en duelo.'},
-evander:{n:'Evander',of:'mago viajero',mazo:'Astraeon',alto:192,h:'Mi luz abre la niebla. Mira qué encontré.'},
-orvane:{n:'Orvane',of:'coleccionista de hechizos',mazo:'Fulgoroth',alto:198,h:'Me falta un hechizo en mi libro. Creo que tú lo tienes.'}};
+amadis:{n:'Azhrael',of:'paladín de escamas',mazo:'Aldebrand',dif:0,alto:200,h:'Mi juramento es más viejo que tu reino.'},
+ogrim:{n:'Droggan',of:'puño de la corona',mazo:'Barakus',dif:0,alto:204,h:'El rey me paga por no romper cosas. Hoy es mi día libre.'},
+corvan:{n:'Corvan',of:'arquero de la espesura',mazo:'Cernaris',dif:0,alto:192,h:'Te sigo desde hace una hora. Haces mucho ruido.'},
+runhild:{n:'Torvald',of:'lobo de las cumbres',mazo:'Hrimgar',dif:0,alto:196,h:'Con un ojo me basta para verte perder.'},
+tharrok:{n:'Skarn',of:'cuchillo del cañón',mazo:'Petrauro',dif:3,alto:168,h:'Dos cuchillos, un mazo y ninguna vergüenza.'},
+vorzhan:{n:'Glubor',of:'corriente del cañón',mazo:'Celotus',dif:2,alto:210,h:'Yo abrí este cañón. Me tomó mil años y no tengo prisa.'},
+nyssara:{n:'Nyssara',of:'envenenadora del pantano',mazo:'Akravex',dif:0,alto:188,h:'Uno de estos frascos cura. Ya no recuerdo cuál.'},
+urzok:{n:'Urzok',of:'segador de cráneos',mazo:'Mortagar',dif:2,alto:206,h:'Cada cráneo fue alguien que pidió revancha.'},
+malvyra:{n:'Morthas',of:'heraldo del Inframundo',mazo:'Yagumaki el Castigo',dif:3,alto:206,h:'Todos llegan a mí. Tú solo te adelantaste.'},
+brumdin:{n:'Brumdin',of:'señor de la forja',mazo:'Obsidrax',dif:2,alto:158,h:'En estas cavernas mando yo. Pregúntale a mi martillo.'},
+sekhara:{n:'Velkar',of:'prisionero de la pirámide',mazo:'Cinerath',dif:2,alto:204,h:'Estas cadenas no me detienen. Solo avisan que llego.'},
+galdrec:{n:'Galdrec',of:'caballero sin descanso',mazo:'Noctharion',dif:2,alto:208,h:'Mi armadura sigue aquí. Yo no estoy tan seguro.'},
+ilmareth:{n:'Ilmareth',of:'portador del farol',mazo:'Ventharis',dif:1,alto:204,h:'Mi farol no alumbra el camino. Alumbra a quien te sigue.'},
+ramuk:{n:'Ramuk',of:'chamán de las astas',mazo:'Ursakar',dif:1,alto:196,h:'Los árboles ya votaron. Dicen que pierdes.'},
+hjalvar:{n:'Hjalvar',of:'escudo del norte',mazo:'Kogarashi',dif:1,alto:194,h:'He esperado inviernos enteros. Puedo esperar tu turno.'},
+azhimar:{n:'Azhimar',of:'vidente errante',mazo:'Selendur',dif:1,alto:196,h:'Ya vi este duelo en un sueño. No te gustó el final.'},
+kaelbor:{n:'Kaelbor',of:'mercenario sin bandera',mazo:'Ferrumgar',dif:1,alto:194,h:'Cobro por pelear. A ti te lo dejo gratis.'},
+gorvald:{n:'Gorvald',of:'viejo señor de la ciénaga',mazo:'Zarzavor',dif:1,alto:196,h:'El pantano se tragó mi castillo. A mí no pudo.'},
+zodrik:{n:'Zodrik',of:'rúnico de los cristales',mazo:'Kobaltion',dif:1,alto:198,h:'Cada runa de mi piel es un duelo ganado. Queda espacio.'},
+horakh:{n:'Horakh',of:'halcón del faraón',mazo:'Magmarius',dif:3,alto:200,h:'Te vi llegar desde lo más alto de la pirámide.'},
+thalorin:{n:'Thalorin',of:'mago de las mareas',mazo:'Oceanus',dif:1,alto:200,h:'La marea sube cuando yo lo pido. Casi siempre.'},
+varkoss:{n:'Varkoss',of:'náufrago sin tumba',mazo:'Gamasil',dif:1,alto:182,h:'Mi barco se hundió hace cien años. Yo salí caminando.'},
+idris:{n:'Idris',of:'guardián de los pozos',mazo:'Musgarok',dif:1,alto:192,h:'El agua es de todos. La victoria, de uno.'},
+rashid:{n:'Rashid',of:'primera hoja del sultán',mazo:'Grifaldor',dif:2,alto:196,h:'El sultán me paga por ganar. Lo demás lo hago por gusto.'},
+krannoc:{n:'Krannoc',of:'lancero sin carne',mazo:'Ossarkan',dif:1,alto:192,h:'Perdí la carne, no la costumbre de ganar.'},
+joram:{n:'Joram',of:'espadachín errante',mazo:'Castor el Nórdico',dif:0,alto:190,h:'No busco pelea. Pero nunca la dejo pasar.'},
+siraj:{n:'Siraj',of:'hoja del viento',mazo:'Rapaxia',dif:0,alto:192,h:'Si ves mi espada, ya es tarde.'},
+lucan:{n:'Lucan',of:'cazador de la niebla',mazo:'Xenodactyl',dif:1,alto:198,h:'La niebla no me esconde. Te esconde a ti la salida.'},
+kester:{n:'Kester',of:'contrabandista',mazo:'Nagunko',dif:0,alto:194,h:'Todo tiene precio. Dejarte pasar también.'},
+grumak:{n:'Grumak',of:'guardia sin castillo',mazo:'Hirkanor',dif:2,alto:204,h:'Mi castillo cayó. Yo sigo de pie.'},
+renjiro:{n:'Renjiro',of:'guerrero sin amo',mazo:'Akagetsu',dif:2,alto:200,h:'Un solo golpe. Una sola carta.'},
+ithren:{n:'Ithren',of:'lancero exiliado',mazo:'Ascuara',dif:0,alto:196,h:'Mi gente me echó por jugar con fuego.'},
+fenrik:{n:'Fenrik',of:'ladrón de reliquias',mazo:'Mekatronidas',dif:0,alto:190,h:'Bonito mazo. ¿Seguro que es tuyo?'},
+zelira:{n:'Zelira',of:'cazarrecompensas',mazo:'Sanguira',dif:3,alto:194,h:'Alguien pagó por verte perder. No digo quién.'},
+nimroth:{n:'Nimroth',of:'arquero del ocaso',mazo:'Vaelorn',dif:1,alto:194,h:'Disparo a lo que se mueve en la niebla. Tú te moviste.'},
+ashkar:{n:'Ashkar',of:'lanza del silencio',mazo:'Nautilus',dif:2,alto:198,h:'Shh… La niebla está escuchando.'},
+dargan:{n:'Dargan',of:'verdugo errante',mazo:'Dracodarkness',dif:3,alto:196,h:'No es personal. Casi nunca lo es.'},
+tariq:{n:'Tariq',of:'jinete sin montura',mazo:'Ignadón',dif:1,alto:194,h:'Perdí mi montura en un duelo. Hoy la recupero.'},
+farid:{n:'Farid',of:'príncipe desterrado',mazo:'Arcana',dif:0,alto:194,h:'Me quitaron el trono, no el mazo.'},
+leoric:{n:'Leoric',of:'martillo peregrino',mazo:'Erenmus',dif:0,alto:202,h:'Camino de templo en templo y de duelo en duelo.'},
+evander:{n:'Evander',of:'mago viajero',mazo:'Astraeon',dif:3,alto:192,h:'Mi luz abre la niebla. Mira qué encontré.'},
+orvane:{n:'Orvane',of:'coleccionista de hechizos',mazo:'Fulgoroth',dif:2,alto:198,h:'Me falta un hechizo en mi libro. Creo que tú lo tienes.'}};
 for(const k in DUELISTAS)Object.assign(DUELISTAS[k],{img:k+'-cara.jpg',fig:k+'.png',busto:k+'-busto.webp'});
 /* Caminantes: todos los que no tienen lugar fijo. Salen de la niebla, en los duelos del camino y como rivales de élite, en cualquier mapa */
 const duelista=k=>DUELISTAS[k],caminantes=()=>Object.keys(DUELISTAS).filter(k=>!MAPA_FIJO(k));
@@ -80,8 +81,9 @@ for(const m in TABLEROS){const C=TABLEROS[m].casillas,L=TABLEROS[m].nombres,fija
  /* cabe: la figura de pie no se corta con la orilla ni queda bajo la barra o el cuadro de misiones */
  const cabe=c=>c.x>180&&c.x<TABLEROS[m].w-180&&c.y>290&&!(c.x<480&&c.y<480);
  const pon=(c,t,n)=>{c.t=t;c.n=n;fijas.push(c)};
- for(const k in NPCS)if(NPCS[k].m===m){const o=C[L[NPCS[k].en]]||C[0],c=C.filter(c=>['evento','camino','cofre'].includes(c.t)&&libre(c,105)&&cabe(c)).sort((a,b)=>d(a,o)-d(b,o))[0];pon(c,'npc',k)}
- for(const n of FIJOS[m]){const c=C.filter(c=>['duelo','niebla'].includes(c.t)&&cabe(c)).sort((a,b)=>{const q=x=>Math.min(...fijas.map(f=>d(f,x)))-(x.t==='niebla'?200:0);return q(b)-q(a)})[0];pon(c,'fijo',n)}}
+ for(const k in NPCS)if(NPCS[k].m===m&&!NPCS[k].cas){const o=C[L[NPCS[k].en]]||C[0],c=C.filter(c=>['evento','camino','cofre'].includes(c.t)&&libre(c,105)&&cabe(c)).sort((a,b)=>d(a,o)-d(b,o))[0];pon(c,'npc',k)}
+ for(const n of FIJOS[m]){const c=C.filter(c=>['duelo','niebla'].includes(c.t)&&cabe(c)).sort((a,b)=>{const q=x=>Math.min(...fijas.map(f=>d(f,x)))-(x.t==='niebla'?200:0);return q(b)-q(a)})[0];pon(c,'fijo',n)}
+ for(const k in NPCS)if(NPCS[k].m===m&&NPCS[k].cas)Object.assign(C[NPCS[k].cas],{t:'npc',n:k})}
 const EL={nieve:'las',cavernas:'las',piramide:'la',fantasma:'la'},enM=m=>(EL[m]||'el')+' '+TABLEROS[m].nombre.replace(/^El /,''),deM=m=>('de '+enM(m)).replace('de el ','del '),alN=n=>/^Guardia/.test(n)?'al '+n:/^Capitana/.test(n)?'a la '+n:'a '+n;
 const MAPA_FIJO=n=>Object.keys(FIJOS).find(m=>FIJOS[m].includes(n));
 /* Mapas de distancia por los pasadizos */
@@ -91,7 +93,7 @@ const OBJ=['una carta sellada','un paquete atado con cuerda','una llave oxidada'
 const COSAS={reino:['espigas doradas','herraduras perdidas','flores de manzano'],bosque:['setas azules','bellotas antiguas','plumas de búho'],nieve:['cristales de hielo','bayas de invierno','mechones de lobo'],canon:['puntas de flecha','espinas de cactus','huesos fósiles'],oasis:['dátiles maduros','conchas del oasis','hilos de seda'],pantano:['hierbas de bruja','ancas de rana','juncos negros'],inframundo:['cenizas vivas','monedas de difunto','brasas moradas'],cavernas:['fragmentos de cristal','hongos brillantes','pepitas de hierro'],piramide:['escarabajos de jade','vendas antiguas','tablillas rotas'],archipielago:['perlas','caracolas','trozos de vela'],fantasma:['velas apagadas','cartas sin dueño','campanillas rotas']};
 const MISIONES=(()=>{const R={},ids=Object.keys(NPCS),mapas=Object.keys(TABLEROS);
  for(const k of ids){const N=NPCS[k],D=LEJOS[N.m],s=[...k].reduce((h,x)=>(h*31+x.charCodeAt(0))>>>0,7),cerca=mapas.slice().sort((a,b)=>D[a]-D[b]||a.localeCompare(b)),o=[];
-  ids.filter(x=>x!==k).sort((a,b)=>D[NPCS[a].m]-D[NPCS[b].m]).slice(0,14).forEach((a,i)=>{const X=NPCS[a],c=OBJ[(s+i*5)%OBJ.length];o.push({k:'entrega',a,m:X.m,n:1,o:c,p:20+15*D[X.m],t:`Encargo para ${X.n}`,d:`Lleva ${c} ${alN(X.n)}, ${X.of}, en ${enM(X.m)}.`})});
+  ids.filter(x=>x!==k&&x!=='galek').sort((a,b)=>D[NPCS[a].m]-D[NPCS[b].m]).slice(0,14).forEach((a,i)=>{const X=NPCS[a],c=OBJ[(s+i*5)%OBJ.length];o.push({k:'entrega',a,m:X.m,n:1,o:c,p:20+15*D[X.m],t:`Encargo para ${X.n}`,d:`Lleva ${c} ${alN(X.n)}, ${X.of}, en ${enM(X.m)}.`})});
   for(let i=0;i<8;i++){const m=cerca[i%5],c=COSAS[m][(s+i%5+Math.floor(i/5))%3],n=3+(s+i)%3;o.push({k:'recolecta',m,n,o:c,p:4*n+10*D[m]+4,t:`Busca ${c}`,d:`Reúne ${n} ${c}. Sumas 1 cada vez que te detienes en ${enM(m)}.`})}
   cerca.flatMap(m=>FIJOS[m].map(a=>[m,a])).slice(0,6).forEach(([m,a])=>o.push({k:'fijo',a,m,n:1,p:25+12*D[m],t:`Reta a ${duelista(a).n}`,d:`Vence a ${duelista(a).n}, duelista ${deM(m)}.`}));
   for(let i=0;i<5;i++){const m=cerca[i],n=2+(s+i)%3;o.push({k:'gana',m,n,p:12*n+10*D[m],t:`Paz en ${enM(m)}`,d:`Gana ${n} duelos en ${enM(m)}.`})}

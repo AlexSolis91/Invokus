@@ -82,12 +82,15 @@ const dice=p=>Object.entries(p).map(([k,n])=>k==='pasos'?`Retrocedes ${-n} casil
 async function d20(){const p=$('panel');$('velo').className='';p.innerHTML='<h2>El destino decide</h2><div class="d20 gira"><svg viewBox="0 0 120 128"><path d="M60 3L114 34V94L60 125L6 94V34Z" fill="#7d1a24" stroke="#ffd772" stroke-width="4"/><path d="M60 32L92 86H28ZM60 3V32M114 34L60 32L6 34M114 34L92 86L114 94M6 34L28 86L6 94M28 86L60 125L92 86" fill="#a92a35" stroke="#ffd772" stroke-width="2"/></svg><b></b></div>';$('velo').hidden=false;const b=p.querySelector('b');let n;suena('dado20');for(let i=0;i<14;i++){n=1+azar(20);b.textContent=n;await pausa(70+i*7)}p.querySelector('.d20').classList.remove('gira');await pausa(750);return n}
 /* El rival queda anotado: si se recarga la página a media partida, te espera el mismo */
 /* Rival del camino: cualquier caminante, sin repetir a los últimos 8. Se guarda hasta terminar la casilla */
-const rival=()=>{const a=G.m+':'+G.c;if(G.riv?.a!==a||!DUELISTAS[G.riv.n]){const v=G.vistos=G.vistos||[],n=uno(caminantes().filter(k=>!v.includes(k)));v.push(n);while(v.length>8)v.shift();G.riv={a,n};guarda()}return G.riv.n};
+/* Rival de la niebla: cuanto más lejos del Reino, más difícil. Probabilidad (%) de cada dificultad según la distancia; los de élite, siempre más fuertes */
+const NIEBLA=[[75,25,0,0],[40,45,15,0],[15,40,35,10],[0,25,45,30]],ELITE=[[0,70,30,0],[0,40,60,0],[0,0,70,30],[0,0,35,65]];
+const alAzarDif=p=>{let r=azar(100),d=0;while(r>=p[d])r-=p[d++];return d};
+const rival=k=>{const a=G.m+':'+G.c;if(G.riv?.a!==a||!DUELISTAS[G.riv.n]){const v=G.vistos=G.vistos||[],d=alAzarDif((k==='elite'?ELITE:NIEBLA)[LEJOS.reino[G.m]]),l=caminantes().filter(k=>duelista(k).dif===d),nuevos=l.filter(k=>!v.includes(k)),n=nuevos.length?uno(nuevos):l.sort((a,b)=>v.lastIndexOf(a)-v.lastIndexOf(b))[0];v.push(n);while(v.length>8)v.shift();G.riv={a,n};guarda()}return G.riv.n};
 /* Fichas de oro: un sobre cuesta 200, unas 20 victorias normales. La plata solo sale de misiones y reciclaje */
 const PREMIOS={jefe:{oro:60},elite:{oro:15},duelo:{oro:10},fijo:{oro:10},niebla:{oro:6}};
 async function pelea(n,k){const jefe=k==='jefe',tx={jefe:COFRES[n]?.deidades?.length?`Tiene el mejor mazo del lugar. En su cofre hay ${P_DEIDAD} % de probabilidad de encontrar una Deidad.`:'Tiene el mejor mazo del lugar y guarda su mejor cofre.',elite:'Un rival fuerte con un premio mejor.',duelo:'Te cierra el paso.',niebla:'¡Sale de la niebla y te ataca!'}[k];
- const N=jefe?null:duelista(n),M=DUELOS.mazo(N?N.mazo:n,DUELOS.NIVEL[k]),mio=MAZO.activo(),ops=[['Comenzar duelo',1]];if(jefe)ops.push(['Volver más tarde']);else if(k!=='duelo')ops.push(['Huir (D20: 11 o más)']);
- const info=`<p class="nota">${DUELOS.NOMBRE[DUELOS.NIVEL[k]]} · mazo de ${M.cartas.reduce((s,c)=>s+c[1],0)} cartas${N?' · ':'<br>'}Tu mazo: ${mio.n.replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`)}</p>`;let pie=null;
+ const N=jefe?null:duelista(n),M=DUELOS.mazo(N?N.mazo:n,DUELOS.nivelDe(k,N)),mio=MAZO.activo(),ops=[['Comenzar duelo',1]];if(jefe)ops.push(['Volver más tarde']);else if(k!=='duelo')ops.push(['Huir (D20: 11 o más)']);
+ const info=`<p class="nota">${N?k==='elite'?'Élite · '+DUELOS.DIFICULTAD[N.dif]:DUELOS.DIFICULTAD[N.dif]:'Jefe'} · mazo de ${M.cartas.reduce((s,c)=>s+c[1],0)} cartas${N?' · ':'<br>'}Tu mazo: ${mio.n.replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`)}</p>`;let pie=null;
  if(N){el(G.c).insertAdjacentHTML('beforeend',figura(N,cas()));pie=el(G.c).lastElementChild;pie.classList.add('sale')}
  const o=await(N?platica(N,`<p>«${N.h}»</p><p class="accion">${tx}</p>${info}`,ops):ventana(`<img class="arte" src="${arte(n)}" alt=""><h2>${n}</h2><p>${tx}</p>${info}`,ops));
  if(pie){pie.classList.add('va');setTimeout(()=>pie.remove(),500)}
@@ -101,7 +104,7 @@ let premioJefe=n=>{const D=COFRES[n];if(!D)return null;const x=Math.random()*100
 async function cofreJefe(n){const hay=premioJefe(n),{c,k}=hay||{},nota=hay?recibe(c,k):'';
  const w=ventana(`<h2>El cofre de ${n}</h2>${hay?`<div class="sitio nueva"></div><p><b>¡${c}!</b> ${RANGOS[k][0]} · No sale en sobres ni con el Mercader.</p>`:`<img class="arte" src="${arte(n)}" alt="">`}<p class="ok">${dice(PREMIOS.jefe)}</p>${nota}<p class="nota">${n} volverá en 8 horas.</p>`,[['Tomar todo',1]]);if(hay)cartaEn($('panel').querySelector('.nueva'),CARTAS.find(x=>x.nombre===c),k);await w}
 /* Duelista fijo: revancha automática hasta que el jugador quiera. Perder aquí no manda al refugio */
-async function reto(id){const D=duelista(id),n=D.n,mio=MAZO.activo();if(await platica(D,`<p>«${D.h}»</p><p class="nota">La revancha empieza sola. Activa Auto y puedes minimizar la ventana: el juego sigue peleando.<br>+${PREMIOS.fijo.oro} fichas de oro por victoria · Tu mazo: ${mio.n.replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`)}</p>`,[['Comenzar duelos',1],['Seguir el viaje']]))return;
+async function reto(id){const D=duelista(id),n=D.n,mio=MAZO.activo();if(await platica(D,`<p>«${D.h}»</p><p class="nota">${DUELOS.DIFICULTAD[D.dif]} · La revancha empieza sola. Activa Auto y puedes minimizar la ventana: el juego sigue peleando.<br>+${PREMIOS.fijo.oro} fichas de oro por victoria · Tu mazo: ${mio.n.replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`)}</p>`,[['Comenzar duelos',1],['Seguir el viaje']]))return;
  let j=0,g=0;await DUELOS.duelo(D.mazo,'fijo',x=>{j++;if(x===0){g++;G.exp+=EXP.fijo;avanza('gana',G.m);avanza('fijo',id);premia(PREMIOS.fijo)}},D);if(j)await ventana(`<h2>Fin de la ronda</h2><p>Ganaste ${g} de ${j} ${j>1?'duelos':'duelo'} contra ${n}.</p>${g?`<p class="ok">${dice({oro:g*PREMIOS.fijo.oro})}</p>`:''}`,[['Continuar',1]])}
 /* ---- Misiones: 50 por personaje, 1 a la vez cada uno, 3 activas en total ---- */
 const mision=x=>MISIONES[x.n][x.i];
@@ -165,7 +168,7 @@ async function llega(){const c=cas(),i=G.c,m=G.m;let k=c.t;avanza('recolecta',m)
  else if(usada(i)||k==='camino')aviso(k==='camino'?'El camino está despejado.':k==='jefe'?`${JEFES[c.r]} volverá en ${falta((G.jefes?.[m+':'+i]||ahora())+VUELVE_JEFE-ahora())}.`:'Ya pasaste por aquí. Mañana habrá algo nuevo.');
  else if(k==='cofre'){const p={oro:4+azar(6)};avanza('cofre',m);G.exp+=EXP.cofre;usa(i);apaga(i);premia(p);await ventana(`<h2>¡Un cofre!</h2><p class="ok">${dice(p)}</p>`,[['Tomar',1]])}
  else if(k==='evento'){const [t,x,o]=uno(HISTORIAS[c.r]);const e=o[await ventana(`<h2>${t}</h2><p>${x}</p>`,o.map((q,j)=>[q.t+(q.d?` (D20: ${q.d} o más)`:''),!j,(q.pide||0)>G.oro]))];let r=e.b,cab=t,ok=true;if(e.d){const n=await d20();ok=n>=e.d;r=ok?e.b:e.m;cab='Sacaste '+n}avanza('evento',m);G.exp+=EXP.evento;usa(i);apaga(i);const s=dice(r[1]);premia(r[1]);await ventana(`<h2>${cab}</h2><p>${r[0]}</p>${s?`<p class="${ok?'ok':'mal'}">${s}</p>`:''}`,[['Continuar',1]]);if(r[1].pasos)await retrocede(-r[1].pasos)}
- else await pelea(k==='jefe'?JEFES[c.r]:rival(),k);
+ else await pelea(k==='jefe'?JEFES[c.r]:rival(k),k);
  await revisa();await subeNivel();
  G.pend=false;delete G.riv;guarda();datos();libre=true;$('dado').disabled=false;pista('Lanzar dado')}
 /* ---- Barra ---- */
