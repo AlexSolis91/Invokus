@@ -21,8 +21,8 @@ if(G.nombre&&G.tuto===undefined)G.tuto=9; // quien ya jugaba no necesita el tuto
 if(!G.mazos){G.mazos=[];G.mazo='inicial'} // partidas anteriores al editor
 if(!G.cartas){G.cartas={};G.mis=[];G.oferta={};G.espera={};const l=G.compradas||[];for(const [n,k] of l){const c=G.cartas[n]=G.cartas[n]||[];c.push(k);c.sort((a,b)=>b-a);c.length=Math.min(3,c.length)}for(const k of ['sellos','encargo','hierbas','compradas'])delete G[k]}
 if(G.nombre){const ya=Object.keys(G.cartas).length,l=daPacto();if(ya&&l.length)G.regalo=l} // el mazo inicial cambió: quien ya jugaba conserva lo suyo y recibe lo nuevo
-/* 27 dic: se abrieron las Ruinas Antiguas. Las misiones ya aceptadas siguen siendo las mismas */
-if(G.ruinas!==1){G.ruinas=1;const M=hazMisiones(MAPAS_VIEJOS);for(const x of G.mis)x.q??=M[x.n]?.[x.i];G.oferta={}}
+/* Las misiones guardan su contenido al aceptarse. Las de partidas anteriores lo toman de la lista de su época: 1 = Ruinas sin personajes, 2 = la actual */
+if(G.ruinas!==2){const M=hazMisiones(G.ruinas===1?MAPAS_VIAJE:MAPAS_VIEJOS,true);G.ruinas=2;for(const x of G.mis)x.q??=M[x.n]?.[x.i];G.oferta={}}
 const guarda=()=>{if(!PRUEBA)try{localStorage.setItem(CLAVE,JSON.stringify(G))}catch{}};
 const T=()=>TABLEROS[G.m],cas=(i=G.c)=>T().casillas[i],usada=i=>(G.usadas[G.m]||[]).includes(i),usa=i=>{(G.usadas[G.m]=G.usadas[G.m]||[]).push(i)};
 /* Rivales escondidos: cambian cada 3 tiradas, igual para todas las casillas de niebla */
@@ -38,7 +38,7 @@ const centra=(s=true,z)=>{if(z)V.z=z;tope();const c=cas();V.x=innerWidth/2-c.x*V
  v.addEventListener('wheel',e=>{e.preventDefault();const z=V.z;V.z*=e.deltaY<0?1.12:.89;tope();V.x=e.clientX-(e.clientX-V.x)*V.z/z;V.y=e.clientY-(e.clientY-V.y)*V.z/z;cam(false)},{passive:false});addEventListener('resize',()=>centra(false))}
 /* ---- Dibujo ---- */
 function datos(){$('oro').textContent=G.oro;$('plata').textContent=G.plata;$('nivel').textContent='Nivel '+nivel();$('exp').firstElementChild.style.width=avance()*100+'%';
- $('misiones').innerHTML=`<h2>Misiones ${G.mis.length}/3</h2>`+(G.mis.map(x=>{const q=mision(x);return `<p><b>${q.t}</b>${q.d}${q.n>1?` <u>${x.c}/${q.n}</u>`:''}<small><i class="moneda pl"></i>${q.p} · de ${NPCS[x.n].n}</small></p>`}).join('')||'<p>No tienes misiones. Habla con los personajes del mapa.</p>')}
+ $('misiones').innerHTML=`<h2>Misiones ${G.mis.length}/3</h2>`+(G.mis.map(x=>{const q=mision(x);return `<p><b>${q.t}</b>${q.d}${q.n>1?` <u>${x.c}/${q.n}</u>`:''}<small><i class="moneda${q.f==='oro'?'':' pl'}"></i>${q.p} · de ${NPCS[x.n].n}</small></p>`}).join('')||'<p>No tienes misiones. Habla con los personajes del mapa.</p>')}
 /* Medallón sobre la casilla de cada personaje */
 /* Personaje con figura propia: de pie junto a su casilla, a la escala del jugador, del lado donde tapa menos casillas (en empate, a la derecha) */
 const tapa=(c,l)=>T().casillas.filter(o=>o!==c&&Math.abs(o.x-c.x-l*88)<78&&o.y-c.y<22&&o.y-c.y>-185).reduce((s,o)=>s+(o.t==='camino'?1:o.t==='niebla'?2:4),0);
@@ -90,23 +90,23 @@ async function d20(){const p=$('panel');$('velo').className='';p.innerHTML='<h2>
 const NIEBLA=[[75,25,0,0],[40,45,15,0],[15,40,35,10],[0,25,45,30]],ELITE=[[0,70,30,0],[0,40,60,0],[0,0,70,30],[0,0,35,65]];
 const alAzarDif=p=>{let r=azar(100),d=0;while(r>=p[d])r-=p[d++];return d};
 const rival=k=>{const a=G.m+':'+G.c;if(G.riv?.a!==a||!DUELISTAS[G.riv.n]){const v=G.vistos=G.vistos||[],d=alAzarDif((k==='elite'?ELITE:NIEBLA)[LEJOS.reino[G.m]??3]),l=caminantes().filter(k=>duelista(k).dif===d),nuevos=l.filter(k=>!v.includes(k)),n=nuevos.length?uno(nuevos):l.sort((a,b)=>v.lastIndexOf(a)-v.lastIndexOf(b))[0];v.push(n);while(v.length>8)v.shift();G.riv={a,n};guarda()}return G.riv.n};
-/* Fichas de oro: un sobre cuesta 200, unas 20 victorias normales. La plata solo sale de misiones y reciclaje */
-const PREMIOS={jefe:{oro:60},elite:{oro:15},duelo:{oro:10},fijo:{oro:10},niebla:{oro:6}};
+/* Fichas de oro: un sobre cuesta 200, unas 20 victorias normales. Las misiones de pelear también dan oro; la plata sale de las de explorar y del reciclaje */
+const PREMIOS={jefe:{oro:150},elite:{oro:15},duelo:{oro:10},fijo:{oro:10},niebla:{oro:6}};
 async function pelea(n,k){const jefe=k==='jefe',tx={jefe:COFRES[n]?.deidades?.length?`Tiene el mejor mazo del lugar. En su cofre hay ${P_DEIDAD} % de probabilidad de encontrar una Deidad.`:'Tiene el mejor mazo del lugar y guarda su mejor cofre.',elite:'Un rival fuerte con un premio mejor.',duelo:'Te cierra el paso.',niebla:'¡Sale de la niebla y te ataca!'}[k];
- const N=jefe?null:duelista(n),M=DUELOS.mazo(N?N.mazo:n,DUELOS.nivelDe(k,N)),mio=MAZO.activo(),ops=[['Comenzar duelo',1]];if(jefe)ops.push(['Volver más tarde']);else if(k!=='duelo')ops.push(['Huir (D20: 11 o más)']);
- const info=`<p class="nota">${N?k==='elite'?'Élite · '+DUELOS.DIFICULTAD[N.dif]:DUELOS.DIFICULTAD[N.dif]:'Jefe'} · mazo de ${M.cartas.reduce((s,c)=>s+c[1],0)} cartas${N?' · ':'<br>'}Tu mazo: ${mio.n.replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`)}</p>`;let pie=null;
+ const P=jefe&&JEFE_PROPIO[n],N=jefe?null:duelista(n),M=DUELOS.mazo((N||P)?.mazo||n,DUELOS.nivelDe(k,N)),mio=MAZO.activo(),ops=[['Comenzar duelo',1]];if(jefe)ops.push(['Volver más tarde']);else if(k!=='duelo')ops.push(['Huir (D20: 11 o más)']);
+ const info=`<p class="nota">${N?k==='elite'?'Élite · '+DUELOS.DIFICULTAD[N.dif]:DUELOS.DIFICULTAD[N.dif]:'Jefe'} · mazo de ${M.cartas.reduce((s,c)=>s+c[1],0)} cartas${N||P?' · ':'<br>'}Tu mazo: ${mio.n.replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`)}</p>`;let pie=null;
  if(N){el(G.c).insertAdjacentHTML('beforeend',figura(N,cas()));pie=el(G.c).lastElementChild;pie.classList.add('sale')}
- const o=await(N?platica(N,`<p>«${N.h}»</p><p class="accion">${tx}</p>${info}`,ops):ventana(`<img class="arte" src="${arte(n)}" alt=""><h2>${n}</h2><p>${tx}</p>${info}`,ops));
+ const o=await(N||P?platica(N||P,`<p>«${(N||P).h}»</p><p class="accion">${tx}</p>${info}`,ops):ventana(`<img class="arte" src="${arte(n)}" alt=""><h2>${n}</h2><p>${tx}</p>${info}`,ops));
  if(pie){pie.classList.add('va');setTimeout(()=>pie.remove(),500)}
  if(o===1&&jefe)return;
  if(o===1){const r=await d20();if(r>=11){await ventana(`<h2>Sacaste ${r}</h2><p class="ok">Escapas entre la niebla.</p>`,[['Continuar',1]]);return}await ventana(`<h2>Sacaste ${r}</h2><p class="mal">No logras escapar. Debes pelear.</p>`,[['Continuar',1]]);return pelea(n,'duelo')}
- const g=await DUELOS.duelo(N?N.mazo:n,k,null,N);if(g<0){await ventana('<h2>Empate</h2><p>Los dos cayeron a la vez. Tu rival se retira y el camino queda libre.</p>',[['Continuar',1]]);return}
+ const g=await DUELOS.duelo((N||P)?.mazo||n,k,null,N||P);if(g<0){await ventana('<h2>Empate</h2><p>Los dos cayeron a la vez. Tu rival se retira y el camino queda libre.</p>',[['Continuar',1]]);return}
  if(g===1){const h=G.refugio;await ventana(`<h2>Derrota</h2><p>Despiertas en tu último refugio. Conservas todas tus fichas.</p>`,[['Volver al refugio',1]]);G.m=h[0];G.c=h[1];G.pend=false;delete G.riv;guarda();reg='';pinta();centra(false);anuncia();return}
  G.exp+=EXP[jefe?'jefe':'duelo'];avanza('gana',G.m);if(k==='elite'||k==='niebla')avanza(k,G.m);if(jefe)(G.jefes=G.jefes||{})[G.m+':'+G.c]=ahora();if(k!=='niebla'){usa(G.c);apaga(G.c)}premia(PREMIOS[k]);if(jefe)return cofreJefe(n);await ventana(`<h2>Victoria</h2><p class="ok">${dice(PREMIOS[k])}</p>`,[['Continuar',1]])}
 /* El cofre del jefe: siempre oro y, si tiene cartas en COFRES, una probabilidad de soltar una. Primero sale la carta y luego su rareza */
 let premioJefe=n=>{const D=COFRES[n];if(!D)return null;const x=Math.random()*100,L=x<P_DEIDAD?D.deidades:x<P_DEIDAD+P_CARTA_JEFE?D.cartas:null;if(!L?.length)return null;let k=0,r=Math.random()*100;while(k<3&&r>=RAREZA_JEFE[k])r-=RAREZA_JEFE[k++];return {c:uno(L),k}};
 async function cofreJefe(n){const hay=premioJefe(n),{c,k}=hay||{},nota=hay?recibe(c,k):'';
- const w=ventana(`<h2>El cofre de ${n}</h2>${hay?`<div class="sitio nueva"></div><p><b>¡${c}!</b> ${RANGOS[k][0]} · No sale en sobres ni con el Mercader.</p>`:`<img class="arte" src="${arte(n)}" alt="">`}<p class="ok">${dice(PREMIOS.jefe)}</p>${nota}<p class="nota">${n} volverá en 8 horas.</p>`,[['Tomar todo',1]]);if(hay)cartaEn($('panel').querySelector('.nueva'),CARTAS.find(x=>x.nombre===c),k);await w}
+ const w=ventana(`<h2>El cofre ${('de '+n).replace('de El ','del ')}</h2>${hay?`<div class="sitio nueva"></div><p><b>¡${c}!</b> ${RANGOS[k][0]} · No sale en sobres ni con el Mercader.</p>`:`<img class="arte${JEFE_PROPIO[n]?' cuerpo':''}" src="${JEFE_PROPIO[n]?'../imagenes/npc/'+JEFE_PROPIO[n].fig:arte(n)}" alt="">`}<p class="ok">${dice(PREMIOS.jefe)}</p>${nota}<p class="nota">${n} volverá en 8 horas.</p>`,[['Tomar todo',1]]);if(hay)cartaEn($('panel').querySelector('.nueva'),CARTAS.find(x=>x.nombre===c),k);await w}
 /* Duelista fijo: revancha automática hasta que el jugador quiera. Perder aquí no manda al refugio */
 async function reto(id){const D=duelista(id),n=D.n,mio=MAZO.activo();if(await platica(D,`<p>«${D.h}»</p><p class="nota">${DUELOS.DIFICULTAD[D.dif]} · La revancha empieza sola. Activa Auto y puedes minimizar la ventana: el juego sigue peleando.<br>+${PREMIOS.fijo.oro} fichas de oro por victoria · Tu mazo: ${mio.n.replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`)}</p>`,[['Comenzar duelos',1],['Seguir el viaje']]))return;
  let j=0,g=0;await DUELOS.duelo(D.mazo,'fijo',x=>{j++;if(x===0){g++;G.exp+=EXP.fijo;avanza('gana',G.m);avanza('fijo',id);premia(PREMIOS.fijo)}},D);if(j)await ventana(`<h2>Fin de la ronda</h2><p>Ganaste ${g} de ${j} ${j>1?'duelos':'duelo'} contra ${n}.</p>${g?`<p class="ok">${dice({oro:g*PREMIOS.fijo.oro})}</p>`:''}`,[['Continuar',1]])}
@@ -114,7 +114,7 @@ async function reto(id){const D=duelista(id),n=D.n,mio=MAZO.activo();if(await pl
 const mision=x=>x.q||MISIONES[x.n][x.i];
 function avanza(k,d){for(const x of G.mis){const q=mision(x);if(q.k===k&&(k==='fijo'?q.a:q.m)===d&&x.c<q.n)x.c++}guarda();datos()}
 /* Quien dio la misión descansa 30 minutos antes de dar otra */
-async function cumple(x,N,texto){const q=mision(x);G.mis.splice(G.mis.indexOf(x),1);G.espera[x.n]=ahora()+DESCANSO;G.exp+=EXP.mision;premia({plata:q.p});await platica(N,`${texto}<p class="accion"><b>Misión cumplida:</b> ${q.t} · <span class="ok">${dice({plata:q.p})}</span></p>`,[['Continuar',1]])}
+async function cumple(x,N,texto){const q=mision(x);G.mis.splice(G.mis.indexOf(x),1);G.espera[x.n]=ahora()+DESCANSO;G.exp+=EXP.mision;premia({[q.f||'plata']:q.p});await platica(N,`${texto}<p class="accion"><b>Misión cumplida:</b> ${q.t} · <span class="ok">${dice({[q.f||'plata']:q.p})}</span></p>`,[['Continuar',1]])}
 async function revisa(){for(const x of G.mis.filter(x=>mision(x).k!=='entrega'&&x.c>=mision(x).n))await cumple(x,NPCS[x.n],`<p>«${uno(['Me llegó la noticia. Sabía que podía confiar en ti.','Buen trabajo. Aquí tienes lo prometido.','Cumpliste tu palabra. Eso vale mucho hoy en día.'])}»</p>`)}
 async function habla(id){const N=NPCS[id];
  for(const x of G.mis.filter(x=>mision(x).k==='entrega'&&mision(x).a===id)){const q=mision(x),D=NPCS[x.n];await platica(N,`<p>Le entregas ${q.o} de parte de ${D.n}.</p><p>«${uno([`¿De ${D.n}? Pensé que nunca llegaría.`,`Por fin. Dile a ${D.n} que estamos a mano.`,`Así que ${D.n} todavía se acuerda de mí.`])}»</p>`,[['«Un placer ayudar»',1]]);await cumple(x,N,'<p>«Esto es por tu esfuerzo. Buen viaje.»</p>')}
@@ -122,8 +122,8 @@ async function habla(id){const N=NPCS[id];
  const f=(G.espera[id]||0)-ahora();if(f>0){await platica(N,`<p>«${N.h}»</p><p class="nota">Tendrá otra misión en ${falta(Math.min(f,DESCANSO))}.</p>`,[['Hasta luego',1]]);return}
  if(G.mis.length>=3){await platica(N,`<p>«Tengo trabajo para ti, pero ya cargas con demasiado.»</p><p class="nota">Llevas 3 misiones. Completa una para aceptar otra.</p>`,[['Volveré',1]]);return}
  let i=G.oferta[id];if(i===undefined){do i=azar(50);while(i===G.ultima?.[id]);G.oferta[id]=i;guarda()}const q=MISIONES[id][i];
- if(await platica(N,`<p>«${N.h} ¿Me ayudas con algo?»</p><p><b>${q.t}.</b> ${q.d}</p><p class="paga"><i class="moneda pl"></i>${q.p} fichas de plata</p>`,[['Aceptar',1],['Ahora no']]))return;
- delete G.oferta[id];(G.ultima=G.ultima||{})[id]=i;G.mis.push({n:id,i,c:0});guarda();datos();aviso('Misión aceptada')}
+ if(await platica(N,`<p>«${N.h} ¿Me ayudas con algo?»</p><p><b>${q.t}.</b> ${q.d}</p><p class="paga"><i class="moneda${q.f==='oro'?'':' pl'}"></i>${q.p} fichas de ${q.f||'plata'}</p>`,[['Aceptar',1],['Ahora no']]))return;
+ delete G.oferta[id];(G.ultima=G.ultima||{})[id]=i;G.mis.push({n:id,i,c:0,q});guarda();datos();aviso('Misión aceptada')}
 function coleccion(){const L=CARTAS.filter(c=>c.img).sort((a,b)=>!!G.cartas[b.nombre]-!!G.cartas[a.nombre]||a.nombre.localeCompare(b.nombre)),t=L.filter(c=>G.cartas[c.nombre]).length;return ventana(`<h2>Colección</h2><p>${t} de ${L.length} cartas. Puedes tener hasta 3 copias de cada una; la cuarta se recicla sola.</p><div class="tienda colec">${L.map(c=>{const l=G.cartas[c.nombre];return `<div class="art${l?' rar'+l[0]:' no'}"><img loading="lazy" src="${arte(c.nombre)}" alt=""><b>${c.nombre}</b><small>${l?l.map(k=>RANGOS[k][0]).join(' · '):origen(c.nombre)}</small></div>`}).join('')}</div>`,[['Cerrar',1]])}
 /* ---- Relojes: hora local del jugador ---- */
 const HORA=36e5,DIA=24*HORA,TURNO=8*HORA,VUELVE_JEFE=8*HORA,DESCANSO=HORA/2,ahora=()=>{const n=window.AHORA||Date.now();return n-new Date(n).getTimezoneOffset()*6e4};

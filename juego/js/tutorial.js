@@ -18,7 +18,7 @@ async function practica(){const N=GUIA();if(await platica(N,'<p>«En los caminos
  for(;;){const g=await DUELOS.duelo('Kogarashi','duelo',null,{n:'Galek',img:GUIA().img},{hp:300});if(g===0){await platica(N,'<p>«¡Bien jugado! Con otros rivales serán 1000 HP, así que cuida tu mana y arma un buen mazo.»</p>',[['Continuar',1]]);return}
   if(await platica(N,'<p>«No pasa nada, para eso es la práctica. ¿Lo intentamos otra vez?»</p>',[['Otra vez',1],['Seguir adelante']]))return}}
 async function recorrido(){const chica=$('misiones').hidden;
- await senala('.fichas','El oro se gana en duelos y cofres: con 200 compras un sobre de 5 cartas. La plata sale de las misiones y sirve para comprar cartas sueltas.');
+ await senala('.fichas','El oro se gana en duelos, cofres y misiones de pelear: con 200 compras un sobre de 5 cartas. La plata sale de las misiones de explorar y sirve para comprar cartas sueltas.');
  await senala(chica?'#bMisiones':'#misiones','Habla con los personajes del mapa para recibir misiones. Aquí ves las que llevas; puedes tener 3 a la vez.');
  await senala('#bMazos','Aquí armas tu mazo con las cartas que consigas: de 20 a 30 cartas.');
  await senala('#bMapa','Con este botón ves el mapa completo. Las casillas verdes con espiral son pasadizos a otras tierras.');
