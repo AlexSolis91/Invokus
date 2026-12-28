@@ -6,15 +6,46 @@ const SOBRES=[
 {id:'caos',n:'Poder del Caos',portada:'Dracodarkness',pos:'50% 40%',c:'#ff7a35',f:'#3a0d06',h:'Fuerzas que nunca debieron juntarse, en un mismo sobre.',cartas:['Barakus','Drakocias','Nautilus','Mekatronidas','Fulgoroth','Zahrakan','Akravex','Ascuara','Grand Pretorius','Astraeon','Dracodarkness','Musgarok','Zarzavor','Mortagar','Fuerza Nebular','Voltaryon','Hemorrath','Solferis','Astramor','Zodiarys','Hidrolanza','Vulkathar','Necromantis','Megatormenta','Mega Descarga','Llamado del Averno','Pladyades','Doryan','Carnathor','Faelkor']},
 {id:'ancestral',n:'Despertar Ancestral',portada:'Radagorn',pos:'62% 30%',c:'#6fd15a',f:'#0d2a12',h:'Lo que dormía bajo la tierra acaba de abrir los ojos.',cartas:['Volcanus','Yagumaki el Castigo','Nagunko','Oceanus','Radagorn','Rapaxia','Tsunagor','Xenodactyl','Cernaris','Obsidrax','Aldebrand','Castor el Nórdico','Hrimgar','Monolithor','Sanguira','Magnastorm','Squegox','Frostward','Malakrath','Umbrakar','Lumenario','Grimnox','Bola de Fuego','Aliento de la Destrucción','Ritual de las Mil Almas','Meltus','Dark Castus','Bastior','Voltusk']}];
 const PRECIO_SOBRE=200;
-/* Cartas que no salen en sobres. MERCADER: aparecen al azar con las demás. EVENTO: aún sin evento. PRONTO: cartas nuevas que esperan lugar en un sobre. COFRES: por jefe, `deidades` (1 % por victoria) y `cartas` (sus exclusivas normales, 10 %); como mucho una por cofre. Luego se sortea la rareza con RAREZA_JEFE */
+/* Cartas que no salen en sobres. MERCADER: aparecen al azar con las demás. EVENTO: aún sin evento. PRONTO: cartas nuevas que esperan lugar en un sobre. COFRES: por jefe, `deidades` (1 % por victoria) y `cartas` (sus exclusivas, cada una con su % por victoria: 1 muy buena, 3 buena, 4 promedio, 5 sencilla); como mucho una por cofre. Luego se sortea la rareza con RAREZA_JEFE */
 /* Porcentaje de cada carta en su sobre, según su fuerza (herramientas/probabilidades.py). Cada sobre suma 100. El Mercader usa los mismos números como referencia */
 const PORCENTAJES={2:['Rey Galandur','Calabrixa','Pacto de Sangre y Muerte','Erenmus','Roruk','Ventharis','Hirkanor','Espíritu Yamikai','Kaprion','Magmarius','Vaelorn','Vanargand','Kogarashi','Aurokron','Robotus','Apocalipsis Solar','Pladyades','Doryan','Musgarok','Llamado del Averno','Mega Descarga','Mortagar','Carnathor','Mekatronidas','Meltus','Dark Castus','Hrimgar','Xenodactyl','Yagumaki el Castigo','Bastior','Voltusk','Anubis'],3:['Cáliz de la Vida','Egidion','Vesperak','Arkael','Aquilor','Dravoltar','Verdanix','Orbe de Viridia','Karonte','Magmaryx','Grifaldor','Vórtice Profundo','Oráculo del Destino','Ofidrax','Heliondra','Celotus','Esmeryn','Ignisar','Chronaris','Lamento Encadenado','Dracodarkness','Faelkor','Solferis','Akravex','Megatormenta','Necromantis','Hidrolanza','Astramor','Zodiarys','Vulkathar','Nagunko','Castor el Nórdico','Rapaxia','Bola de Fuego','Aldebrand','Ritual de las Mil Almas','Oceanus','Volcanus','Magnastorm'],4:['Valkirius','Akagetsu','Arcana','Marekai','Petrauro','Falcedrax','Kobaltion','Drakzar','Selendur','Ossarkan','Aetherion','Azekiel','Tectodón','Zafragor','Grand Pretorius','Voltaryon','Barakus','Fuerza Nebular','Zahrakan','Hemorrath','Ascuara','Lumenario','Frostward','Aliento de la Destrucción','Grimnox','Umbrakar','Squegox','Cernaris'],5:['Nocthyra','Ignadón','Azurfang','Ursakar','Noctharion','Ferrumgar','Cinerath','Sylvaron','Nautilus','Drakocias','Fulgoroth','Zarzavor','Monolithor','Malakrath','Tsunagor','Obsidrax','Sanguira'],6:['Gamasil','Morvenox','Astraeon','Radagorn']},PESO=Object.fromEntries(Object.entries(PORCENTAJES).flatMap(([p,l])=>l.map(n=>[n,+p])));
 /* Saca de L una carta al azar según su porcentaje; r va de 0 a 1 */
 function sacaCarta(L,r,nombre=x=>x){let x=r*L.reduce((a,c)=>a+PESO[nombre(c)],0),i=0;while(i<L.length-1&&x>=PESO[nombre(L[i])])x-=PESO[nombre(L[i++])];return L.splice(i,1)[0]}
-const SOLO_MERCADER=['Anubis'],SOLO_EVENTO=['Seth'],PRONTO=[],COFRES={'Sekhem-Ra':{deidades:['Ra','Inmortal Osiris'],cartas:[]}},P_DEIDAD=1,P_CARTA_JEFE=10,RAREZA_JEFE=[70,20,8,2];
-const sobreDe=n=>SOBRES.find(s=>s.cartas.includes(n)),origen=n=>sobreDe(n)?'Sobre '+sobreDe(n).n:SOLO_MERCADER.includes(n)?'Solo con el Mercader':SOLO_EVENTO.includes(n)?'En un evento especial':PRONTO.includes(n)?'Próximamente':'En el cofre de un jefe';
+const SOLO_MERCADER=['Anubis'],SOLO_EVENTO=['Seth'],PRONTO=[],COFRES={
+'Sekhem-Ra':{deidades:['Ra','Inmortal Osiris'],cartas:[['Runakhar',3],['Pyraxes',3]]},
+'Drogmar':{cartas:[['Coralion',3],['Espinarok',1]]},
+'Kharuk':{cartas:[['Gorvath',5],['Brasgorn',4]]},
+'Haldrak':{cartas:[['Krionthar',1],['Bjornak',4]]},
+'Amethra':{cartas:[['Magnethar',3],['Skarvyn',1]]},
+'Alaric':{cartas:[['Kolossar',1],['Vorhalt',4]]},
+'Mordrel':{cartas:[['Pestalgor',3],['Mogrulth',1]]},
+'Vezmor':{cartas:[['Fenrath',1],['Thanakar',3]]},
+'El Heraldo':{cartas:[['Osgorath',1],['Azgareth',3]]},
+'Eskarron':{cartas:[['Yvandor',1]]},
+'Solmeth':{cartas:[['Kazrel',3]]}},P_DEIDAD=1,RAREZA_JEFE=[70,20,8,2],exclusivaDe=n=>Object.keys(COFRES).find(j=>COFRES[j].deidades?.includes(n)||COFRES[j].cartas.some(x=>x[0]===n));
+const sobreDe=n=>SOBRES.find(s=>s.cartas.includes(n)),origen=n=>sobreDe(n)?'Sobre '+sobreDe(n).n:SOLO_MERCADER.includes(n)?'Solo con el Mercader':SOLO_EVENTO.includes(n)?'En un evento especial':PRONTO.includes(n)?'Próximamente':('En el cofre de '+exclusivaDe(n)).replace('de El ','del ');
 /* Para qué sirve cada carta, en una línea */
 const RESUMEN={
+'Coralion':'Guardián marino: llama los ataques y devuelve cada golpe.',
+'Gorvath':'Bruto del cañón: debilita a un enemigo y se enfurece con cada golpe que recibe.',
+'Espinarok':'Cazador del río: ataca al más débil y no se detiene mientras siga destruyendo.',
+'Krionthar':'Coloso de hielo: congela a todo el campo rival.',
+'Runakhar':'Guardián de piedra que resiste los Hechizos y castiga a quien los lanza.',
+'Magnethar':'Gólem magnético: destruye Reliquias, atrae al más fuerte y hace chocar a los enemigos.',
+'Kolossar':'Gigante de acero: golpea dos veces y destruye a quien tenga menos HP que él.',
+'Pestalgor':'Bestia putrefacta que esparce Veneno cada vez que la hieren.',
+'Skarvyn':'Dragón de tormenta: encadena enemigos y vive de los golpes críticos.',
+'Vorhalt':'Capitán de la guardia: enfurece a tus monstruos y quiebra al enemigo.',
+'Fenrath':'Lobo espectral: más fuerte con cada caído, y ninguna defensa lo detiene.',
+'Osgorath':'Demonio de magma: quema a todos y crece con cada enemigo en llamas.',
+'Pyraxes':'Dragón solar: gana fuerza cada turno y su aliento alcanza a 3 enemigos.',
+'Brasgorn':'Guerrero de lava: entra con Furia y da mana cuando destruye.',
+'Azgareth':'Paladín caído: inmune a las Maldiciones, quita todas las Auras de un enemigo.',
+'Thanakar':'Caballero de los muertos: levanta Esqueletos y los lanza al ataque.',
+'Mogrulth':'Tirano del pantano: envenena a todos y destruye a los más envenenados.',
+'Yvandor':'Druida: trae monstruos de Natura de tu mazo y da mana con ellos en el campo.',
+'Bjornak':'Guerrero en trance: pierde HP a cambio de golpes más fuertes.',
+'Kazrel':'Asesino del viento: esquiva, contraataca y golpea varias veces.',
 'Ofidrax':'Serpiente venenosa: al llegar envenena a todos los enemigos.',
 'Robotus':'Autómata de guerra: al llegar trae una Reliquia de tu mazo a tu mano.',
 'Aurokron':'Dragón oscuro: su ataque también quema a los demás enemigos.',

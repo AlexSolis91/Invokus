@@ -60,6 +60,9 @@ function responder(E,q){const p=q.j;
  case 'cubrir':return ids(mejor(l,c=>valorM(E,c)*(c.f.auras.Escudo?.3:1)).slice(0,q.max));
  case 'ciclo':{const c=mejor(l,c=>def(c).costo*10+(l.filter(x=>x.n===c.n).length>1?15:0))[0],bajos=l.filter(c=>esMon(c)&&def(c).costo<=5).length;return c&&(def(c).costo>=7||bajos<2)?[c.id]:[]}
  case 'jugar':return ids(mejor(l,jugable).slice(0,1));
+ case 'aliento':return ids(mejor(l,c=>{const d=c.f.mald.Quemadura?160:80,h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
+ case 'sentencia':return ids(mejor(l,c=>{const d=100+50*Object.keys(c.f.auras).length,h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
+ case 'polos':{let b=l.slice(0,2),bv=-1;const v=(x,y)=>{const d=atk(E,y),h=hp(E,x);return d>=h?300+valorM(E,x):valorM(E,x)*d/h};for(const x of l)for(const y of l)if(x!==y){const n=v(x,y)+v(y,x);if(n>bv){bv=n;b=[x,y]}}return ids(b)}
  case 'manada':return ids(mejor(l,c=>atk(E,c)).slice(0,q.max));
  case 'ofrenda':{let b=l,bv=1e9;for(let k=1;k<1<<l.length;k++){const s=l.filter((_,i)=>k>>i&1);if(s.length<2||s.reduce((a,c)=>a+def(c).costo,0)<q.suma)continue;const v=s.reduce((a,c)=>a+20+jugable(c),0);if(v<bv){bv=v;b=s}}return ids(b)}
  case 'solar':return ids(mejor(l,c=>{const d=elem(c)==='Oscuridad'||M.noMuerto(c)?180:90,h=hp(E,c);return d>=h?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));

@@ -1344,6 +1344,346 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Coralion",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/coralion.jpg",
+  "raza": "Tritón",
+  "clase": "Guardián",
+  "elemento": "Agua",
+  "atk": 60,
+  "hp": 200,
+  "efectos": [
+   "Al ser invocado, gana Aura de Provocación y Aura de Contraataque hasta el final del turno rival.",
+   "**Escudo de la fosa**: recibe 20 % menos de daño de los ataques.",
+   "**Guardia eterna**: al final de tu turno, gana Aura de Provocación y Aura de Contraataque hasta el final del turno rival.",
+   "**Muralla de marea**: una vez por turno, en tu turno, puedes pagar 3 de mana para causar a todos los enemigos daño igual al 40 % de su HP actual (el de Coralion). Todos tus monstruos ganan Aura de Armadura del 20 % hasta el final del turno rival. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Gorvath",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/gorvath.jpg",
+  "raza": "Reptil",
+  "clase": "Berserker",
+  "elemento": "Tierra",
+  "atk": 80,
+  "hp": 110,
+  "efectos": [
+   "Al ser invocado, aplica Debilidad por 1 turno a un enemigo a tu elección.",
+   "**Mazo quebrantahuesos**: causa 30 % más de daño a enemigos con más HP actual que él.",
+   "**Furia herida**: cuando recibe daño de un ataque, gana 20 de ATK mientras siga en el campo, hasta 60.",
+   "**Golpe sísmico**: una vez por turno, en tu turno, puedes pagar 3 de mana para causar a un enemigo daño igual al 100 % de su ATK y a los demás el 50 %. Todos reciben Agotamiento por 2 turnos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Espinarok",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/espinarok.jpg",
+  "raza": "Dinosaurio",
+  "clase": "Cazador",
+  "elemento": "Agua",
+  "atk": 110,
+  "hp": 180,
+  "efectos": [
+   "Al ser invocado, causa daño igual a su ATK al enemigo con menos HP actual. Si lo destruye, robas 1 carta.",
+   "**Mandíbula sumergida**: cuando causa daño a un enemigo con un ataque, le aplica Sangrado por 2 turnos.",
+   "**Bajo la superficie**: al final de tu turno, si destruyó a un enemigo este turno, gana Aura de Sigilo.",
+   "**Cacería sin fin**: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana. Este turno, cada vez que destruya a un enemigo con su ataque puede atacar 1 vez más, sin límite, y causa 50 % más de daño a enemigos con Sangrado."
+  ]
+ },
+ {
+  "nombre": "Krionthar",
+  "tipo": "monstruo",
+  "costo": 9,
+  "img": "../imagenes/monstruos/krionthar.jpg",
+  "raza": "Kaiju",
+  "clase": "Ancestral",
+  "elemento": "Hielo",
+  "atk": 110,
+  "hp": 260,
+  "efectos": [
+   "Al ser invocado, aplica Congelación por 1 turno a todos los enemigos.",
+   "**Púas de cristal**: al final de tu turno, gana Aura Gélida y Aura de Armadura del 20 % hasta el final del turno rival.",
+   "**Pisada glacial**: una vez por turno, cuando causa daño con un ataque a un enemigo con Congelación, los demás enemigos reciben el mismo daño.",
+   "**Era de hielo**: una vez por turno, en tu turno, puedes pagar 4 de mana para causar 80 de daño a todos los enemigos y aplicarles Congelación por 1 turno. Los que ya la tenían reciben 160. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Runakhar",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/runakhar.jpg",
+  "raza": "Gólem",
+  "clase": "Guardián",
+  "elemento": "Tierra",
+  "atk": 40,
+  "hp": 360,
+  "efectos": [
+   "Al ser invocado, gana Aura de Provocación y Aura de Escudo Sagrado hasta el final del turno rival.",
+   "**Piedra antigua**: los Hechizos rivales causan 50 % menos de daño a tus monstruos. No se acumula con otras copias.",
+   "**Sello del faraón**: la primera vez que el rival activa un Hechizo en cada turno, recibe 50 de daño y tú robas 1 carta. No se acumula con otras copias.",
+   "**Puño de las eras**: una vez por turno, en tu turno, puedes pagar 3 de mana para causar a un enemigo daño igual al 40 % del HP actual de Runakhar y aplicarle Silencio por 1 turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Magnethar",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/magnethar.jpg",
+  "raza": "Gólem",
+  "clase": "Berserker",
+  "elemento": "Rayo",
+  "atk": 80,
+  "hp": 190,
+  "efectos": [
+   "Al ser invocado, destruye 1 Reliquia rival a tu elección. Si el rival no tiene, aplica Encadenado por 1 turno a un enemigo al azar.",
+   "**Imán viviente**: gana 20 de ATK por cada Reliquia en el campo rival, hasta 60.",
+   "**Campo magnético**: al final de tu turno, aplica Incitar al enemigo con más ATK y gana Aura de Armadura del 30 % hasta el final del turno rival.",
+   "**Choque de polos**: una vez por turno, en tu turno, puedes pagar 3 de mana para estrellar a dos enemigos entre sí: cada uno recibe daño igual al ATK del otro. Si solo hay uno, recibe 100. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Kolossar",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/kolossar.jpg",
+  "raza": "Autómata",
+  "clase": "Guerrero",
+  "elemento": "Acero",
+  "atk": 110,
+  "hp": 230,
+  "efectos": [
+   "Al ser invocado, causa 80 de daño a los 2 enemigos con más HP actual.",
+   "**Blindaje de placas**: recibe 10 % menos de daño por cada monstruo de Acero en tu campo, incluido él, hasta 30 %.",
+   "**Segundo tajo**: una vez por turno, si su ataque no destruye al enemigo, puede atacarlo 1 vez más.",
+   "**Filo que parte montañas**: una vez por turno, en tu turno, puedes pagar 4 de mana para destruir a un enemigo con menos HP actual que Kolossar. Tus monstruos de Acero ganan Aura de Furia hasta el final del turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Pestalgor",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/pestalgor.jpg",
+  "raza": "No Muerto",
+  "clase": "Berserker",
+  "elemento": "Veneno",
+  "atk": 80,
+  "hp": 220,
+  "efectos": [
+   "Al ser invocado, aplica 2 Venenos a 2 enemigos al azar.",
+   "**Pústulas**: cuando recibe daño de un ataque, aplica 1 Veneno al atacante y a otro enemigo al azar. Máximo 2 veces por turno.",
+   "**Aire infecto**: los enemigos con 3 Venenos o más causan 30 % menos de daño con sus ataques y no pueden recuperar HP. No se acumula con otras copias.",
+   "**Estallido pestilente**: una vez por turno, en tu turno, puedes pagar 3 de mana y 20 % de su HP máximo para causar 60 de daño a todos los enemigos y aplicarles 2 Venenos. No se puede usar si eso lo destruiría. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Skarvyn",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/skarvyn.jpg",
+  "raza": "Dragón",
+  "clase": "Asesino",
+  "elemento": "Rayo",
+  "atk": 100,
+  "hp": 150,
+  "efectos": [
+   "Al ser invocado, sus ataques de este turno ignoran Provocación y el primero es un golpe crítico seguro.",
+   "**Cola eléctrica**: una vez por turno, cuando causa daño a un enemigo con un ataque, aplica Encadenado por 1 turno a otro enemigo al azar. Si no hay otro, al mismo.",
+   "**Olfato de tormenta**: mientras algún enemigo tenga Encadenado, su probabilidad de crítico sube 50 puntos. Cada crítico suyo genera 1 de mana, máximo 2 por turno.",
+   "**Caída del relámpago**: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana. Este turno puede atacar 2 veces más, y cada crítico suyo causa 60 de daño a otro enemigo al azar."
+  ]
+ },
+ {
+  "nombre": "Vorhalt",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/vorhalt.jpg",
+  "raza": "Humano",
+  "clase": "Guerrero",
+  "elemento": "Acero",
+  "atk": 70,
+  "hp": 180,
+  "efectos": [
+   "Al ser invocado, un aliado Humano o de Acero a tu elección gana Aura de Furia hasta el final del turno. Si no tienes otro, la gana él.",
+   "**Guardia real**: tus demás Humanos ganan 10 de ATK. No se acumula con otras copias.",
+   "**Estocada de mando**: una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Quebranto por 2 turnos.",
+   "**Por la corona**: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana para que todos tus monstruos ganen Aura de Furia hasta el final del turno. Vorhalt puede atacar 1 vez más. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Fenrath",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/fenrath.jpg",
+  "raza": "Espectro",
+  "clase": "Segador",
+  "elemento": "Oscuridad",
+  "atk": 80,
+  "hp": 150,
+  "efectos": [
+   "Gana 10 de ATK por cada monstruo en ambos cementerios, hasta 60.",
+   "**Garras espectrales**: sus ataques ignoran Escudo Sagrado, Armadura y Evasión.",
+   "**Rastro de almas**: una vez por turno, cuando destruye a un enemigo con su ataque, recuperas a tu mano un monstruo de costo 4 o menos de tu cementerio.",
+   "**Cacería de almas**: una vez por turno, en tu turno, puedes pagar 3 de mana para que un enemigo a tu elección pierda 20 de HP por cada monstruo en ambos cementerios, hasta 200. Si es destruido, Fenrath gana Aura de Sigilo. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Osgorath",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/osgorath.jpg",
+  "raza": "Demonio",
+  "clase": "Berserker",
+  "elemento": "Fuego",
+  "atk": 120,
+  "hp": 190,
+  "efectos": [
+   "Al ser invocado, aplica Quemadura por 2 turnos a todos los enemigos y el jugador rival recibe 50 de daño.",
+   "**Costillas de magma**: gana 20 de ATK por cada enemigo con Quemadura.",
+   "**Corazón ardiente**: cuando destruye a un enemigo con Quemadura, el jugador rival recibe daño igual al 50 % de su ATK.",
+   "**Fin de los tiempos**: una vez por turno, en tu turno, puedes pagar 4 de mana y 20 % de su HP máximo para causar a todos los enemigos daño igual al 100 % de su ATK y aplicarles Putrefacción por 2 turnos. No se puede usar si eso lo destruiría. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Pyraxes",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/pyraxes.jpg",
+  "raza": "Dragón",
+  "clase": "Ancestral",
+  "elemento": "Fuego",
+  "atk": 100,
+  "hp": 190,
+  "efectos": [
+   "Al ser invocado, causa 80 de daño a un enemigo a tu elección. Si tiene Quemadura, le causa 160.",
+   "**Escamas ardientes**: al final de tu turno, gana Aura de Fuego hasta el final del turno rival.",
+   "**Sol interior**: al inicio de tu turno, gana 20 de ATK mientras siga en el campo, hasta 80.",
+   "**Aliento solar**: una vez por turno, en tu turno, puedes pagar 4 de mana para causar a hasta 3 enemigos a tu elección daño igual al 80 % de su ATK y aplicarles Quemadura por 2 turnos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Brasgorn",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/brasgorn.jpg",
+  "raza": "Dragón",
+  "clase": "Guerrero",
+  "elemento": "Fuego",
+  "atk": 80,
+  "hp": 130,
+  "efectos": [
+   "Al ser invocado, gana Aura de Furia hasta el final del turno.",
+   "**Carrera de lava**: una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Quemadura por 2 turnos.",
+   "**Cuernos de oro**: una vez por turno, cuando destruye a un enemigo con su ataque, generas 2 de mana.",
+   "**Embestida volcánica**: una vez por turno, al inicio de tu fase de batalla, puedes pagar 2 de mana. Su próximo ataque de este turno causa 50 % más de daño e ignora Provocación. Si destruye al enemigo, el daño sobrante lo recibe el jugador rival."
+  ]
+ },
+ {
+  "nombre": "Azgareth",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/azgareth.jpg",
+  "raza": "Demonio",
+  "clase": "Paladín",
+  "elemento": "Oscuridad",
+  "atk": 90,
+  "hp": 220,
+  "efectos": [
+   "Al ser invocado, él y tus demás Demonios ganan Aura de Vampirismo por 2 turnos.",
+   "**Espada profana**: cuando causa daño a un enemigo con un ataque, le aplica Putrefacción por 2 turnos.",
+   "**Voto roto**: no puede recibir Maldiciones y causa 30 % más de daño a enemigos que tengan alguna.",
+   "**Sentencia rúnica**: una vez por turno, en tu turno, puedes pagar 3 de mana para disipar todas las Auras de un enemigo y causarle daño igual al 100 % de su ATK, más 50 por cada Aura disipada. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Thanakar",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/thanakar.jpg",
+  "raza": "No Muerto",
+  "clase": "Guerrero",
+  "elemento": "Oscuridad",
+  "atk": 90,
+  "hp": 200,
+  "efectos": [
+   "Al ser invocado, invoca 1 Esqueleto.",
+   "**Espada devoraalmas**: una vez por turno, cuando destruye a un enemigo con su ataque, invoca 1 Esqueleto.",
+   "**Muralla de ánimas**: recibe 10 % menos de daño por cada otro No Muerto en tu campo, hasta 40 %.",
+   "**Marcha de los condenados**: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana para que tus demás No Muertos ataquen de inmediato a enemigos al azar, sin gastar su ataque del turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Mogrulth",
+  "tipo": "monstruo",
+  "costo": 10,
+  "img": "../imagenes/monstruos/mogrulth.jpg",
+  "raza": "Demonio",
+  "clase": "Segador",
+  "elemento": "Veneno",
+  "atk": 120,
+  "hp": 270,
+  "efectos": [
+   "Al ser invocado, aplica 2 Venenos a todos los enemigos y 1 al jugador rival.",
+   "**Fuego pútrido**: cuando un enemigo con Veneno es destruido, el jugador rival recibe 1 Veneno.",
+   "**Cinturón de cráneos**: cuando un enemigo es destruido, recupera 10 % de su HP máximo y gana 10 de ATK mientras siga en el campo, hasta 50.",
+   "**Reino de la podredumbre**: una vez por turno, en tu turno, puedes pagar 4 de mana para destruir a todos los enemigos con 4 Venenos o más. Los demás reciben 2 Venenos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Yvandor",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/yvandor.jpg",
+  "raza": "Humano",
+  "clase": "Mago",
+  "elemento": "Natura",
+  "atk": 50,
+  "hp": 160,
+  "efectos": [
+   "Al ser invocado, todos tus monstruos ganan Aura de Regeneración por 2 turnos.",
+   "**Voz del bosque**: al ser invocado, agregas de tu mazo a tu mano 1 monstruo de Natura a tu elección de costo 4 o menos.",
+   "**Pacto de raíces**: al inicio de tu turno, generas 1 de mana por cada otro monstruo de Natura en tu campo, hasta 2. No se acumula con otras copias.",
+   "**Canto ancestral**: una vez por turno, en tu turno, puedes pagar 3 de mana para invocar de tu mazo 1 monstruo de Natura a tu elección de costo 6 o menos que no sea Yvandor. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Bjornak",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/bjornak.jpg",
+  "raza": "Humano",
+  "clase": "Berserker",
+  "elemento": "Rayo",
+  "atk": 80,
+  "hp": 120,
+  "efectos": [
+   "Al ser invocado, gana Aura de Furia por 2 turnos y pierde 20 % de su HP máximo.",
+   "**Piel de oso**: mientras tenga 50 % de su HP o menos, gana 30 de ATK.",
+   "**Relámpago rojo**: cuando causa daño a un enemigo con un ataque, otro enemigo al azar recibe 30 de daño, o 60 si Bjornak tiene 50 % de su HP o menos.",
+   "**Trance del trueno**: una vez por turno, al inicio de tu fase de batalla, puede perder 30 % de su HP máximo para atacar 1 vez más este turno y ganar Aura de Vampirismo hasta el final del turno. No se puede usar si eso lo destruiría."
+  ]
+ },
+ {
+  "nombre": "Kazrel",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/kazrel.jpg",
+  "raza": "Humano",
+  "clase": "Asesino",
+  "elemento": "Aire",
+  "atk": 80,
+  "hp": 110,
+  "efectos": [
+   "Al ser invocado, gana Aura de Evasión por 2 turnos.",
+   "**Doble garra**: sus ataques son 2 golpes de 60 % de su ATK. Cada uno puede ser crítico.",
+   "**Contragolpe del viento**: una vez por turno, cuando esquiva un golpe, causa al atacante daño igual al 100 % de su ATK y gana Aura de Furia hasta el final de tu próximo turno.",
+   "**Danza de cuchillas**: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana. En su próximo ataque de este turno da 5 golpes de 60 % de su ATK a enemigos al azar y, al terminar, gana Aura de Sigilo."
+  ]
+ },
+ {
   "nombre": "Magnastorm",
   "tipo": "reliquia",
   "costo": 2,
