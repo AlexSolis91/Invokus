@@ -12,20 +12,42 @@ const PORCENTAJES={2:['Rey Galandur','Calabrixa','Pacto de Sangre y Muerte','Ere
 /* Saca de L una carta al azar según su porcentaje; r va de 0 a 1 */
 function sacaCarta(L,r,nombre=x=>x){let x=r*L.reduce((a,c)=>a+PESO[nombre(c)],0),i=0;while(i<L.length-1&&x>=PESO[nombre(L[i])])x-=PESO[nombre(L[i++])];return L.splice(i,1)[0]}
 const SOLO_MERCADER=['Anubis'],SOLO_EVENTO=['Seth'],PRONTO=[],COFRES={
-'Sekhem-Ra':{deidades:['Ra','Inmortal Osiris'],cartas:[['Runakhar',3],['Pyraxes',3]]},
-'Drogmar':{cartas:[['Coralion',3],['Espinarok',1]]},
-'Kharuk':{cartas:[['Gorvath',5],['Brasgorn',4]]},
-'Haldrak':{cartas:[['Krionthar',1],['Bjornak',4]]},
-'Amethra':{cartas:[['Magnethar',3],['Skarvyn',1]]},
-'Alaric':{cartas:[['Kolossar',1],['Vorhalt',4]]},
-'Mordrel':{cartas:[['Pestalgor',3],['Mogrulth',1]]},
-'Vezmor':{cartas:[['Fenrath',1],['Thanakar',3]]},
-'El Heraldo':{cartas:[['Osgorath',1],['Azgareth',3]]},
-'Eskarron':{cartas:[['Yvandor',1]]},
-'Solmeth':{cartas:[['Kazrel',3]]}},P_DEIDAD=1,RAREZA_JEFE=[70,20,8,2],exclusivaDe=n=>Object.keys(COFRES).find(j=>COFRES[j].deidades?.includes(n)||COFRES[j].cartas.some(x=>x[0]===n));
+'Sekhem-Ra':{deidades:['Ra','Inmortal Osiris'],cartas:[['Runakhar',3],['Pyraxes',3],['Altharion',3]]},
+'Drogmar':{cartas:[['Coralion',3],['Espinarok',1],['Eldoran',4]]},
+'Kharuk':{cartas:[['Terragor',1],['Serkator',3],['Brasgorn',4],['Gorvath',5]]},
+'Haldrak':{cartas:[['Krionthar',1],['Jotunvar',3],['Bjornak',4]]},
+'Amethra':{cartas:[['Skarvyn',1],['Magnethar',3],['Zarkhul',3],['Raigorn',5]]},
+'Alaric':{cartas:[['Kolossar',1],['Leondar',1],['Vorhalt',4],['Grizzak',5]]},
+'Mordrel':{cartas:[['Mogrulth',1],['Pestalgor',3],['Skolgarth',4]]},
+'Vezmor':{cartas:[['Fenrath',1],['Thanakar',3],['Karvoth',3],['Gravemor',4]]},
+'El Heraldo':{cartas:[['Osgorath',1],['Azgareth',3],['Cindralok',3],['Ferrokhar',4]]},
+'Eskarron':{cartas:[['Yvandor',1],['Cervandor',1],['Velisath',3],['Krokthul',4]]},
+'Solmeth':{cartas:[['Zephyrak',1],['Kaelion',3],['Kazrel',3],['Nahirion',4]]}},P_DEIDAD=1,RAREZA_JEFE=[70,20,8,2],/* % de una exclusiva; las Deidades cuentan como 1 */
+suerteDe=n=>{for(const j in COFRES){if(COFRES[j].deidades?.includes(n))return 1;const x=COFRES[j].cartas.find(x=>x[0]===n);if(x)return x[1]}return 0},
+exclusivaDe=n=>Object.keys(COFRES).find(j=>COFRES[j].deidades?.includes(n)||COFRES[j].cartas.some(x=>x[0]===n));
 const sobreDe=n=>SOBRES.find(s=>s.cartas.includes(n)),origen=n=>sobreDe(n)?'Sobre '+sobreDe(n).n:SOLO_MERCADER.includes(n)?'Solo con el Mercader':SOLO_EVENTO.includes(n)?'En un evento especial':PRONTO.includes(n)?'Próximamente':('En el cofre de '+exclusivaDe(n)).replace('de El ','del ');
 /* Para qué sirve cada carta, en una línea */
 const RESUMEN={
+'Cindralok':'Segador de fuego: enciende a los enemigos y remata a los que arden.',
+'Krokthul':'Guerrero reptil: se cura cada turno y no suelta a su presa.',
+'Ferrokhar':'Máquina de guerra: crece con cada golpe y vuelve una vez del cementerio.',
+'Cervandor':'Espíritu del bosque: revive monstruos y salva a los de Natura.',
+'Zarkhul':'Demonio de tormenta: roba mana y lo convierte en daño.',
+'Gravemor':'Muro de huesos: llama los ataques, hiere a quien lo golpea y protege a tus No Muertos.',
+'Jotunvar':'Gigante de hielo: congela y golpea más fuerte a los congelados.',
+'Karvoth':'Segador de rayos: castiga a los enemigos con Maldiciones.',
+'Grizzak':'Capitán goblin barato: roba cartas y genera mana al atacar.',
+'Terragor':'Martillo de la montaña: sacude a todo el campo rival y no se deja controlar.',
+'Leondar':'Rey guerrero: cubre a tus monstruos con Escudo Sagrado y carga junto a un aliado.',
+'Eldoran':'Sabio de la tormenta: cada Hechizo tuyo lanza un rayo y el primero te da una carta.',
+'Kaelion':'Mago del viento: devuelve enemigos a la mano y lanza espadas al azar.',
+'Nahirion':'Espíritu del agua: cura a tus monstruos y limpia sus Maldiciones.',
+'Raigorn':'León eléctrico barato: vive de los golpes críticos.',
+'Altharion':'Halcón de luz: se limpia solo y puede dañar directo al jugador rival.',
+'Zephyrak':'Señor del huracán: devuelve enemigos a la mano y crece con cada uno.',
+'Velisath':'Reina araña: envenena a todo lo que el rival invoca y lo atrapa.',
+'Skolgarth':'Ciempiés acorazado: resiste golpes, se cura y embosca al más envenenado.',
+'Serkator':'Guerrero escorpión: agota, envenena y encadena a su presa.',
 'Coralion':'Guardián marino: llama los ataques y devuelve cada golpe.',
 'Gorvath':'Bruto del cañón: debilita a un enemigo y se enfurece con cada golpe que recibe.',
 'Espinarok':'Cazador del río: ataca al más débil y no se detiene mientras siga destruyendo.',

@@ -61,6 +61,7 @@ function responder(E,q){const p=q.j;
  case 'ciclo':{const c=mejor(l,c=>def(c).costo*10+(l.filter(x=>x.n===c.n).length>1?15:0))[0],bajos=l.filter(c=>esMon(c)&&def(c).costo<=5).length;return c&&(def(c).costo>=7||bajos<2)?[c.id]:[]}
  case 'jugar':return ids(mejor(l,jugable).slice(0,1));
  case 'aliento':return ids(mejor(l,c=>{const d=c.f.mald.Quemadura?160:80,h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
+ case 'funerario':return ids(mejor(l,c=>{const d=Math.min(220,100+40*Object.keys(c.f.mald).length),h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
  case 'sentencia':return ids(mejor(l,c=>{const d=100+50*Object.keys(c.f.auras).length,h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
  case 'polos':{let b=l.slice(0,2),bv=-1;const v=(x,y)=>{const d=atk(E,y),h=hp(E,x);return d>=h?300+valorM(E,x):valorM(E,x)*d/h};for(const x of l)for(const y of l)if(x!==y){const n=v(x,y)+v(y,x);if(n>bv){bv=n;b=[x,y]}}return ids(b)}
  case 'manada':return ids(mejor(l,c=>atk(E,c)).slice(0,q.max));
@@ -72,7 +73,7 @@ function responder(E,q){const p=q.j;
  case 'victima':{const a=E.j[1-p].m.find(c=>c&&!l.includes(c)),d=a?atk(E,a):0;return ids(mejor(l,c=>hp(E,c)<=d?500+valorM(E,c):valorM(E,c)*d/hp(E,c)).slice(0,1))}
  case 'agotar':return ids(mejor(l,c=>atk(E,c)*(c.f.mald.Agotamiento||c.f.auras.Protección?.1:1)).slice(0,1));
  case 'silenciar':{const v=c=>Object.keys(c.f.auras).length*14+(c.f.mald.Silencio?0:c.r*9+def(c).costo*3+(M.provoca(E,c)?12:0));const c=mejor(l,v)[0];return c&&v(c)>=24?[c.id]:[]}
- case 'dano100':case 'dano120':case 'dano140':case 'dano150':case 'dano180':case 'dano200':case 'dano220':case 'meteoro':return ids(mejor(l,c=>{const d=(+q.ia.slice(4)||300)*(1+(c.f.mald.Debilidad?.5:0)+(c.f.mald.Congelación?.2:0)),h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
+ case 'dano80':case 'dano100':case 'dano120':case 'dano140':case 'dano150':case 'dano180':case 'dano200':case 'dano220':case 'meteoro':return ids(mejor(l,c=>{const d=(+q.ia.slice(4)||300)*(1+(c.f.mald.Debilidad?.5:0)+(c.f.mald.Congelación?.2:0)),h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
  case 'aliado':return ids(mejor(l,c=>atk(E,c)*(1+(elem(c)==='Fuego'?.4:0))+Math.min(hp(E,c),200)*.2).slice(0,1));
  case 'herido':return ids(mejor(l,c=>hpMax(E,c)-hp(E,c)).slice(0,1));
  case 'maldito':return ids(mejor(l,c=>Object.keys(c.f.mald).length*100+valorM(E,c)).slice(0,1));
@@ -97,7 +98,7 @@ function trasBatalla(E,p){if(E.fase!=='principal1'||E.num<3)return evaluar(E,p);
  E.fase='principal2';return evaluar(E,p)}
 /* Estimación sin copiar el duelo, para la batalla simulada */
 function rapido(E,x){const A=M.buscar(E,x.id);if(x.a==='J')return 50+atk(E,A);if(x.a==='azar')return 40;if(x.a==='todos')return 45+atk(E,A)*.6;if(x.a==='tempestad')return mons(E,1-A.f.de).length>1?58+atk(E,A)*.5:5;
- const T=M.buscar(E,x.a),d=atk(E,A)*M.factor(E,A,T,false),h=hp(E,T)+(T.f.auras.Armadura?T.f.auras.Armadura.n:0),vt=valorM(E,T);if(T.f.auras.Escudo)return 6;
+ const T=M.buscar(E,x.a),d=Math.max(0,atk(E,A)*M.factor(E,A,T,false)-M.merma(T)),h=hp(E,T)+(T.f.auras.Armadura?T.f.auras.Armadura.n:0),vt=valorM(E,T);if(T.f.auras.Escudo)return 6;
  return (d>=h?60+vt:vt*.5*d/h+1)-(d>h*2?6:0)-(T.f.auras.Contraataque&&d<h?atk(E,T)*.4:0)}
 function decidir(E,q,{muestras=3,fuerza=1}={}){const p=E.turno,ops=q.ops,sem=(E.sem^0x5bd1e995)|0;
  if(ops.length===1)return ops[0];
