@@ -392,3 +392,26 @@ b.bien,th.bien{color:#7df5a8}b.mal,th.mal{color:#ff9a9a}
 .vista>ul{padding:7px 9px;gap:4px}.vista>ul li.rel-el{font-size:12.5px}.vista>ul li.rel-el div{flex-wrap:nowrap;gap:4px;white-space:nowrap}.vista>ul li.rel-el div>b{flex-basis:auto}.vista>ul li.rel-el .elemento>span{display:none}.vista>ul li.rel-el svg{width:20px;height:20px}
 #guiaD{left:50%;right:auto;bottom:auto;top:calc(48px*var(--bz) - var(--bt));width:640px;translate:-50% 0;padding:10px 16px;grid-template-columns:1fr;text-align:center;animation-name:llega-a}#guiaD img{display:none}#guiaD p{font-size:27px;line-height:1.15}}
 @keyframes llega-a{from{opacity:0;transform:translateY(-20px)}}
+/* Siete estrellas de Pladyades */
+.conste{position:absolute;z-index:1;pointer-events:none;width:0;height:0}.conste svg{position:absolute;left:-90px;top:-60px;width:180px;height:120px;overflow:visible}.conste::before{content:'';position:absolute;left:-125px;top:-78px;width:250px;height:156px;background:radial-gradient(closest-side,#071033f2 35%,#0a1747b8 65%,#0a174700);animation:apareceCielo .3s}@keyframes apareceCielo{from{opacity:0;transform:scale(.5)}}.conste path{fill:none;stroke:#e3eeff;stroke-width:2;stroke-dasharray:1;filter:drop-shadow(0 0 4px #6fa8ff)}
+.astro{position:absolute;z-index:13;pointer-events:none;width:0;height:0}.astro svg{position:absolute;left:-13px;top:-13px;width:26px;height:26px;overflow:visible;fill:#fffbe6;filter:drop-shadow(0 0 5px #ffe08a) drop-shadow(0 0 11px #5b9bff)}
+.cola{position:absolute;z-index:12;pointer-events:none;height:7px;margin-top:-3.5px;transform-origin:0 50%;border-radius:9px;background:linear-gradient(90deg,#5b9bff00,#7fb2ff 45%,#fff6d0);box-shadow:0 0 12px 2px #5b9bffaa}
+/* Yunque encadenado del Rey Galandur */
+.bloque,.grietas-lava{position:absolute;pointer-events:none;width:0;height:0}.bloque{z-index:14}.grietas-lava{z-index:1}
+.bloque svg{position:absolute;left:-60px;top:-330px;width:120px;height:390px;overflow:visible;filter:drop-shadow(0 10px 12px #000b)}.runa{filter:drop-shadow(0 0 7px #ff6a00)}
+.grietas-lava svg{position:absolute;left:-320px;top:-140px;width:640px;height:280px;overflow:visible}.grietas-lava path{fill:none;stroke:#ffc25a;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;filter:drop-shadow(0 0 4px #ff4a00) drop-shadow(0 0 10px #ff4a00)}
+/* Gran función de Doryan */
+.luna-t,.hilos-t{position:absolute;pointer-events:none;width:0;height:0}.luna-t{z-index:13}.hilos-t{z-index:14}
+.luna-t::before{content:'';position:absolute;left:-170px;top:-105px;width:340px;height:210px;background:radial-gradient(closest-side,#050818e6 30%,#0a1030a6 65%,#0a103000)}
+.luna-t i{position:absolute;left:-38px;top:-38px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 66% 30%,#b9c8e6 0 8%,#0000 9%),radial-gradient(circle at 32% 56%,#c3d0ea 0 12%,#0000 13%),radial-gradient(circle at 62% 70%,#bccbe8 0 7%,#0000 8%),radial-gradient(circle at 40% 35%,#fff,#dfe8fb 60%,#a9bce0);box-shadow:0 0 22px #dbe6ff,0 0 60px #7f9cff}
+.hilos-t svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}.hilos-t path{fill:none;stroke:#f2f6ff;stroke-width:1.7;stroke-dasharray:1;filter:drop-shadow(0 0 3px #9db8ff)}
+/* Meltus: bruma y Última cabalgata */
+.bruma{position:absolute;pointer-events:none;z-index:12;background:radial-gradient(closest-side,#5fe07a99,#2f9a4a66 45%,#0d3a1a00)}
+.jinete{position:absolute;pointer-events:none;z-index:14;width:0;height:0}.jinete img{position:absolute;left:-125px;top:-150px;width:250px;height:333px;object-fit:cover;clip-path:none;-webkit-mask-image:radial-gradient(ellipse 50% 44% at 50% 40%,#000 52%,#0000 100%);mask-image:radial-gradient(ellipse 50% 44% at 50% 40%,#000 52%,#0000 100%);filter:brightness(1.55) saturate(1.3) drop-shadow(0 0 14px #58ff7a)}
+/* Kaprion: espíritus y cuernos */
+.astado,.cuernos{position:absolute;pointer-events:none;width:0;height:0}.astado{z-index:14}.astado svg{position:absolute;left:-34px;top:-30px;width:68px;height:60px;overflow:visible;filter:drop-shadow(0 0 5px #8dff5a) drop-shadow(0 0 13px #3fae3a)}
+.cuernos{z-index:12}.cuernos svg{transform-origin:50% 90%;position:absolute;left:-200px;top:-170px;width:400px;height:190px;overflow:visible;filter:drop-shadow(0 0 7px #7dff5a) drop-shadow(0 0 20px #3fae3a)}.cuernos .cuerpo{fill:url(#gcuerno);stroke:#d4ff9a;stroke-width:1.8;stroke-linejoin:round}.cuernos .anillo{fill:none;stroke:#eaffc0b0;stroke-width:1.5}
+/* Dark Castus: libros, páginas y el brillo de quienes reciben su poder */
+.libro,.pagina{position:absolute;pointer-events:none;z-index:13}.libro{width:0;height:0}.libro svg{position:absolute;left:-95px;top:-70px;width:190px;height:130px;overflow:visible;filter:drop-shadow(0 0 7px #4fb4ff) drop-shadow(0 0 24px #1f7fff)}.libro .hojas path{transform-origin:0 0}
+.pagina{width:26px;height:34px;margin:-17px 0 0 -13px;background:linear-gradient(135deg,#fff,#b9dcff);border-radius:2px;box-shadow:0 0 10px #4fb4ff}
+.pieza.de-castus:not(.ligada) .zona{box-shadow:0 0 0 3px #7fd0ff,0 0 20px 8px #2f8dff;border-radius:6px}

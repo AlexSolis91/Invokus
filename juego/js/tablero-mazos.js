@@ -3,7 +3,7 @@
 const MAZO=(()=>{
 const MIN=20,MAX=30,TOPE=10,C=n=>CARTAS.find(c=>c.nombre===n),esc=t=>String(t).replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`);
 const TIPOS=[['monstruo','Monstruos'],['reliquia','Reliquias'],['hechizo','Hechizos']],costo=c=>Number.isFinite(+c.costo)?+c.costo:99,orden=(a,b)=>TIPOS.findIndex(t=>t[0]===a.tipo)-TIPOS.findIndex(t=>t[0]===b.tipo)||costo(a)-costo(b)||a.nombre.localeCompare(b.nombre);
-const INICIAL={id:'inicial',n:'Primer Pacto',cartas:Object.fromEntries(Mazos.MAZOS.find(m=>m.id==='inicial').cartas)};
+const INICIAL={id:'inicial',n:'Primer Pacto',get cartas(){return Object.fromEntries(Mazos.primero(G.inicial).cartas)}};
 const tengo=n=>(G.cartas[n]||[]).length,total=m=>Object.values(m.cartas).reduce((a,b)=>a+b,0),listo=m=>total(m)>=MIN&&total(m)<=MAX&&Object.entries(m.cartas).every(([n,k])=>k<=tengo(n));
 const todos=()=>[INICIAL,...G.mazos],activo=()=>{const m=todos().find(m=>m.id===G.mazo);return m&&listo(m)?m:INICIAL};
 /* Para el duelo: una entrada por copia con su rareza exacta */

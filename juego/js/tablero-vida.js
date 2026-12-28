@@ -6,7 +6,8 @@ const CIELO={ // fauna y clima de cada mapa
  reino:{nubes:1,bandada:2,ave:16,mariposa:14,hoja:10,pez:2},bosque:{nubes:1,bandada:3,ave:18,mariposa:24,hoja:28,pez:3},nieve:{nubes:.7,aguila:4,bandada:2,ave:9},
  canon:{nubes:.6,buitre:7,aguila:2,ave:6,arena:34,pez:1},oasis:{nubes:.6,bandada:2,ave:12,buitre:3,mariposa:6,arena:16,pez:2},pantano:{bruma:[.55,.68,.6,.34],noche:1,cuervo:8,luciernaga:70,libelula:8,pez:3},
  inframundo:{lava:1,noche:1,bruma:[.5,.36,.75,.4],zona:[2150,1230,900],brasa:90},cavernas:{noche:1,luciernaga:34,azul:1,pez:2},piramide:{noche:1,escarabajo:12,polvo:46},
- archipielago:{nubes:.8,gaviota:30,bandada:1,delfin:4,pez:2},fantasma:{noche:1,bruma:[.5,.68,.7,.3],cuervo:6,alma:9,pez:2}};
+ archipielago:{nubes:.8,gaviota:30,bandada:1,delfin:4,pez:2},fantasma:{noche:1,bruma:[.5,.68,.7,.3],cuervo:6,alma:9,pez:2},
+ ruinas:{nubes:.8,bandada:2,ave:12,aguila:2,mariposa:20,libelula:6,hoja:12,pez:2},nucleo:{noche:1,bruma:[.34,.24,.62,.3],alma:7,luciernaga:36,azul:1}};
 const M=50,al=(a,b)=>a+Math.random()*(b-a);let k='',gl,U={},tex=[],cv,fx,cx,ob,ox,agua=[],bichos=[],listo=false,ult=0,cal=1,lento=0,datos=null,orden=0,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const FR=`precision highp float;varying vec2 v;uniform sampler2D uI,uK;uniform vec2 uO,uE,uM;uniform float uT,uLava,uNoche,uNubes;uniform vec4 uB;uniform vec3 uZ;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}

@@ -11,7 +11,7 @@ const CARTAS=[
   "atk": 60,
   "hp": 140,
   "efectos": [
-   "Al ser invocado, genera 1 de mana y tiene 50 % de probabilidad de aplicar Encadenado a un enemigo aleatorio.",
+   "Al ser invocado, tiene 25 % de probabilidad de aplicar Encadenado a cada enemigo. Genera 1 de mana por cada Encadenado que aplique.",
    "Gana 10 % de ATK por cada monstruo en el campo enemigo.",
    "Los enemigos con Maldiciones de Control reciben 50 % más de daño de Kogarashi.",
    "La primera vez que el rival invoca un monstruo en cada turno, 50 % de probabilidad de aplicar Encadenado a un enemigo aleatorio. No se acumula con otras copias."
@@ -1069,6 +1069,278 @@ const CARTAS=[
    "**Discordia**: cuando un enemigo causa daño a uno de sus aliados con un ataque, el jugador rival recibe ese mismo daño. La primera vez de cada turno, además robas 1 carta.",
    "**Usurpador**: una vez por turno, cuando Seth destruye un enemigo con un ataque, lo revives en tu campo con 50 % de su HP.",
    "**Trono del caos**: una vez por turno, en tu turno, puedes pagar 4 de mana para destruir un enemigo a tu elección y aplicar Posesión a todos los demás. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Pladyades",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/pladyades.jpg",
+  "raza": "Humano",
+  "clase": "Paladín",
+  "elemento": "Luz",
+  "atk": 90,
+  "hp": 210,
+  "efectos": [
+   "Recupera HP igual al 50 % del daño que cause a sus enemigos. Si tiene 100 % de su HP al terminar su ataque, generas 2 de mana.",
+   "**Guardia estelar**: mientras tenga 100 % de su HP, recibe 30 % menos de daño.",
+   "**Luz desbordante**: los HP que recupere de más pasan a tu otro monstruo con menos HP. Si ninguno está herido, los recuperas tú.",
+   "**Siete estrellas**: una vez por turno, al inicio de tu fase de batalla, si tiene 100 % de su HP, puedes pagar 3 de mana para lanzar 7 estrellas contra enemigos al azar. Cada una causa daño igual al 20 % de su ATK. Si el rival no tiene monstruos, caen sobre él. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Rey Galandur",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/rey-galandur.jpg",
+  "raza": "Enano",
+  "clase": "Guardián",
+  "elemento": "Fuego",
+  "atk": 50,
+  "hp": 250,
+  "efectos": [
+   "Si el rival controla más monstruos que tú, duplica su HP y gana Aura de Furia permanente mientras siga en el campo.",
+   "**Muro del rey**: al ser invocado y al final de tu turno, gana Aura de Provocación hasta el final del turno rival.",
+   "**Puños de lava**: una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Quemadura por 2 turnos y los demás enemigos reciben el 50 % de ese daño. Además, recibe 10 % menos de daño por cada Reliquia que tenga equipada, hasta 30 %.",
+   "**Yunque encadenado**: una vez por turno, en tu turno, puedes pagar 3 de mana para causar a todos los enemigos daño igual al 20 % de su HP máximo y aplicar Encadenado por 1 turno al que tenga más ATK. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Doryan",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/doryan.jpg",
+  "raza": "Humano",
+  "clase": "Asesino",
+  "elemento": "Oscuridad",
+  "atk": 80,
+  "hp": 180,
+  "efectos": [
+   "Cuando ataca a un monstruo, le aplica Posesión por 1 turno y Doryan gana Aura de Sigilo.",
+   "**Hilos cortantes**: una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Sangrado por 2 turnos. Causa 20 % más de daño a enemigos con Posesión.",
+   "**Teatro de sombras**: cuando un enemigo con Posesión ataca a uno de sus aliados, causa 50 % más de daño. La primera vez de cada turno, además robas 1 carta.",
+   "**Gran función**: una vez por turno, en tu turno, puedes pagar 3 de mana y elegir un enemigo como marioneta y otro como víctima. La víctima recibe daño igual al ATK de la marioneta, y la marioneta queda con Posesión por 1 turno. Si solo hay un enemigo, se golpea a sí mismo. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Meltus",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/meltus.jpg",
+  "raza": "No Muerto",
+  "clase": "Segador",
+  "elemento": "Veneno",
+  "atk": 90,
+  "hp": 170,
+  "efectos": [
+   "Cuando es destruido y enviado al cementerio, invocas hasta 2 monstruos de tu cementerio que no sean Meltus, con la mitad de su ATK. Ganan Aura de Vitalidad del 30 % por 2 turnos.",
+   "**Llamado del jinete**: al ser invocado, envías a tu cementerio 1 monstruo a tu elección de tu mazo.",
+   "**Hueste caída**: gana 10 de ATK por cada monstruo en tu cementerio, hasta 80. Cuando destruye a un enemigo con su ataque, recuperas 50 HP.",
+   "**Última cabalgata**: una vez por duelo, en tu turno, puedes pagar 3 de mana para destruir a Meltus. Todos los enemigos reciben daño igual a su ATK, y al inicio de tu próximo turno Meltus revive con 100 % de su HP."
+  ]
+ },
+ {
+  "nombre": "Kaprion",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/kaprion.jpg",
+  "raza": "Bestia",
+  "clase": "Ancestral",
+  "elemento": "Natura",
+  "atk": 80,
+  "hp": 200,
+  "efectos": [
+   "Al ser invocado, todos tus monstruos ganan Aura de Regeneración por 2 turnos. Cuando un monstruo de tu campo recupera HP, un enemigo al azar recibe ese mismo daño. No se acumula con otras copias.",
+   "**Aliento del bosque**: al inicio de tu turno, tu monstruo con menor porcentaje de HP recupera 20 % de su HP máximo.",
+   "**Savia salvaje**: tus monstruos recuperan 50 % más de HP con cualquier curación. No se acumula con otras copias.",
+   "**Espíritus de la manada**: una vez por turno, en tu turno, puedes pagar 3 de mana para que todos tus monstruos recuperen 30 % de su HP máximo y limpies 1 Maldición de cada uno. Los que queden con todo su HP ganan Aura de Furia hasta el final del turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Dark Castus",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/dark-castus.jpg",
+  "raza": "Espectro",
+  "clase": "Mago",
+  "elemento": "Oscuridad",
+  "atk": 70,
+  "hp": 160,
+  "efectos": [
+   "Al ser invocado, gana Aura de Furia y Aura de Evasión por 2 turnos. Tus demás monstruos de Oscuridad y Magos ganan ATK igual al 50 % del ATK de Dark Castus. No se acumula con otras copias.",
+   "**Grimorio abierto**: al ser invocado, agregas de tu mazo a tu mano 1 Hechizo a tu elección de costo 3 o menos.",
+   "**Páginas vivientes**: cada vez que lanzas un Hechizo, gana 10 de ATK mientras siga en el campo, hasta 50.",
+   "**Doble conjuro**: una vez por turno, cuando lanzas un Hechizo de costo 3 o menos, puedes pagar 2 de mana para que su efecto ocurra otra vez. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Faelkor",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/faelkor.jpg",
+  "raza": "Elfo",
+  "clase": "Cazador",
+  "elemento": "Natura",
+  "atk": 70,
+  "hp": 110,
+  "efectos": [
+   "Cuando golpea a un enemigo con un ataque, le aplica Debilidad por 2 turnos.",
+   "**Emboscada**: al ser invocado, dispara a un enemigo a tu elección: le causa daño igual al 100 % de su ATK y le aplica Debilidad por 2 turnos.",
+   "**Presa fácil**: una vez por turno, en tu turno, cuando un enemigo con Debilidad es destruido, generas 2 de mana y Faelkor puede atacar 1 vez más.",
+   "**Lluvia de flechas de roble**: una vez por turno, en tu turno, puedes pagar 3 de mana para disparar a todos los enemigos: cada uno recibe daño igual al 100 % de su ATK y Debilidad por 2 turnos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Voltusk",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/voltusk.jpg",
+  "raza": "Bestia",
+  "clase": "Guardián",
+  "elemento": "Rayo",
+  "atk": 50,
+  "hp": 260,
+  "efectos": [
+   "Cada vez que recibe un ataque, generas 1 de mana.",
+   "**Rugido desafiante**: al ser invocado, gana Aura de Provocación hasta el final del turno rival.",
+   "**Púas eléctricas**: cuando recibe un ataque, causa 50 de daño al atacante. Máximo 2 veces por turno.",
+   "**Tormenta salvaje**: una vez por turno, en tu turno, puedes pagar 4 de mana para causar 80 de daño a todos los enemigos y aplicar Encadenado por 1 turno al que tenga más ATK. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Aquilor",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/aquilor.jpg",
+  "raza": "Ave",
+  "clase": "Guerrero",
+  "elemento": "Aire",
+  "atk": 60,
+  "hp": 150,
+  "efectos": [
+   "**Vista de águila**: al ser invocado, mira las 3 primeras cartas de tu mazo, agrega 1 a tu mano y baraja las demás en tu mazo.",
+   "**Viento a favor**: tus demás monstruos ganan 20 de ATK mientras Aquilor siga en el campo. No se acumula con otras copias.",
+   "**Garras del cielo**: una vez por turno, cuando destruye a un enemigo con su ataque, robas 1 carta y puede atacar 1 vez más este turno.",
+   "**Mirada infinita**: una vez por turno, en tu turno, puedes pagar 2 de mana para agregar de tu mazo a tu mano 1 monstruo a tu elección. En este turno cuesta 2 de mana menos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Marekai",
+  "tipo": "monstruo",
+  "costo": 1,
+  "img": "../imagenes/monstruos/marekai.jpg",
+  "raza": "Tritón",
+  "clase": "Guerrero",
+  "elemento": "Agua",
+  "atk": 40,
+  "hp": 100,
+  "efectos": [
+   "Cuando es destruido y enviado al cementerio, robas 1 carta.",
+   "**Puño de marea**: una vez por turno, cuando causa daño a un enemigo con un ataque, le aplica Agotamiento por 2 turnos.",
+   "**Cuerpo de agua**: una vez por turno, en tu turno, si está en tu cementerio, puedes pagar 2 de mana para invocarlo. Entra con Aura de Furia hasta el final del turno.",
+   "**Golpe del maremoto**: una vez por turno, en tu turno, puedes pagar 3 de mana para devolver a la mano de su dueño a un enemigo de costo 6 o menos. Los demás enemigos reciben 60 de daño. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Carnathor",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/carnathor.jpg",
+  "raza": "Dinosaurio",
+  "clase": "Berserker",
+  "elemento": "Oscuridad",
+  "atk": 90,
+  "hp": 180,
+  "efectos": [
+   "Cuando causa daño a un enemigo con un ataque, le aplica Sangrado por 2 turnos. Causa 20 % más de daño a enemigos con Sangrado.",
+   "**Festín**: cuando daña con un ataque a un enemigo que ya tenía Sangrado, recupera HP igual al 50 % de ese daño.",
+   "**Olor a sangre**: al inicio de tu fase de batalla, si algún enemigo tiene Sangrado, puede atacar 1 vez más este turno.",
+   "**Rugido carnicero**: una vez por turno, en tu turno, puedes pagar 3 de mana. Los enemigos con Sangrado reciben daño igual al 20 % de su HP máximo, hasta 150. Luego aplica Sangrado por 2 turnos a todos los enemigos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Vesperak",
+  "tipo": "monstruo",
+  "costo": 2,
+  "img": "../imagenes/monstruos/vesperak.jpg",
+  "raza": "Vampiro",
+  "clase": "Asesino",
+  "elemento": "Oscuridad",
+  "atk": 60,
+  "hp": 100,
+  "efectos": [
+   "Cuando causa daño con un ataque, recuperas tus HP de jugador igual al 50 % de ese daño.",
+   "**Chillido de la cueva**: al ser invocado, aplica Confusión por 1 turno a un enemigo al azar.",
+   "**Olfato nocturno**: causa 50 % más de daño a enemigos con Sangrado, y sus ataques ignoran Provocación.",
+   "**Enjambre**: una vez por turno, en tu turno, puedes pagar 3 de mana para causar 50 de daño a todos los enemigos. Recuperas tus HP de jugador igual al daño total causado, hasta 150. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Bastior",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/bastior.jpg",
+  "raza": "Humano",
+  "clase": "Paladín",
+  "elemento": "Luz",
+  "atk": 60,
+  "hp": 200,
+  "efectos": [
+   "Al ser invocado, otro monstruo de tu campo a tu elección gana Aura de Escudo Sagrado. Si no tienes otro, la gana él.",
+   "**Mangual gemelo**: cuando causa daño a un enemigo con un ataque, otro enemigo al azar recibe el 50 % de ese daño.",
+   "**Muro de fe**: al final de tu turno, gana Aura de Provocación y Aura de Escudo Sagrado hasta el final del turno rival.",
+   "**Tierra consagrada**: una vez por turno, en tu turno, puedes pagar 3 de mana para que todos tus monstruos ganen Aura de Escudo Sagrado y pierdan 1 Maldición cada uno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Aurokron",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/aurokron.jpg",
+  "raza": "Dragón",
+  "clase": "Berserker",
+  "elemento": "Oscuridad",
+  "atk": 80,
+  "hp": 150,
+  "efectos": [
+   "**Aliento fundido**: una vez por turno, cuando causa daño a un enemigo con un ataque, los demás enemigos reciben 30 de daño.",
+   "**Escamas de oro**: al final de tu turno, gana Aura de Armadura del 25 % hasta el final del turno rival.",
+   "**Tesoro del dragón**: gana 20 de ATK por cada Reliquia en tu campo, hasta 60. Sus ataques ignoran Escudo Sagrado y Armadura.",
+   "**Lluvia de metal**: una vez por turno, en tu turno, puedes pagar 4 de mana para causar 100 de daño a todos los enemigos y aplicarles Quebranto por 2 turnos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Robotus",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/robotus.jpg",
+  "raza": "Autómata",
+  "clase": "Guerrero",
+  "elemento": "Acero",
+  "atk": 60,
+  "hp": 140,
+  "efectos": [
+   "Al ser invocado, agregas de tu mazo a tu mano 1 Reliquia a tu elección.",
+   "**Núcleo de energía**: gana 30 de ATK y 40 de HP máximo por cada Reliquia que tenga equipada.",
+   "**Piezas de repuesto**: una vez por turno, si fuera a ser destruido, puedes destruir una de tus Reliquias en el campo en su lugar. Queda con 50 % de su HP máximo.",
+   "**Andanada de cañones**: una vez por turno, en tu turno, puedes pagar 3 de mana para lanzar 5 cañonazos de 40 de daño, cada uno a un enemigo al azar. Si ya no quedan enemigos, los que falten golpean al jugador rival. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Ofidrax",
+  "tipo": "monstruo",
+  "costo": 2,
+  "img": "../imagenes/monstruos/ofidrax.jpg",
+  "raza": "Reptil",
+  "clase": "Guerrero",
+  "elemento": "Veneno",
+  "atk": 60,
+  "hp": 120,
+  "efectos": [
+   "Al ser invocado, aplica 1 Veneno a todos los enemigos.",
+   "**Muda de piel**: una vez por turno, cuando recibe daño de un ataque, recupera 30 HP y aplica 1 Veneno al atacante.",
+   "**Toxina paralizante**: los monstruos enemigos pierden 10 de ATK por cada Veneno que tengan. No se acumula con otras copias.",
+   "**Nube tóxica**: una vez por turno, en tu turno, puedes pagar 3 de mana para aplicar 2 Venenos a todos los enemigos y 1 al jugador rival. No se acumula con otras copias."
   ]
  },
  {

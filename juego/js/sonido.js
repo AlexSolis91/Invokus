@@ -49,6 +49,15 @@ const EFECTOS={
  golpe:(S,t)=>{tono(S,S.e,t,[190,48],.28,.85);soplo(S,S.e,t,[2100,240],.2,.6,{tipo:'lowpass'})},
  critico:(S,t)=>{tono(S,S.e,t,[240,30],.7,1);soplo(S,S.e,t,[5200,160],.55,.85,{tipo:'lowpass'});tono(S,S.e,t+.02,[1500,500],.45,.18,{tipo:'sawtooth',filtro:3000});tono(S,S.e,t+.04,587,.9,.14,{tipo:'triangle'})},
  romper:(S,t)=>{soplo(S,S.e,t,[4200,900],.32,.55,{q:.9});for(let i=0;i<7;i++)tono(S,S.e,t+.03+i*.035+semilla()*.02,1500+semilla()*2600,.13,.09,{tipo:'triangle'});tono(S,S.e,t,[130,40],.4,.6)},
+ grimorio:(S,t)=>{tono(S,S.e,t,[70,140],1,.3,{tipo:'sine'});for(let i=0;i<7;i++)soplo(S,S.e,t+.12+i*.07,[1800+i*250,5200],.09,.15,{q:1.2});[392,466,587,784].forEach((f,i)=>tono(S,S.e,t+.3+i*.1,f,.75,.08,{tipo:'triangle'}))}, // páginas que corren y un acorde oscuro
+ espiritu:(S,t)=>{tono(S,S.e,t,[330,880],.3,.09,{tipo:'triangle'});soplo(S,S.e,t,[600,2600],.28,.16,{q:2});tono(S,S.e,t+.26,[240,70],.16,.35)},
+ manada:(S,t)=>{tono(S,S.e,t,[110,165],.9,.3,{tipo:'sawtooth'});tono(S,S.e,t+.05,[165,247],.95,.14,{tipo:'sawtooth'});[523,659,784,1047].forEach((f,i)=>tono(S,S.e,t+.35+i*.09,f,.8,.08,{tipo:'triangle'}));soplo(S,S.e,t+.2,[300,3000],.9,.2,{q:1.4})}, // cuerno de caza y brisa del bosque
+ galope:(S,t)=>{for(let i=0;i<4;i++)[0,.07,.14].forEach((d,k)=>{const x=t+i*.27+d;tono(S,S.e,x,[150-k*18,46],.12,.6);soplo(S,S.e,x,[900,200],.07,.28,{tipo:'lowpass'})});tono(S,S.e,t+.08,[700,1180],.22,.07,{tipo:'sawtooth'});tono(S,S.e,t+.3,[1180,520],.45,.07,{tipo:'sawtooth'});soplo(S,S.e,t,[260,900],1.2,.16,{q:1.5})}, // cascos, relincho y viento
+ hueste:(S,t)=>{tono(S,S.e,t,[70,38],.9,.7);[196,233,294].forEach((f,i)=>tono(S,S.e,t+.08*i,[f,f*.94],.9,.09,{tipo:'sawtooth'}));soplo(S,S.e,t,[180,700],.9,.32,{tipo:'lowpass'})}, // tierra que se abre y voces de los caídos
+ titeres:(S,t)=>{[880,1319,1109,1760,1480,2093].forEach((f,i)=>{tono(S,S.e,t+i*.11,f,.7,.1,{tipo:'triangle'});tono(S,S.e,t+i*.11,f*3,.18,.025)});soplo(S,S.e,t+.1,[500,3600],.6,.1,{q:5});tono(S,S.e,t+.72,[420,980],.22,.08,{tipo:'sawtooth'})}, // caja de música e hilos que se tensan
+ yunque:(S,t)=>{for(let i=0;i<5;i++)tono(S,S.e,t+i*.05,1500+(i*733)%900,.05,.06,{tipo:'square'});soplo(S,S.e,t,[300,1500],.3,.16);const g=t+.34;tono(S,S.e,g,[130,30],.7,1);tono(S,S.e,g,[230,70],.3,.5);[523,1187,1871,2793].forEach((f,i)=>tono(S,S.e,g,f,1.1-i*.2,.1,{tipo:'triangle'}));soplo(S,S.e,g,[1800,120],.8,.55,{tipo:'lowpass'})}, // el bloque de Galandur cae: cadenas, golpe de metal y roca
+ estrellas:(S,t)=>{[1047,1319,1568,1760,2093,2349,2637].forEach((f,i)=>tono(S,S.e,t+i*.055,f,.9,.075,{tipo:'triangle'}));soplo(S,S.e,t,[900,5200],.6,.14,{q:2,at:.35})}, // constelación de Pladyades
+ estrella:(S,t)=>{tono(S,S.e,t,[2600,1200],.24,.13,{tipo:'triangle'});soplo(S,S.e,t,[5200,1600],.24,.2,{q:1.6});tono(S,S.e,t+.23,[320,70],.2,.42);[1568,2637].forEach(f=>tono(S,S.e,t+.23,f,.4,.07))},
  escudo:(S,t)=>{[784,1175,1568].forEach(f=>tono(S,S.e,t,f,.7,.14));soplo(S,S.e,t,[3000,1500],.12,.3,{q:4})},
  mejora:(S,t)=>{[523,659,784,1047].forEach((f,i)=>tono(S,S.e,t+i*.07,f,.5,.12))},
  mana:(S,t)=>{tono(S,S.e,t,[520,1040],.22,.14);tono(S,S.e,t+.07,[780,1560],.2,.08)},

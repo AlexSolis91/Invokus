@@ -1,8 +1,8 @@
 /* Mazos de prueba: [carta, copias, rareza de la primera copia al mezclar (opcional)] */
 (function(raiz){
 const MAZOS=[
- /* El que recibe cada jugador al crear su cuenta: siempre Común */
- {id:'inicial',nombre:'Primer Pacto',lema:'El mazo inicial: resiste, congela al caer y despierta a Magmarius.',rareza:0,cartas:[['Magmarius',3],['Castor el Nórdico',3],['Selendur',3],['Hrimgar',3],['Musgarok',3],['Valkirius',1],['Egidion',1],['Zodiarys',1],['Oráculo del Destino',1],['Mega Descarga',1]]},
+ /* El que recibe cada jugador al crear su cuenta: siempre Común y una copia de cada carta. La primera es la insignia de su personaje: ver primero() */
+ {id:'inicial',nombre:'Primer Pacto',lema:'El mazo inicial: monstruos de todos los elementos y la carta insignia de tu personaje.',rareza:0,cartas:[['Pladyades',1],['Magmarius',1],['Carnathor',1],['Aurokron',1],['Bastior',1],['Voltusk',1],['Aquilor',1],['Castor el Nórdico',1],['Faelkor',1],['Robotus',1],['Hrimgar',1],['Ofidrax',1],['Vesperak',1],['Marekai',1],['Musgarok',1],['Valkirius',1],['Egidion',1],['Zodiarys',1],['Oráculo del Destino',1],['Mega Descarga',1]]},
  {id:'dragones',nombre:'Furia de Dragones',lema:'Resiste con Volcanus, congela con Drakocias y remata.',cartas:[['Volcanus',3],['Kobaltion',2],['Drakocias',2],['Kogarashi',3],['Radagorn',1],['Yagumaki el Castigo',1],['Magnastorm',2],['Frostward',1],['Fuerza Nebular',2],['Espíritu Yamikai',2],['Megatormenta',1],['Morvenox',2,3],['Fulgoroth',2,3]]},
  {id:'marea',nombre:'Marea Abisal',lema:'Llena los cementerios de Agua y devuelve cartas rivales.',cartas:[['Oceanus',3],['Gamasil',3],['Nagunko',2],['Kobaltion',2],['Nautilus',3],['Erenmus',1],['Necromantis',3],['Cáliz de la Vida',1],['Squegox',2],['Megatormenta',2],['Celotus',3],['Tsunagor',2,3]]},
  {id:'huesos',nombre:'Legión de Huesos',lema:'Karonte levanta un ejército mientras Arcana busca críticos.',cartas:[['Karonte',3],['Arcana',3],['Yagumaki el Castigo',3],['Nagunko',2],['Mekatronidas',2],['Necromantis',3],['Fuerza Nebular',2],['Squegox',2],['Mortagar',2,3],['Pacto de Sangre y Muerte',2,3]]},
@@ -19,6 +19,10 @@ const MAZOS=[
 ];
 /* rareza: 0 a 3 para todas las copias, o 'mezcla': la primera copia es la mejor */
 function lista(m,rareza){if(m.rareza!=null&&rareza==='mezcla')rareza=m.rareza;const o=[];m.cartas.forEach(([n,k,alta],i)=>{for(let c=0;c<k;c++)o.push({n,r:rareza==='mezcla'?Math.max(0,(alta??(i%4===0?3:i%2?1:2))-c):+rareza})});return o}
-const api={MAZOS,lista};
+/* Carta insignia de cada personaje. Uno nuevo se agrega aquí */
+const INSIGNIA={caballero:'Pladyades',hechicero:'Dark Castus',enano:'Rey Galandur',elfa:'Doryan',segadora:'Meltus',astado:'Kaprion'};
+/* Primer Pacto con la insignia del personaje con el que se empezó */
+const primero=k=>{const m=MAZOS[0];return {...m,cartas:[[INSIGNIA[k]||INSIGNIA.caballero,1],...m.cartas.slice(1)]}};
+const api={MAZOS,lista,INSIGNIA,primero};
 if(typeof module!=='undefined')module.exports=api;else raiz.Mazos=api;
 })(typeof window!=='undefined'?window:globalThis);
