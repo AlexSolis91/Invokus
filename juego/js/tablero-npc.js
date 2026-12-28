@@ -10,7 +10,7 @@ ingra:{n:'Ingvar',of:'guía de las cumbres',m:'nieve',en:'aldea',g:'capucha',c:'
 borin:{n:'Bertram',of:'tabernero de la mina',m:'nieve',en:'mina',g:'barba',c:'#6d7686',h:'Aquí el frío se cura con una jarra. O con dos.'},
 samira:{n:'Samira',of:'exploradora de ruinas',m:'canon',en:'aldea',g:'turbante',c:'#c9853a',h:'Cada piedra de este cañón tuvo un nombre.'},
 rocco:{n:'Rocco',of:'arriero',m:'canon',en:'sur',g:'barba',c:'#8a4a2c',h:'Mis mulas se niegan a pasar por el puente. Son más listas que yo.'},
-yazid:{n:'Yazid',of:'guardia del palacio',m:'oasis',en:'palacio',g:'turbante',c:'#2f8f8a',h:'El príncipe Zahrakan no recibe visitas. Yo sí.'},
+yazid:{n:'Yazid',of:'guardia del palacio',m:'oasis',en:'palacio',g:'turbante',c:'#2f8f8a',h:'Solmeth no recibe visitas. Yo sí.'},
 nura:{n:'Nurim',of:'vendedor de dátiles',m:'oasis',en:'zoco',g:'capucha',c:'#c05a7a',h:'¿Dátiles? ¿Agua? ¿Un chisme fresco?'},
 morga:{n:'Morgan',of:'brujo del pantano',m:'pantano',en:'choza',g:'capucha',c:'#6b7a2e',h:'No toques el caldero. Ni la escoba. Ni a la rana.'},
 silas:{n:'Silas',of:'rastreador de la ciénaga',m:'pantano',en:'aldea',g:'barba',c:'#4c6f5a',h:'El agua está quieta. Mala señal.'},
@@ -79,6 +79,16 @@ soren:{n:'Soren',of:'cazador de ecos',mazo:'Falcedrax',dif:3,en:'j5',alto:200,h:
 /* Jefes con imagen y mazo propios; los demás son una carta y usan la suya */
 const JEFE_PROPIO={'Sekhem-Ra':{n:'Sekhem-Ra',of:'el Faraón',mazo:'Ra',h:'Encerré al sol para no volver a ver un atardecer.',img:'faraon-cara.jpg',fig:'faraon.png',busto:'faraon-busto.webp'},
 'El Heraldo':{n:'El Heraldo',of:'señor del Inframundo',mazo:'Arkael',h:'No vengo a destruir nada. Vengo a que deje de doler.',img:'heraldo-cara.jpg',fig:'heraldo.png',busto:'heraldo-busto.webp'}};
+for(const [n,of,mazo,h,k] of [
+ ['Alaric','rey de Libanus','Grand Pretorius','Un reino cerrado es un reino a salvo.','alaric'],
+ ['Eskarron','raíz del bosque','Roruk','¿Eres un viajero… o un incendio? Ya no lo recuerdo.','eskarron'],
+ ['Haldrak','centinela del hielo','Vanargand','Prometieron volver por mí. Sigo en mi puesto.','haldrak'],
+ ['Kharuk','cazador del ocaso','Tectodón','Ya excavaron bastante. Esta tierra no se toca más.','kharuk'],
+ ['Solmeth','el que concede deseos','Zahrakan','Pide lo que quieras. Yo decido cuánto te cuesta.','solmeth'],
+ ['Mordrel','sin rostro','Calabrixa','Vendí mi sello para volver a oír una voz.','mordrel'],
+ ['Vezmor','juez de los muertos','Karonte','Nadie parte. A mi lista le falta un nombre.','vezmor'],
+ ['Amethra','vidente de cristal','Monolithor','Nhur me habló mil años. Nunca le respondí. ¿Y tú?','amethra'],
+ ['Drogmar','señor del archipiélago','Tsunagor','Mi ancla cerraba este mar. Alguien la levantó mientras yo dormía.','drogmar']])JEFE_PROPIO[n]={n,of,mazo,h,img:k+'-cara.jpg',fig:k+'.png',busto:k+'-busto.webp'};
 for(const k in DUELISTAS)Object.assign(DUELISTAS[k],{img:k+'-cara.jpg',fig:k+'.png',busto:k+'-busto.webp'});
 /* Caminantes: todos los que no tienen lugar fijo. Salen de la niebla, en los duelos del camino y como rivales de élite, en cualquier mapa */
 const duelista=k=>DUELISTAS[k],caminantes=()=>Object.keys(DUELISTAS).filter(k=>!MAPA_FIJO(k));
