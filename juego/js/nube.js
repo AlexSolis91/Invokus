@@ -5,7 +5,7 @@ const NUBE=(()=>{
 const K='konvokus.nube',lee=k=>{try{return localStorage.getItem(k)}catch{return null}},pon=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
 const falsa=location.protocol==='file:'&&location.search.includes('nubefalsa'),hay=falsa||!!NUBE_CONFIG&&location.protocol!=='file:';
 let M;try{M=JSON.parse(lee(K))||{}}catch{M={}}M.equipo??=Math.random().toString(36).slice(2,12);const anota=()=>pon(K,JSON.stringify(M));
-let N=null,yo=null,estado='',jugando=false,cerrada=false,subiendo=null,espera=null,avisaLista;const lista=new Promise(r=>avisaLista=r);
+let N=null,yo=null,foto='',estado='',jugando=false,cerrada=false,subiendo=null,espera=null,avisaLista;const lista=new Promise(r=>avisaLista=r);
 const plazo=(p,ms=15000)=>Promise.race([p,new Promise((_,x)=>setTimeout(()=>x(Error('plazo')),ms))]);
 const abre=s=>{try{const g=JSON.parse(s);return g&&g.nombre&&TABLEROS[g.m]?g:null}catch{return null}};
 /* Lo que cambia solo por pasar el día no cuenta como avance */
@@ -19,6 +19,8 @@ const tranquila=()=>$('velo').hidden&&$('apertura').hidden&&!DUELOS.abierto()&&(
 const calma=()=>new Promise(r=>{const ve=()=>tranquila()?r():setTimeout(ve,400);ve()});
 const recarga=()=>{cerrada=true;location.reload()};
 function pinta(){for(const b of document.querySelectorAll('[data-nube]'))b.textContent=yo?'Mi cuenta':'Entrar con Google';const b=$('bSesion');b.classList.toggle('conectada',!!yo)}
+/* La foto solo se usa cuando ya cargó, para que nunca quede un hueco */
+function traeFoto(){foto='';const u=yo?.foto;if(!u)return pintaCara();const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>{if(yo?.foto===u){foto=u;pintaCara()}};i.onerror=pintaCara;i.src=u}
 /* guarda() del tablero avisa aquí con lo de antes y lo de ahora */
 function cambio(antes,ahora){if(jugando&&M.uid&&!M.sucio&&huella(antes)!==huella(ahora)){M.sucio=true;anota()}}
 function sube(){return subiendo||=(async()=>{try{
@@ -58,8 +60,8 @@ async function abreVentana(portada){
  if(o===2)await sale();if(o===3)alInicio()}
 async function inicia(){pinta();if(!hay)return avisaLista();
  try{if(falsa){await new Promise((r,x)=>{const s=document.createElement('script');s.src='../pruebas/nube-falsa.js';s.onload=r;s.onerror=x;document.head.append(s)});N=window.NUBE_FALSA}else N=await plazo((await import('./nube-supabase.js')).conecta(NUBE_CONFIG))}catch(e){console.warn('Cuenta:',e.message);estado='Sin conexión con tu cuenta.';return avisaLista()}
- N.alCambiar(async u=>{yo=u;pinta();if(u)await intenta();avisaLista()});
- setInterval(()=>{if(M.sucio&&!document.hidden)sube()},6e4);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(M.sucio)sube()}else intenta()});addEventListener('online',()=>intenta())}
-return {hay,inicia,cambio,entra,abre:abreVentana,sube,pinta,empieza(){jugando=true},get cerrada(){return cerrada},get yo(){return yo},
+ N.alCambiar(async u=>{yo=u;pinta();traeFoto();if(u)await intenta();avisaLista()});
+ setInterval(()=>{if(M.sucio&&!document.hidden)sube()},6e4);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(M.sucio)sube()}else intenta()});addEventListener('online',()=>{if(!foto)traeFoto();intenta()})}
+return {hay,inicia,cambio,entra,abre:abreVentana,sube,pinta,empieza(){jugando=true},get cerrada(){return cerrada},get yo(){return yo},get foto(){return foto},
  /* Antes de jugar: si este navegador tiene sesión, espera un momento a saber si hay avance de otro equipo */
  lista:()=>hay&&M.uid?Promise.race([lista,new Promise(r=>setTimeout(r,5000))]):Promise.resolve()}})();

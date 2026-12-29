@@ -10,10 +10,15 @@ astado:{n:'Druida',d:'Las runas de su armadura son más viejas que los reinos.',
 /* Bono y habilidad para leer: los mismos datos que usa el duelo */
 const bonoHeroe=k=>{const p=PERSONAJES[k];return `<span class="estilo">${p.estilo}</span><p><b>Bono fijo</b>${p.fijo}</p><p><b>${p.n} · 1 vez por duelo</b>${p.t}</p>`};
 const heroe=()=>HEROES[G.heroe]?G.heroe:'caballero',caraHeroe=(k=heroe())=>k==='caballero'?'../imagenes/tablero/caballero-cara.jpg':`../imagenes/heroes/${k}-cara.jpg`,apodo=()=>G.nombre||'Viajero';
+/* Imagen de perfil: con cuenta sale la foto de Google, salvo que el jugador elija la de su personaje (G.cara='heroe'). La ficha del mapa siempre es el personaje */
+const caraPerfil=()=>G.cara!=='heroe'&&NUBE.foto||caraHeroe(),pintaCara=()=>{const i=$('perfil').querySelector('img');i.referrerPolicy='no-referrer';i.src=caraPerfil()};
+async function cambiaImagen(){const g=NUBE.foto,mia=caraPerfil()===g&&!!g,op=(o,src,t,si)=>`<button class="cara" data-o="${o}" aria-pressed="${si}"><img src="${src}" alt="" referrerpolicy="no-referrer"><span>${t}</span></button>`;
+ const o=await ventana(`<h2>Imagen de perfil</h2><div class="caras">${op(10,caraHeroe(),'Tu personaje',!mia)}${g?op(11,g,'Tu foto de Google',mia):''}</div>${g?'':`<p class="nota">${NUBE.yo?'Tu foto de Google no está disponible en este momento.':NUBE.hay?'Entra con Google para usar la foto de tu cuenta.':'La foto de Google solo se puede usar en la versión de internet del juego.'}</p>`}`,[['Volver',1],...(NUBE.hay&&!NUBE.yo?[['Entrar con Google']]:[])]);
+ if(o===1)await NUBE.entra();if(o>9){G.cara=o===10?'heroe':'google';guarda();pintaCara()}}
 const NOMBRE_OK=/^[\p{L}\p{N}](?:[\p{L}\p{N} _-]{1,14})[\p{L}\p{N}]$/u,limpiaNombre=s=>s.normalize('NFC').replace(/\s+/g,' ').trim();
 /* La figura animada va en su propio archivo y se carga solo la del personaje elegido */
 const cargaHeroe=k=>k==='caballero'?Promise.resolve(CABALLERO):window.HEROES_IMG?.[k]?Promise.resolve(HEROES_IMG[k]):new Promise((r,x)=>{const s=document.createElement('script');s.src=`../imagenes/heroes/${k}.js`;s.onload=()=>r(HEROES_IMG[k]);s.onerror=()=>x(Error('No cargó '+k));document.head.append(s)});
-async function vistePersonaje(){const k=heroe();$('perfil').querySelector('img').src=caraHeroe();$('perfil').querySelector('b').textContent=apodo();const j=$('jinete');j.querySelector('#heroe')?.remove();try{await FICHA.monta(j,await cargaHeroe(k),HEROES[k])}catch(e){console.error('Personaje sin animación: '+e.message)}}
+async function vistePersonaje(){const k=heroe();pintaCara();$('perfil').querySelector('b').textContent=apodo();const j=$('jinete');j.querySelector('#heroe')?.remove();try{await FICHA.monta(j,await cargaHeroe(k),HEROES[k])}catch(e){console.error('Personaje sin animación: '+e.message)}}
 /* ---- Nivel: solo sirve en el mapa y desbloquea personajes. Del nivel n al siguiente hacen falta 100+20·(n−1) puntos ---- */
 const EXP={duelo:35,jefe:120,mision:25,cofre:10,evento:10,fijo:10},sumaNivel=n=>100*(n-1)+10*(n-1)*(n-2);
 const nivel=()=>{let n=1;while(G.exp>=sumaNivel(n+1))n++;return n},avance=()=>{const n=nivel(),a=sumaNivel(n);return (G.exp-a)/(sumaNivel(n+1)-a)},faltaNivel=()=>`Te faltan ${sumaNivel(nivel()+1)-G.exp} puntos de experiencia para el nivel ${nivel()+1}.`;
