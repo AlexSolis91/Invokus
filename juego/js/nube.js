@@ -63,5 +63,7 @@ async function inicia(){pinta();if(!hay)return avisaLista();
  N.alCambiar(async u=>{yo=u;pinta();traeFoto();if(u)await intenta();avisaLista()});
  setInterval(()=>{if(M.sucio&&!document.hidden)sube()},6e4);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(M.sucio)sube()}else intenta()});addEventListener('online',()=>{if(!foto)traeFoto();intenta()})}
 return {hay,inicia,cambio,entra,abre:abreVentana,sube,pinta,empieza(){jugando=true},get cerrada(){return cerrada},get yo(){return yo},get foto(){return foto},
+ /* Abierto desde el disco es la copia de trabajo: ahí también se puede acelerar */
+ get veloz(){return yo?CUENTAS_VELOCES.includes(yo.uid):location.protocol==='file:'&&!falsa},
  /* Antes de jugar: si este navegador tiene sesión, espera un momento a saber si hay avance de otro equipo */
  lista:()=>hay&&M.uid?Promise.race([lista,new Promise(r=>setTimeout(r,5000))]):Promise.resolve()}})();
