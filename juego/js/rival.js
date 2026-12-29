@@ -23,7 +23,7 @@ function valorM(E,m){const f=m.f,a=atk(E,m),h=hp(E,m),mx=hpMax(E,m);let v=a*(1+c
  for(const k of ['Fuego','Espinas','Tóxica','Gélida'])if(f.auras[k])v+=6;if(f.auras.Armadura)v+=f.auras.Armadura.n*.3;if(f.auras.Evasión)v+=8;if(f.auras.Asistencia)v+=a*.25;if(f.auras.Vampirismo)v+=a*.15;
  if(f.auras.Furia&&f.auras.Furia.exp<=E.num&&E.fase!=='batalla')v-=a*.25;
  if(f.tinieblas)v-=f.tinieblas.n*(E.fase==='principal2'?.5:.8);
- for(const r of M.equipadas(E,m))v+=6+r.r*6+(r.n==='Frostward'?28:r.n==='Egidion'?22:['Squegox','Malakrath','Verdanix'].includes(r.n)?12:r.n==='Hidrolanza'?12+(r.f.marea||0)*3:r.n==='Zafragor'?r.f.cristales*3*(r.r>=2?1.6:1):r.n==='Dravoltar'?16+r.r*6:r.n==='Aetherion'?8+(r.f.gotas||0)*4:r.n==='Esmeryn'?14+(r.f.brote||0)*.5:['Vulkathar','Nocthyra','Ignisar','Chronaris','Lumenario','Grimnox','Astramor','Solferis','Zodiarys'].includes(r.n)?14:4);
+ for(const r of M.equipadas(E,m))v+=6+r.r*6+(r.n==='Frostward'?28:r.n==='Egidion'?22:['Squegox','Malakrath','Verdanix'].includes(r.n)?12:r.n==='Hidrolanza'?12+(r.f.marea||0)*3:r.n==='Zafragor'?r.f.cristales*3*(r.r>=2?1.6:1):r.n==='Dravoltar'?16+r.r*6:r.n==='Aetherion'?8+(r.f.gotas||0)*4:r.n==='Requiax'?14+(r.f.balas||0)*(r.r>=3?6:5):r.n==='Glacivorn'?24+(r.f.ventisca||0)*6:r.n==='Kristalyon'?14+(r.f.fragmentos||0)*7:r.n==='Atenkar'?22+(r.f.brasas||0)*5:r.n==='Sangralyr'?36:['Garrakesh','Corsarion','Regalux'].includes(r.n)?18:r.n==='Basilyth'?32:r.n==='Desideris'?10:r.n==='Esmeryn'?14+(r.f.brote||0)*.5:['Vulkathar','Nocthyra','Ignisar','Chronaris','Lumenario','Grimnox','Astramor','Solferis','Zodiarys'].includes(r.n)?14:4);
  v+=(f.cargas||0)*(m.r>=2?6:3);v+=(f.huesos||0)*4+(f.semillas||0)*14+(f.estrellas||0)*7+(M.intocable(E,m)?12:0)+(m.n==='Selendur'&&f.ataques>0&&f.de===E.turno&&E.fase!=='final'?12:0)+(m.n==='Vanargand'?(f.cadenas||0)*(m.r>=3?6:2):0)+(m.n==='Zahrakan'&&m.r>=3?(3-(f.deseos||'').length)*7:0);return Math.max(4,v)}
 function lado(E,p){const j=E.j[p];let v=0;for(const m of mons(E,p))if(m.f.vuelve==null)v+=valorM(E,m);for(const m of mons(E,1-p))if(m.f.vuelve!=null)v+=valorM(E,m); /* lo prestado por Sanguira sigue siendo de su dueño */
  v+=j.hp*.32+(j.hp<300?(j.hp-300)*.35:0);v+=Math.min(j.mana,8)*7+Math.max(0,j.mana-8)*2;v+=Math.min(j.mano.length,7)*24;v-=j.veneno*22;if(j.mazo.length<4)v-=(4-j.mazo.length)*45;
@@ -37,7 +37,9 @@ function responder(E,q){const p=q.j;
  const l=q.ops.map(id=>M.buscar(E,id)),j=E.j[p],ids=x=>x.map(c=>c.id),m=mons(E,p);
  const vc=c=>c.f?(esRel(c)?20+def(c).costo*8+c.r*6:valorM(E,c)):valor(c);
  const jugable=c=>valor(c)+(def(c).costo<=j.mana+2?25:0);
- switch(q.ia){
+ switch(/^dano\d/.test(q.ia)?'dano':q.ia){
+ case 'menosVeneno':return ids(mejor(l,c=>-valorM(E,c)-(c.f.mald.Veneno.n===2?40:0)).slice(0,1));
+ case 'botin':return ids(mejor(l,c=>{const r=M.equipadas(E,c),d=r.length?100:160,h=hp(E,c);return (h<=d?500+valorM(E,c):valorM(E,c)*d/h)+(r.length?60:0)}).slice(0,1));
  case 'danar':{const riv=l.filter(c=>c.f&&c.f.de!==p);return ids(mejor(riv.length?riv:l,vc).slice(0,q.max))}
  case 'reliquiaRival':{const riv=l.filter(c=>c.f.de!==p);return ids(mejor(riv.length?riv:l,vc).slice(0,riv.length?q.max:q.min))}
  case 'repuesto':return ids(mejor(l,c=>-vc(c)).slice(0,1));
@@ -73,7 +75,7 @@ function responder(E,q){const p=q.j;
  case 'victima':{const a=E.j[1-p].m.find(c=>c&&!l.includes(c)),d=a?atk(E,a):0;return ids(mejor(l,c=>hp(E,c)<=d?500+valorM(E,c):valorM(E,c)*d/hp(E,c)).slice(0,1))}
  case 'agotar':return ids(mejor(l,c=>atk(E,c)*(c.f.mald.Agotamiento||c.f.auras.Protección?.1:1)).slice(0,1));
  case 'silenciar':{const v=c=>Object.keys(c.f.auras).length*14+(c.f.mald.Silencio?0:c.r*9+def(c).costo*3+(M.provoca(E,c)?12:0));const c=mejor(l,v)[0];return c&&v(c)>=24?[c.id]:[]}
- case 'dano80':case 'dano100':case 'dano120':case 'dano140':case 'dano150':case 'dano180':case 'dano200':case 'dano220':case 'meteoro':return ids(mejor(l,c=>{const d=(+q.ia.slice(4)||300)*(1+(c.f.mald.Debilidad?.5:0)+(c.f.mald.Congelación?.2:0)),h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
+ case 'dano':case 'meteoro':return ids(mejor(l,c=>{const d=(+q.ia.slice(4)||300)*(1+(c.f.mald.Debilidad?.5:0)+(c.f.mald.Congelación?.2:0)),h=hp(E,c);return h<=d?500+valorM(E,c):valorM(E,c)*d/h}).slice(0,1));
  case 'aliado':return ids(mejor(l,c=>atk(E,c)*(1+(elem(c)==='Fuego'?.4:0))+Math.min(hp(E,c),200)*.2).slice(0,1));
  case 'herido':return ids(mejor(l,c=>hpMax(E,c)-hp(E,c)).slice(0,1));
  case 'maldito':return ids(mejor(l,c=>Object.keys(c.f.mald).length*100+valorM(E,c)).slice(0,1));

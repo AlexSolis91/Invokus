@@ -2372,6 +2372,150 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Glacivorn",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/glacivorn.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK y causa 30 % más de daño a los enemigos con Congelación.",
+   "Una vez por turno, cuando el portador causa daño a un enemigo con un ataque, le aplica Congelación por 1 turno.",
+   "Astillas de hielo: cuando el portador daña con un ataque a un enemigo con Congelación, los demás enemigos reciben 50 % de ese daño. Máximo 2 veces por turno.",
+   "Golpe de ventisca: una vez por turno, cuando el portador destruye con su ataque a un enemigo con Congelación, gana 20 de ATK mientras lleve a Glacivorn, hasta 80, y puede atacar 1 vez más."
+  ]
+ },
+ {
+  "nombre": "Garrakesh",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/garrakesh.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK y 40 de HP máximo.",
+   "Espíritu cazador: una vez por turno, después de que el portador ataque, el espíritu golpea a un enemigo al azar con 50 % del ATK del portador y le aplica Sangrado por 2 turnos.",
+   "Los enemigos con Sangrado no pueden recuperar HP y reciben 20 % más de daño del portador.",
+   "Bestia liberada: una vez por turno, en tu turno, puedes pagar 3 de mana para que el espíritu cause a todos los enemigos daño igual al 60 % del ATK del portador. Si el portador es destruido, lo hace gratis con 100 %."
+  ]
+ },
+ {
+  "nombre": "Requiax",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/requiax.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK. Al equiparse, carga 2 Balas. Al inicio de tu turno carga 1 más, hasta 6.",
+   "Disparo espectral: en tu turno, puedes gastar 1 Bala para causar 40 de daño a un enemigo. Máximo 2 veces por turno.",
+   "Cuando un monstruo de cualquier campo es destruido, carga 1 Bala. Si el portador es de Oscuridad o No Muerto, el Disparo espectral causa 60 de daño.",
+   "Tambor del juicio: una vez por turno, en tu turno, puedes gastar todas tus Balas si tienes 4 o más. Cada una causa 60 de daño a un enemigo al azar. Sin enemigos, van al jugador rival."
+  ]
+ },
+ {
+  "nombre": "Corsarion",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/corsarion.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK, o 30 si es de Agua.",
+   "Abordaje: una vez por turno, cuando el portador causa daño a un enemigo con un ataque, le roba 1 Aura al azar.",
+   "Una vez por turno, cuando el portador destruye a un enemigo con su ataque, robas 1 carta y generas 1 de mana.",
+   "Botín fantasma: una vez por turno, en tu turno, puedes pagar 3 de mana para causar 100 de daño a un enemigo y robarle 1 Reliquia, que se equipa al portador. Si no tiene Reliquias, recibe 160 de daño."
+  ]
+ },
+ {
+  "nombre": "Sangralyr",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/sangralyr.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK. Al final de tu turno, todos los enemigos reciben 30 de daño.",
+   "Nota de sangre: al final de tu turno, recuperas 20 HP por cada enemigo dañado por Sangralyr.",
+   "Melodía hipnótica: una vez por turno, en tu turno, puedes pagar 2 de mana para aplicar Confusión por 1 turno a un enemigo.",
+   "Última canción: una vez por turno, en tu turno, puedes perder 80 HP para causar 100 de daño a todos los enemigos. Por cada uno destruido recuperas 60 HP y robas 1 carta, hasta 2 cartas."
+  ]
+ },
+ {
+  "nombre": "Kristalyon",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/kristalyon.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK y 10 % de probabilidad de golpe crítico.",
+   "Cuando el portador acierta un golpe crítico, gana 1 Fragmento, hasta 3. Cada uno da 10 de ATK y 10 % más de probabilidad de golpe crítico.",
+   "Descarga: una vez por turno, cuando el portador acierta un golpe crítico a un enemigo, los demás enemigos reciben 40 de daño.",
+   "Cristal inestable: una vez por turno, al inicio de tu fase de batalla, puedes gastar 3 Fragmentos. Este turno el portador ataca 1 vez más y todos sus golpes son críticos."
+  ]
+ },
+ {
+  "nombre": "Desideris",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/desideris.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK. Al equiparse, generas 1 de mana.",
+   "Al final de tu turno, si te queda 1 de mana o más, el portador gana Aura de Evasión hasta el final del turno rival.",
+   "Una vez por turno, cuando el portador esquiva un golpe o un enemigo vuelve a la mano, robas 1 carta.",
+   "Tres deseos: una vez por turno, en tu turno, puedes pagar 2 de mana y elegir 1: robar 2 cartas, recuperar 100 HP o causar 100 de daño a un enemigo. No puedes repetir el deseo del turno anterior."
+  ]
+ },
+ {
+  "nombre": "Basilyth",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/basilyth.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK. Cuando causa daño a un enemigo con un ataque, le aplica 1 Veneno.",
+   "El portador causa 10 % más de daño por cada Veneno que tenga el enemigo, hasta 50 %.",
+   "Muda de piel: una vez por turno, en tu turno, puedes quitar 2 Venenos a un enemigo para que el portador recupere 30 % de su HP máximo y limpie todas sus Maldiciones.",
+   "Mirada del basilisco: una vez por turno, en tu turno, puedes pagar 3 de mana para aplicar 2 Venenos a todos los enemigos. Los que lleguen a 4 o más reciben Encadenado por 1 turno."
+  ]
+ },
+ {
+  "nombre": "Regalux",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/regalux.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK y causa 30 % más de daño a los enemigos de Oscuridad, Demonios y No Muertos.",
+   "Cuando el portador causa daño a un enemigo con un ataque, otro de tus monstruos al azar recupera 40 HP. Máximo 2 veces por turno.",
+   "Orden del rey: al inicio de tu fase de batalla, tus demás monstruos ganan 10 de ATK hasta el final del turno, o 20 si el portador es de Luz o Acero.",
+   "Estallido real: una vez por turno, cuando el portador causa daño a un enemigo con un ataque, los demás enemigos reciben 50 de daño y pierden todas sus Auras."
+  ]
+ },
+ {
+  "nombre": "Atenkar",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/atenkar.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK. Al final de tu turno gana 1 Brasa, hasta 4. Cada Brasa da 10 de ATK.",
+   "Al final de tu turno, el enemigo con más HP recibe 40 de daño y Quemadura por 2 turnos.",
+   "Amanecer: al inicio de tu turno, el portador recupera 10 % de su HP máximo y limpia 1 de sus Maldiciones.",
+   "Fragmento del sol: una vez por turno, en tu turno, puedes pagar 3 de mana para causar a un enemigo daño igual al 100 % del ATK del portador, más 20 por cada Brasa. Los demás enemigos reciben Quemadura por 2 turnos."
+  ]
+ },
+ {
+  "nombre": "Nemoralis",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/nemoralis.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK. Al final de tu turno, recupera 10 % de su HP máximo.",
+   "Al final de tu turno, el portador gana Aura de Espinas hasta el final del turno rival.",
+   "Cuando un enemigo recibe Sangrado, tu monstruo con menor porcentaje de HP recupera 40 HP. Máximo 2 veces por turno.",
+   "Raíces del anillo: una vez por turno, en tu turno, puedes pagar 2 de mana para causar 80 de daño a un enemigo. Si tiene Sangrado, también recibe Encadenado por 1 turno."
+  ]
+ },
+ {
+  "nombre": "Quebramar",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/quebramar.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK.",
+   "Los ataques del portador ignoran Armadura y causan 20 % más de daño a los enemigos con Reliquias.",
+   "Una vez por turno, cuando el portador causa daño a un enemigo con un ataque, le aplica Agotamiento por 2 turnos.",
+   "Tesoro hundido: una vez por turno, cuando el portador destruye a un enemigo con su ataque, recuperas a tu mano 1 Reliquia de tu cementerio y generas 1 de mana."
+  ]
+ },
+ {
   "nombre": "Necromantis",
   "tipo": "hechizo",
   "costo": 1,

@@ -3,7 +3,7 @@ const DUELOS=(()=>{
 const C=n=>CARTAS.find(c=>c.nombre===n),costo=c=>+c.costo||3;
 /* Dificultad de cada duelista (campo dif): 0 fácil, 1 moderado, 2 difícil, 3 muy difícil. Los jefes usan 4.
    Los mazos salen de toda la colección, así que las cartas nuevas entran solas.
-   Deidades y exclusivas de jefe: las de 1 % solo las usa su jefe; las de 4 y 5 % salen desde Moderado y las de 3 % desde Difícil, si comparten elemento o raza con la carta principal, una copia y 2 por mazo como máximo. */
+   Deidades y exclusivas de jefe: las de 1 % solo las usa su jefe; las de 4 y 5 % salen desde Moderado y las de 3 % desde Difícil, si comparten elemento o raza con la carta principal (los monstruos) o alguno de sus temas (Reliquias y Hechizos), una copia y 2 por mazo como máximo. */
 const DIFICULTAD=['Fácil','Moderado','Difícil','Muy difícil'],JEFE=4;
 const TEMAS=[/congela/i,/Quemadura/,/Veneno|Putrefacci|Tóxica/,/Sangrado|Vampirismo/,/Encadenado|Agotamiento|Confusión/,/Provocación|Armadura|Escudo Sagrado/,/Evasión|esquiva/,/crítico/,/Hechizo/,/Reliquia/,/Esqueleto|No Muerto/,/cementerio/,/recuperan? .*HP|Regeneración/,/descart/];
 const texto=c=>c.efectos.join(' '),temas=c=>TEMAS.map(r=>r.test(texto(c)));
@@ -18,9 +18,9 @@ const hechos={};
 /* Fuerza de una exclusiva según su %, en la misma escala que fuerza() */
 const FUERZA_JEFE={1:2,3:1,4:0,5:-1};
 /* Exclusivas que un duelista de ese nivel puede usar junto a s */
-const suerte=c=>typeof COFRES==='undefined'?0:suerteDe(c.nombre),permitida=(c,s,nivel)=>{const x=suerte(c);return c.raza!=='Deidad'&&(!x||x>1&&nivel>=(x===3?2:1)&&nivel<JEFE&&(c.elemento===s.elemento||c.raza===s.raza))};
-/* Cartas principales de un jefe: sus muy buenas (1 %); si solo tiene una, la alterna con la de JEFE_PROPIO */
-const principales=j=>{const D=COFRES[j]||{cartas:[]},m=[...(D.deidades||[]),...D.cartas.filter(x=>x[1]===1).map(x=>x[0])];return m.length>1?m:[...m,JEFE_PROPIO[j].mazo]};
+const suerte=c=>typeof COFRES==='undefined'?0:suerteDe(c.nombre),permitida=(c,s,nivel)=>{const x=suerte(c);return c.raza!=='Deidad'&&(!x||x>1&&nivel>=(x===3?2:1)&&nivel<JEFE&&(c.tipo==='monstruo'?c.elemento===s.elemento||c.raza===s.raza:temas(c).some((x,i)=>x&&temas(s)[i])))};
+/* Cartas principales de un jefe: sus monstruos muy buenos (1 %); si solo tiene una, la alterna con la de JEFE_PROPIO */
+const principales=j=>{const D=COFRES[j]||{cartas:[]},m=[...(D.deidades||[]),...D.cartas.filter(x=>x[1]===1&&C(x[0]).tipo==='monstruo').map(x=>x[0])];return m.length>1?m:[...m,JEFE_PROPIO[j].mazo]};
 const principal=j=>{const l=principales(j);return l[Math.floor(Math.random()*l.length)]},jefeDe=n=>exclusivaDe(n)||Object.keys(JEFE_PROPIO).find(j=>JEFE_PROPIO[j].mazo===n);
 function mazo(n,nivel){const id=n+nivel;if(hechos[id])return hechos[id];
  const s=C(n),jefe=nivel===JEFE,total=jefe?26:20,mon=jefe?17:13,caras=jefe?7:4,[peso,une,copias,bajos,caro]=['peso','une','copias','bajos','caro'].map(k=>ARMA[k][nivel]),ts=temas(s);
