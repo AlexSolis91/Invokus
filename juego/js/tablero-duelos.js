@@ -3,7 +3,7 @@ const DUELOS=(()=>{
 const C=n=>CARTAS.find(c=>c.nombre===n),costo=c=>+c.costo||3;
 /* Dificultad de cada duelista (campo dif): 0 fácil, 1 moderado, 2 difícil, 3 muy difícil. Los jefes usan 4.
    Los mazos salen de toda la colección, así que las cartas nuevas entran solas.
-   Deidades y exclusivas de jefe: las de 1 % solo las usa su jefe; las de 4 y 5 % salen desde Moderado y las de 3 % desde Difícil, si comparten elemento o raza con la carta principal (los monstruos) o alguno de sus temas (Reliquias y Hechizos), una copia y 2 por mazo como máximo. */
+   Deidades y exclusivas de jefe o del Mercader: las de 1 % solo las usa su jefe (las del Mercader, nadie); las de 4 y 5 % salen desde Moderado y las de 3 % desde Difícil, si comparten elemento o raza con la carta principal (los monstruos) o alguno de sus temas (Reliquias y Hechizos), una copia y 2 por mazo como máximo. */
 const DIFICULTAD=['Fácil','Moderado','Difícil','Muy difícil'],JEFE=4;
 const TEMAS=[/congela/i,/Quemadura/,/Veneno|Putrefacci|Tóxica/,/Sangrado|Vampirismo/,/Encadenado|Agotamiento|Confusión/,/Provocación|Armadura|Escudo Sagrado/,/Evasión|esquiva/,/crítico/,/Hechizo/,/Reliquia/,/Esqueleto|No Muerto/,/cementerio/,/recuperan? .*HP|Regeneración/,/descart/];
 const texto=c=>c.efectos.join(' '),temas=c=>TEMAS.map(r=>r.test(texto(c)));
@@ -25,7 +25,7 @@ const principal=j=>{const l=principales(j);return l[Math.floor(Math.random()*l.l
 function mazo(n,nivel){const id=n+nivel;if(hechos[id])return hechos[id];
  const s=C(n),jefe=nivel===JEFE,total=jefe?26:20,mon=jefe?17:13,caras=jefe?7:4,[peso,une,copias,bajos,caro]=['peso','une','copias','bajos','caro'].map(k=>ARMA[k][nivel]),ts=temas(s);
  const junto=c=>{const t=temas(c);return ts.filter((x,i)=>x&&t[i]).length*une},azarFijo=c=>{let h=0;for(const x of n+c.nombre)h=(h*31+x.charCodeAt(0))>>>0;return h%100/40};
- const base=c=>junto(c)+azarFijo(c)+peso*(fuerza(c.nombre)||suerte(c)&&FUERZA_JEFE[suerte(c)]),libres=CARTAS.filter(c=>c!==s&&permitida(c,s,nivel)),una=c=>suerte(c)?L.filter(([x])=>x!==n&&suerte(C(x))).length<2?1:0:9;
+ const base=c=>(FERIA[c.nombre]?2.5:0)+junto(c)+azarFijo(c)+peso*(fuerza(c.nombre)||suerte(c)&&FUERZA_JEFE[suerte(c)]),libres=CARTAS.filter(c=>c!==s&&permitida(c,s,nivel)),una=c=>suerte(c)?L.filter(([x])=>x!==n&&suerte(C(x))).length<2?1:0:9;
  const orden=(l,v)=>l.map(c=>[v(c),c]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
  const L=[[n,costo(s)>=9?2:3]],suma=f=>L.reduce((a,[x,k])=>a+(f(C(x))?k:0),0),pon=(c,k)=>{if(!jefe)k=Math.min(k,una(c));if(k>0)L.push([c.nombre,k])};
  if(jefe)for(const [x] of COFRES[jefeDe(n)]?.cartas||[])if(x!==n)pon(C(x),1); // el jefe lleva una copia de sus demás exclusivas

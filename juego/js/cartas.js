@@ -2024,6 +2024,142 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Nemeroth",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/nemeroth.jpg",
+  "raza": "Bestia",
+  "clase": "Cazador",
+  "elemento": "Oscuridad",
+  "atk": 100,
+  "hp": 180,
+  "efectos": [
+   "Al ser invocado, aplica Debilidad por 1 turno a hasta 2 enemigos a tu elección.",
+   "**Orbes oscuros**: al final de tu turno, lanza 2 orbes a enemigos al azar. Cada uno causa 40 de daño, o 60 si el enemigo tiene alguna Maldición.",
+   "**Orgullo de la noche**: cuando destruye a un enemigo con su ataque, gana 20 de ATK mientras siga en el campo, hasta 60, y aplica Agotamiento por 1 turno a todos los enemigos.",
+   "**Rugido del eclipse**: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana. Disipa todas las Auras de los enemigos, les causa 80 de daño y Nemeroth puede atacar 1 vez más este turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Thalgorak",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/thalgorak.jpg",
+  "raza": "Gólem",
+  "clase": "Segador",
+  "elemento": "Agua",
+  "atk": 90,
+  "hp": 190,
+  "efectos": [
+   "Al ser invocado, causa 70 de daño a un enemigo a tu elección y 30 a los demás.",
+   "**Cuerpo de marea**: al final de tu turno, recupera 10 % de su HP máximo, o 20 % si tienes otro monstruo de Agua.",
+   "**Filo de la corriente**: cuando destruye a un enemigo con su ataque, el daño sobrante lo recibe otro enemigo al azar. Si no hay otro, lo recibe el jugador rival.",
+   "**Ola colosal**: una vez por turno, en tu turno, puedes pagar 3 de mana para devolver a la mano del rival todas las Reliquias de un enemigo y causarle 120 de daño, más 40 por cada Reliquia devuelta, hasta 240. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Kaldrion",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/kaldrion.jpg",
+  "raza": "Autómata",
+  "clase": "Paladín",
+  "elemento": "Acero",
+  "atk": 90,
+  "hp": 240,
+  "efectos": [
+   "Al ser invocado y al inicio de tu turno, gana 1 Presión, hasta 5. Cada una le da 10 de ATK.",
+   "**Placas ardientes**: cuando recibe daño de un ataque, gana 1 Presión. Con 3 o más, recibe 20 % menos de daño.",
+   "**Vapor protector**: al final de tu turno, tu monstruo con menor porcentaje de HP gana Aura de Armadura del 30 % hasta el final del turno rival.",
+   "**Válvula abierta**: una vez por turno, en tu turno, puedes gastar toda su Presión si tiene 3 o más. Por cada una, todos los enemigos reciben 30 de daño y todos tus monstruos recuperan 5 % de su HP máximo. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Lithorok",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/lithorok.jpg",
+  "raza": "Gólem",
+  "clase": "Berserker",
+  "elemento": "Tierra",
+  "atk": 70,
+  "hp": 180,
+  "efectos": [
+   "Al ser invocado, puedes enviar 1 Reliquia de tu mano al cementerio. Si lo haces, gana 20 de ATK y 60 de HP máximo mientras siga en el campo.",
+   "**Cuerpo de chatarra**: gana 10 de ATK por cada Reliquia en ambos cementerios, hasta 50.",
+   "**Devorametal**: una vez por turno, cuando causa daño a un enemigo con un ataque, destruye 1 de sus Reliquias y recupera 20 % de su HP máximo.",
+   "**Avalancha de chatarra**: una vez por turno, en tu turno, puedes pagar 3 de mana para lanzar 2 rocas, más 1 por cada Reliquia en ambos cementerios, hasta 6. Cada roca causa 50 de daño a un enemigo al azar. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Krisorax",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/krisorax.jpg",
+  "raza": "Dinosaurio",
+  "clase": "Berserker",
+  "elemento": "Acero",
+  "atk": 120,
+  "hp": 230,
+  "efectos": [
+   "Al ser invocado, lanza 4 púas. Cada una causa 50 de daño a un enemigo al azar.",
+   "**Corona de púas**: cuando recibe un ataque, el atacante recibe 40 de daño y Sangrado por 2 turnos. Máximo 2 veces por turno.",
+   "**Piel de acero**: ningún golpe o efecto puede quitarle más de 90 HP de una vez.",
+   "**Lluvia de acero**: una vez por turno, en tu turno, puedes pagar 4 de mana para lanzar 6 púas a enemigos al azar. Cada una causa 60 de daño, u 80 si el enemigo tiene Sangrado. Sin enemigos, van al jugador rival. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Nacarion",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/nacarion.jpg",
+  "raza": "Dragón",
+  "clase": "Mago",
+  "elemento": "Agua",
+  "atk": 100,
+  "hp": 230,
+  "efectos": [
+   "Al ser invocado, robas 1 carta, o 2 si tienes otro monstruo de Agua.",
+   "**Escamas de nácar**: la primera vez en cada turno que fuera a recibir una Maldición, la recibe un enemigo al azar en su lugar.",
+   "**Canto de las profundidades**: al final de tu turno, aplica Confusión por 1 turno al enemigo con más ATK. No se acumula con otras copias.",
+   "**Joya abisal**: una vez por turno, en tu turno, puedes pagar 4 de mana para causar 120 de daño a todos los enemigos. Tus monstruos de Agua recuperan 30 % de su HP máximo y generas 1 de mana por cada enemigo destruido. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Araknyss",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/araknyss.jpg",
+  "raza": "Arácnido",
+  "clase": "Cazador",
+  "elemento": "Veneno",
+  "atk": 80,
+  "hp": 140,
+  "efectos": [
+   "Al ser invocado, aplica 2 Venenos a un enemigo a tu elección.",
+   "**Red pegajosa**: los enemigos con Veneno causan 20 % menos de daño con sus ataques. No se acumula con otras copias.",
+   "**Trampa de seda**: una vez por turno, cuando un enemigo con Veneno va a atacar, antes recibe 50 de daño y 1 Veneno.",
+   "**Capullo**: una vez por turno, en tu turno, puedes pagar 3 de mana para destruir a un enemigo con 3 Venenos o más. Otro enemigo al azar recibe sus Venenos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Thordrim",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/thordrim.jpg",
+  "raza": "Enano",
+  "clase": "Guerrero",
+  "elemento": "Rayo",
+  "atk": 110,
+  "hp": 230,
+  "efectos": [
+   "Al ser invocado, causa 100 de daño a un enemigo a tu elección y le aplica Encadenado por 1 turno.",
+   "**Martillos gemelos**: una vez por turno, después de atacar, golpea a otro enemigo al azar con 60 % de su ATK.",
+   "**Runa del clan**: al inicio de tu turno, elige una: Tormenta (30 de ATK más hasta el final del turno), Piedra (recibe 30 % menos de daño hasta tu próximo turno) o Sangre (recupera 25 % de su HP máximo).",
+   "**Trueno de la montaña**: una vez por turno, en tu turno, puedes pagar 4 de mana para causar a un enemigo daño igual al 150 % de su ATK y aplicarle Encadenado por 1 turno. Los demás enemigos reciben el 50 % de ese daño. No se acumula con otras copias."
+  ]
+ },
+ {
   "nombre": "Magnastorm",
   "tipo": "reliquia",
   "costo": 2,
@@ -2516,6 +2652,54 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Skaldryx",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/skaldryx.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK, o 30 si es Dragón o Cazador.",
+   "Flecha doble: una vez por turno, cuando el portador causa daño a un enemigo con un ataque, le aplica Quemadura por 2 turnos. Si ya la tenía, le aplica Congelación por 1 turno.",
+   "Cuerda de relámpago: una vez por turno, cuando el portador causa daño a un enemigo con un ataque, otros 2 enemigos al azar reciben 60 % de ese daño.",
+   "Aliento del arco: una vez por turno, en tu turno, puedes pagar 3 de mana para disparar 5 flechas a enemigos al azar, o 7 si el portador es Dragón o Cazador. Cada una causa 40 % del ATK del portador. Sin enemigos, van al jugador rival."
+  ]
+ },
+ {
+  "nombre": "Vendavia",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/vendavia.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK. Al equiparse, gana Aura de Evasión por 2 turnos.",
+   "Paso ligero: el portador puede atacar a cualquier enemigo, aunque otro tenga Aura de Provocación.",
+   "Una vez por turno, cuando el portador destruye a un enemigo con su ataque, gana Aura de Sigilo al final de ese turno.",
+   "Salto del vendaval: una vez por turno, en tu turno, puedes pagar 2 de mana para que el portador cause al jugador rival daño igual al 70 % de su ATK, sin gastar su ataque."
+  ]
+ },
+ {
+  "nombre": "Belikorn",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/belikorn.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK y 20 de HP máximo.",
+   "Embestida: el primer ataque del portador en cada turno causa 30 % más de daño.",
+   "Grito de guerra: una vez por turno, cuando el portador destruye a un enemigo con su ataque, tus demás monstruos ganan 20 de ATK hasta el final del turno.",
+   "Último en pie: mientras el rival tenga más monstruos que tú, el portador no puede recibir Maldiciones de Control y ataca 1 vez más por turno."
+  ]
+ },
+ {
+  "nombre": "Pavorak",
+  "tipo": "reliquia",
+  "costo": 2,
+  "img": "../imagenes/reliquias/pavorak.jpg",
+  "efectos": [
+   "El portador gana 50 de HP máximo.",
+   "Púas de guerra: cuando el portador recibe daño de un ataque, el atacante recibe 30 de daño.",
+   "Al final de tu turno, el portador gana Aura de Provocación hasta el final del turno rival y recupera 10 % de su HP máximo.",
+   "Furia escarlata: una vez por turno, en tu turno, puedes pagar 2 de mana para causar a un enemigo daño igual al HP que le falta al portador, hasta 200."
+  ]
+ },
+ {
   "nombre": "Necromantis",
   "tipo": "hechizo",
   "costo": 1,
@@ -2693,6 +2877,198 @@ const CARTAS=[
    "Causa 50 de daño a todos los enemigos por cada raza diferente entre los monstruos de tu cementerio, hasta 200.",
    "Revive en tu campo hasta 2 monstruos de razas diferentes de tu cementerio con 100 % de su HP. Al final del turno son destruidos.",
    "Una vez por duelo: este turno, todos tus monstruos pueden atacar 1 vez más y ganan 20 de ATK por cada raza diferente entre los monstruos de tu cementerio, hasta 100."
+  ]
+ },
+ {
+  "nombre": "Irrupción Cristalina",
+  "tipo": "hechizo",
+  "costo": 4,
+  "img": "../imagenes/hechizos/irrupcion-cristalina.jpg",
+  "efectos": [
+   "Invoca de tu mazo un monstruo a tu elección de costo 4 o menos, sin pagar su mana.",
+   "Causa 200 de daño a un enemigo a tu elección y 60 a los demás enemigos.",
+   "Invoca de tu mano o de tu cementerio un monstruo a tu elección de costo 7 o menos, sin pagar su mana.",
+   "Una vez por duelo: invoca de tu mazo un monstruo a tu elección de cualquier costo, sin pagar su mana, que no sea Deidad. Al llegar, causa a todos los enemigos daño igual a su ATK."
+  ]
+ },
+ {
+  "nombre": "Cartomancia Astral",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/cartomancia-astral.jpg",
+  "efectos": [
+   "Roba 2 cartas.",
+   "Mira las 6 primeras cartas de tu mazo, agrega 2 a tu mano y baraja las demás en tu mazo.",
+   "Recupera a tu mano 1 Hechizo a tu elección de tu cementerio que no sea Cartomancia Astral y roba 1 carta. Este turno, el Hechizo recuperado cuesta 2 de mana menos.",
+   "Una vez por duelo: roba cartas hasta tener 7 en tu mano. Este turno, todas tus cartas cuestan 1 de mana menos."
+  ]
+ },
+ {
+  "nombre": "Brindis Ponzoñoso",
+  "tipo": "hechizo",
+  "costo": 3,
+  "img": "../imagenes/hechizos/brindis-ponzonoso.jpg",
+  "efectos": [
+   "Causa 120 de daño a un enemigo a tu elección y le aplica 2 Venenos.",
+   "Aplica 2 Venenos a todos los enemigos y 1 al jugador rival.",
+   "Causa a todos los enemigos 40 de daño por cada Veneno que tengan, hasta 200. No gasta los Venenos.",
+   "Una vez por duelo: todos los enemigos quedan con 5 Venenos y Putrefacción por 2 turnos. El jugador rival recibe 2 Venenos."
+  ]
+ },
+ {
+  "nombre": "Zarpazo Salvaje",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/zarpazo-salvaje.jpg",
+  "efectos": [
+   "Causa 100 de daño a un enemigo a tu elección y le aplica Sangrado por 2 turnos.",
+   "Causa 50 de daño a todos los enemigos y les aplica Sangrado por 2 turnos.",
+   "Un monstruo de tu campo gana Aura de Furia y Aura de Vampirismo hasta el final del turno, y puede atacar 1 vez más.",
+   "Causa 130 de daño a todos los enemigos con Sangrado. Tus monstruos recuperan 30 % de su HP máximo."
+  ]
+ },
+ {
+  "nombre": "Esfera del Vacío",
+  "tipo": "hechizo",
+  "costo": 3,
+  "img": "../imagenes/hechizos/esfera-del-vacio.jpg",
+  "efectos": [
+   "Causa 130 de daño a un enemigo a tu elección y le aplica Silencio por 1 turno.",
+   "Disipa todas las Auras de los enemigos y les causa 80 de daño.",
+   "Aplica Silencio a un enemigo a tu elección de costo 6 o menos y luego lo destruye.",
+   "Una vez por duelo: causa a todos los enemigos 20 de daño por cada monstruo en ambos cementerios, hasta 240. Robas 1 carta por cada uno destruido, hasta 2."
+  ]
+ },
+ {
+  "nombre": "Danza del Dragón",
+  "tipo": "hechizo",
+  "costo": 4,
+  "img": "../imagenes/hechizos/danza-del-dragon.jpg",
+  "efectos": [
+   "Causa 180 de daño a un enemigo a tu elección y 80 a otro al azar.",
+   "Todos tus monstruos ganan 30 de ATK hasta el final del turno y Aura de Fuego hasta el final del turno rival.",
+   "Lanza 6 llamaradas de 60 de daño a enemigos al azar. Si no quedan enemigos, las restantes van al jugador rival.",
+   "Una vez por duelo: causa 150 de daño a todos los enemigos, o 200 si tienes un Dragón en tu campo, y les aplica Quemadura por 2 turnos."
+  ]
+ },
+ {
+  "nombre": "Contragolpe Ígneo",
+  "tipo": "hechizo",
+  "costo": 3,
+  "img": "../imagenes/hechizos/contragolpe-igneo.jpg",
+  "efectos": [
+   "Causa 60 de daño a todos los enemigos y les aplica Quemadura por 2 turnos.",
+   "Limpia todas las Maldiciones de tus monstruos. Ganan Aura de Protección Sagrada hasta el final del turno rival.",
+   "Este turno, un monstruo de tu campo puede atacar 1 vez más y causa 50 % más de daño a los enemigos con Quemadura.",
+   "Una vez por duelo: hasta el final del turno rival, cuando un enemigo cause daño a uno de tus monstruos con un ataque, recibe ese mismo daño."
+  ]
+ },
+ {
+  "nombre": "Brazo de Hierro",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/brazo-de-hierro.jpg",
+  "efectos": [
+   "Un monstruo de tu campo gana 50 de ATK hasta el final del turno.",
+   "Un monstruo de tu campo gana 20 de ATK y 40 de HP máximo mientras siga en el campo.",
+   "Elige un monstruo de tu campo y un enemigo: le causa daño igual al 100 % de su ATK y le aplica Encadenado por 1 turno.",
+   "Una vez por duelo: un monstruo de tu campo limpia todas sus Maldiciones y gana 50 de ATK y 100 de HP máximo mientras siga en el campo."
+  ]
+ },
+ {
+  "nombre": "Lanza del Ocaso",
+  "tipo": "hechizo",
+  "costo": 3,
+  "img": "../imagenes/hechizos/lanza-del-ocaso.jpg",
+  "efectos": [
+   "Causa 140 de daño a un enemigo a tu elección y le aplica Quemadura por 2 turnos.",
+   "Causa 90 de daño a hasta 2 enemigos a tu elección, o 140 a los que tengan Congelación.",
+   "Disipa todas las Auras de un enemigo a tu elección y le causa 180 de daño.",
+   "Causa 200 de daño a un enemigo a tu elección. Si lo destruye, esta carta vuelve a tu mano."
+  ]
+ },
+ {
+  "nombre": "Plaga Subterránea",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/plaga-subterranea.jpg",
+  "efectos": [
+   "Causa 80 de daño a un enemigo a tu elección y le aplica 1 Veneno.",
+   "Destruye 1 Reliquia rival a tu elección. Quien la llevaba recibe 2 Venenos.",
+   "Un enemigo con Veneno a tu elección pierde 40 % de su HP máximo, hasta 200.",
+   "Cinco mordidas de 40 de daño a enemigos al azar. Cada una aplica 1 Veneno."
+  ]
+ },
+ {
+  "nombre": "Decreto de Guerra",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/decreto-de-guerra.jpg",
+  "efectos": [
+   "Un monstruo de tu campo gana Aura de Furia y Aura de Frenesí hasta el final del turno.",
+   "Todos tus monstruos ganan Aura de Armadura del 30 % de su HP máximo hasta el final del turno rival.",
+   "Todos tus monstruos ganan Aura de Furia hasta el final del turno.",
+   "Una vez por duelo: todos tus monstruos ganan Aura de Furia hasta el final del turno y Aura de Escudo Sagrado."
+  ]
+ },
+ {
+  "nombre": "Calavera Maldita",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/calavera-maldita.jpg",
+  "efectos": [
+   "Causa 80 de daño a un enemigo a tu elección y le aplica Putrefacción por 2 turnos.",
+   "El rival descarta 1 carta al azar.",
+   "Roba 1 Reliquia rival a tu elección y equípala a un monstruo de tu campo.",
+   "Una vez por duelo: el rival descarta 2 cartas al azar y pierde hasta 3 de mana. Tú generas el mana que pierda."
+  ]
+ },
+ {
+  "nombre": "Loto Fulminante",
+  "tipo": "hechizo",
+  "costo": 3,
+  "img": "../imagenes/hechizos/loto-fulminante.jpg",
+  "efectos": [
+   "Causa 130 de daño a un enemigo a tu elección y tú recuperas 40 HP.",
+   "Todos tus monstruos recuperan 40 % de su HP máximo y limpias 1 Maldición de cada uno.",
+   "Causa 90 de daño a todos los enemigos, o 120 si tienes un monstruo de Natura.",
+   "Una vez por duelo: causa 260 de daño a un enemigo a tu elección. El daño sobrante lo recibe el jugador rival y tú recuperas 100 HP."
+  ]
+ },
+ {
+  "nombre": "Espiral Esmeralda",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/espiral-esmeralda.jpg",
+  "efectos": [
+   "Recupera a tu mano 1 monstruo a tu elección de tu cementerio.",
+   "Roba 3 cartas y luego devuelve 1 de tu mano al mazo.",
+   "Devuelve a tu mazo hasta 5 cartas a tu elección de tu cementerio, barájalo y roba 3 cartas.",
+   "Una vez por duelo: revive hasta 2 monstruos a tu elección de costo 6 o menos de tu cementerio con 50 % de su HP."
+  ]
+ },
+ {
+  "nombre": "Red de Plasma",
+  "tipo": "hechizo",
+  "costo": 3,
+  "img": "../imagenes/hechizos/red-de-plasma.jpg",
+  "efectos": [
+   "Causa 60 de daño a todos los enemigos.",
+   "Aplica Encadenado por 1 turno a hasta 2 enemigos a tu elección.",
+   "Lanza 5 descargas de 60 de daño a enemigos al azar. Quien reciba 2 o más también recibe Encadenado por 1 turno.",
+   "Una vez por duelo: causa 120 de daño a todos los enemigos y les aplica Encadenado por 1 turno."
+  ]
+ },
+ {
+  "nombre": "Filo Quebrantacielos",
+  "tipo": "hechizo",
+  "costo": 4,
+  "img": "../imagenes/hechizos/filo-quebrantacielos.jpg",
+  "efectos": [
+   "Causa 200 de daño a un enemigo a tu elección.",
+   "Quita Aura de Escudo Sagrado y Aura de Armadura a todos los enemigos y les causa 100 de daño.",
+   "Destruye a un enemigo a tu elección.",
+   "Una vez por duelo: destruye todas las Reliquias rivales. Luego causa 150 de daño a todos los enemigos, más 30 por cada Reliquia destruida, hasta 240."
   ]
  }
 ];
