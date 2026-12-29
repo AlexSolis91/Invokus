@@ -1,0 +1,13 @@
+/* Conexión real con Supabase: entrar con Google y guardar la partida. nube.js solo usa estas funciones. Tablas y permisos: herramientas/supabase.sql */
+export async function conecta({url,clave}){
+ const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm');
+ const s=createClient(url,clave,{auth:{flowType:'pkce',storageKey:'konvokus.sesion'}}),ya=({data,error})=>{if(error)throw error;return data},fila=d=>d&&{...d,cuando:Date.parse(d.cuando)||0};
+ const quien=u=>u?{uid:u.id,correo:u.email||'',foto:u.user_metadata?.avatar_url||''}:null;
+ return {
+  /* Avisa al abrir y solo cuando cambia la persona. El aviso va fuera de la llamada de Supabase, que se traba si se la usa ahí dentro */
+  alCambiar(f){let antes;s.auth.onAuthStateChange((e,x)=>{const u=quien(x?.user),id=u?.uid||'';if(id===antes)return;antes=id;setTimeout(()=>f(u),0)})},
+  /* Lleva a la página de Google y regresa al juego */
+  entra:async()=>ya(await s.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname.replace(/\/$/,'/index.html'),queryParams:{prompt:'select_account'}}})),
+  sale:async()=>{const {error}=await s.auth.signOut({scope:'local'});if(error)throw error},
+  lee:async uid=>fila(ya(await s.from('partidas').select('*').eq('uid',uid).maybeSingle())),
+  async guarda(uid,d,base){const r=ya(await s.rpc('guardar_partida',{p_datos:d.datos,p_nombre:d.nombre,p_heroe:d.heroe,p_nivel:d.nivel,p_equipo:d.equipo,p_base:base}));return 'choque' in r?{choque:fila(r.choque)}:r}}}
