@@ -8,7 +8,7 @@ const chispas=()=>Array.from({length:24},(_,i)=>`<i style="left:${(i*37+11)%100}
    «Mazos de prueba» abre el menú de mazos de prueba: se quita al lanzar el juego */
 async function rapido(){let m=null,dif=-1,ant='';for(;;){
  if(!m){[m,dif]=await MAZO.elige(dif);if(m==='prueba'){await DUELOS.rapido();m=null;continue}if(!m)return}
- const k=uno(Object.keys(DUELISTAS).filter(x=>x!==ant&&(dif<0||duelista(x).dif===dif))),N=duelista(k);ant=k;
+ const k=uno(Object.keys(DUELISTAS).filter(x=>x!==ant&&!CERRADAS.includes(MAPA_FIJO(x))&&(dif<0||duelista(x).dif===dif))),N=duelista(k);ant=k;
  if(await platica(N,`<p>«${N.h}»</p><p class="nota">${DUELOS.DIFICULTAD[N.dif]} · Este duelo no da premios ni quita nada.</p>`,[['Comenzar duelo',1],['Cambiar mazo']])){m=null;continue}
  const g=await DUELOS.duelo(N.mazo,'duelo',null,N,null,m),o=await ventana(g<0?'<h2>Empate</h2><p>Los dos cayeron a la vez.</p>':g?`<h2>Derrota</h2><p>${N.n} ganó esta vez. No pierdes nada.</p>`:`<h2>Victoria</h2><p class="ok">Venciste a ${N.n}.</p>`,[['Otro rival',1],['Cambiar mazo'],['Volver al menú']]);
  if(o===2)return;if(o===1)m=null}}

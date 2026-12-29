@@ -2160,6 +2160,193 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Aeronyx",
+  "tipo": "monstruo",
+  "costo": 9,
+  "img": "../imagenes/monstruos/aeronyx.jpg",
+  "raza": "Dragón",
+  "clase": "Guerrero",
+  "elemento": "Aire",
+  "atk": 120,
+  "hp": 240,
+  "efectos": [
+   "Al ser invocado, causa 100 de daño a un enemigo a tu elección.",
+   "**Garras de zafiro**: sus ataques ignoran Provocación y Armadura, y no pueden ser esquivados.",
+   "**Viento de caza**: una vez por turno, cuando destruye a un enemigo con su ataque, puede atacar 1 vez más y tus demás monstruos ganan Aura de Evasión hasta el final del turno rival.",
+   "**Tempestad del dragón**: una vez por turno, en tu turno, puedes pagar 4 de mana para causar a todos los enemigos daño igual al 100 % de su ATK. El daño sobrante de cada destruido lo recibe el jugador rival, hasta 150 en total. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Drosarion",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/drosarion.jpg",
+  "raza": "Dragón",
+  "clase": "Cazador",
+  "elemento": "Natura",
+  "atk": 90,
+  "hp": 170,
+  "efectos": [
+   "Al ser invocado, aplica Encadenado por 1 turno a un enemigo a tu elección de costo 5 o menos.",
+   "**Bulbos rojos**: al inicio de tu turno gana 1 Bulbo, hasta 3. Cuando recibe daño de un ataque y sobrevive, pierde 1 Bulbo y recupera 50 de HP.",
+   "**Digestión**: una vez por turno, cuando destruye a un enemigo con su ataque, gana 1 Bulbo y 40 de HP máximo mientras siga en el campo, hasta 120.",
+   "**Planta carnívora**: una vez por turno, en tu turno, puedes pagar 3 de mana para causar 100 de daño a un enemigo. Si queda con 30 % de su HP o menos, lo devora: es destruido y Drosarion gana 3 Bulbos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Gorumbak",
+  "tipo": "monstruo",
+  "costo": 6,
+  "img": "../imagenes/monstruos/gorumbak.jpg",
+  "raza": "Bestia",
+  "clase": "Guardián",
+  "elemento": "Veneno",
+  "atk": 50,
+  "hp": 330,
+  "efectos": [
+   "Al ser invocado, gana Aura de Provocación y Aura Tóxica hasta el final del turno rival.",
+   "**Lomo de hongos**: cuando recibe daño de un ataque, un enemigo al azar recibe 1 Veneno. Máximo 3 veces por turno.",
+   "**Guardián del claro**: una vez por turno, cuando un ataque fuera a destruir a otro de tus monstruos, Gorumbak recibe ese golpe en su lugar, con 30 % menos de daño.",
+   "**Estallido de esporas**: una vez por turno, en tu turno, puedes pagar 3 de mana. Los enemigos que ya tenían Veneno reciben 80 de daño y luego todos los enemigos reciben 2 Venenos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Rakauro",
+  "tipo": "monstruo",
+  "costo": 3,
+  "img": "../imagenes/monstruos/rakauro.jpg",
+  "raza": "Humano",
+  "clase": "Berserker",
+  "elemento": "Natura",
+  "atk": 80,
+  "hp": 130,
+  "efectos": [
+   "Al ser invocado, gana 20 de ATK hasta el final del turno por cada otro monstruo de Natura en tu campo, hasta 60.",
+   "**Raíz firme**: con 50 % de su HP o más recibe 20 % menos de daño. Con menos, causa 30 % más de daño.",
+   "**Tatuajes vivos**: cuando sobrevive a un ataque, gana 20 de ATK mientras siga en el campo, hasta 60.",
+   "**Barrido del gran árbol**: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana. Su próximo ataque de este turno golpea a todos los enemigos con 80 % de su ATK y les aplica Debilidad por 1 turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Carmesius",
+  "tipo": "monstruo",
+  "costo": 9,
+  "img": "../imagenes/monstruos/carmesius.jpg",
+  "raza": "Vampiro",
+  "clase": "Nigromante",
+  "elemento": "Oscuridad",
+  "atk": 100,
+  "hp": 250,
+  "efectos": [
+   "Al ser invocado, revive a un monstruo a tu elección de costo 3 o menos de tu cementerio con 50 % de su HP.",
+   "**Libro de sangre**: cuando un monstruo de cualquier campo es destruido, tú y Carmesius recuperan 30 HP. Máximo 3 veces por turno.",
+   "**Pacto carmesí**: una vez por turno, en tu turno, puedes perder 60 HP para robar 1 carta y generar 2 de mana. No se acumula con otras copias.",
+   "**Llamado carmesí**: una vez por turno, en tu turno, puedes pagar 4 de mana para revivir en tu campo 1 monstruo de cada cementerio, de costo 6 o menos y que no sea Deidad, con 50 % de su HP y Aura de Vampirismo por 2 turnos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Calderyx",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/calderyx.jpg",
+  "raza": "Reptil",
+  "clase": "Ancestral",
+  "elemento": "Fuego",
+  "atk": 100,
+  "hp": 200,
+  "efectos": [
+   "Al ser invocado, aplica Quemadura por 2 turnos al enemigo con más ATK y gana Aura de Fuego por 2 turnos.",
+   "**Cuerpo de lava**: cuando un enemigo pierde HP por Quemadura, Calderyx recupera 30 de HP.",
+   "**Última erupción**: cuando es destruido, causa 100 de daño a todos los enemigos y les aplica Quemadura por 2 turnos.",
+   "**Anillo de magma**: una vez por turno, en tu turno, puedes pagar 4 de mana. Cada enemigo con Quemadura pierde 40 % de su HP máximo, hasta 160. Luego todos los enemigos reciben Quemadura por 2 turnos. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Halkyron",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/halkyron.jpg",
+  "raza": "Autómata",
+  "clase": "Cazador",
+  "elemento": "Fuego",
+  "atk": 90,
+  "hp": 160,
+  "efectos": [
+   "Al ser invocado, lanza 3 misiles a enemigos al azar. Cada uno causa 40 de daño.",
+   "**Mira térmica**: tiene 20 % más de probabilidad de golpe crítico, o 50 % más contra enemigos con Quemadura.",
+   "**Escuadrón de apoyo**: cuando otro de tus monstruos ataca a un enemigo, Halkyron le lanza 1 misil de 40 de daño. Máximo 3 veces por turno. No se acumula con otras copias.",
+   "**Bombardeo**: una vez por turno, en tu turno, puedes pagar 3 de mana para lanzar 5 misiles a enemigos al azar. Cada uno causa 50 de daño y Quemadura por 2 turnos. Sin enemigos, van al jugador rival. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Corvenath",
+  "tipo": "monstruo",
+  "costo": 4,
+  "img": "../imagenes/monstruos/corvenath.jpg",
+  "raza": "No Muerto",
+  "clase": "Asesino",
+  "elemento": "Oscuridad",
+  "atk": 80,
+  "hp": 140,
+  "efectos": [
+   "Al ser invocado, causa 50 de daño a un enemigo a tu elección, o 100 si hay 3 o más monstruos en tu cementerio.",
+   "**Alas de la cripta**: causa 30 % más de daño a enemigos con menor porcentaje de HP que él.",
+   "**Sin descanso**: una vez por duelo, en tu turno, si está en tu cementerio, puedes pagar 2 de mana para revivirlo con 50 % de su HP.",
+   "**Juicio descarnado**: una vez por turno, al inicio de tu fase de batalla, puedes pagar 3 de mana. Su próximo ataque de este turno ignora Provocación y tiene 20 de ATK más por cada monstruo en tu cementerio, hasta 100. Si destruye al enemigo, Corvenath recupera todo su HP. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Quelodron",
+  "tipo": "monstruo",
+  "costo": 7,
+  "img": "../imagenes/monstruos/quelodron.jpg",
+  "raza": "Reptil",
+  "clase": "Guardián",
+  "elemento": "Agua",
+  "atk": 60,
+  "hp": 350,
+  "efectos": [
+   "Al ser invocado, gana Aura de Provocación y Aura de Espinas hasta el final del turno rival.",
+   "**Caparazón de tormenta**: recibe 10 % menos de daño por cada monstruo en el campo rival, hasta 40 %.",
+   "**Marejada de púas**: una vez por turno, cuando recibe daño de un ataque y sobrevive, todos los enemigos reciben 40 de daño.",
+   "**Caída del coloso**: una vez por turno, en tu turno, puedes pagar 4 de mana para causar a todos los enemigos daño igual al 30 % del HP máximo de Quelodron, hasta 160, y aplicarles Agotamiento por 1 turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Tauroskar",
+  "tipo": "monstruo",
+  "costo": 5,
+  "img": "../imagenes/monstruos/tauroskar.jpg",
+  "raza": "Bestia",
+  "clase": "Berserker",
+  "elemento": "Hielo",
+  "atk": 100,
+  "hp": 170,
+  "efectos": [
+   "Al ser invocado, aplica Congelación por 1 turno al enemigo con más ATK.",
+   "**Furia del invierno**: gana 20 de ATK por cada enemigo con Congelación, hasta 60.",
+   "**Cadenas rotas**: una vez por turno, cuando destruye a un enemigo con su ataque, aplica Congelación por 1 turno a otro enemigo al azar y puede atacar 1 vez más.",
+   "**Hacha del alud**: una vez por turno, en tu turno, puedes pagar 3 de mana para causar a un enemigo daño igual al 120 % de su ATK. Si tenía Congelación, los demás enemigos reciben la mitad de ese daño y Congelación por 1 turno. No se acumula con otras copias."
+  ]
+ },
+ {
+  "nombre": "Leviatrón",
+  "tipo": "monstruo",
+  "costo": 8,
+  "img": "../imagenes/monstruos/leviatron.jpg",
+  "raza": "Autómata",
+  "clase": "Cazador",
+  "elemento": "Acero",
+  "atk": 120,
+  "hp": 220,
+  "efectos": [
+   "Al ser invocado, causa 60 de daño a todos los enemigos.",
+   "**Mandíbula hidráulica**: sus ataques causan 40 % más de daño a los enemigos con 50 % de su HP o menos.",
+   "**Reactor abisal**: una vez por turno, cuando destruye a un enemigo con su ataque, generas 2 de mana y recupera 20 % de su HP máximo.",
+   "**Rayo del abismo**: una vez por turno, en tu turno, puedes pagar 4 de mana para causar 200 de daño a un enemigo. Si lo destruye, el jugador rival recibe el daño sobrante, hasta 100. Si sobrevive, le aplica Encadenado por 1 turno. No se acumula con otras copias."
+  ]
+ },
+ {
   "nombre": "Magnastorm",
   "tipo": "reliquia",
   "costo": 2,
@@ -2700,6 +2887,54 @@ const CARTAS=[
   ]
  },
  {
+  "nombre": "Jaderon",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/jaderon.jpg",
+  "efectos": [
+   "El portador gana 60 de HP máximo.",
+   "Jade vivo: al final de cada turno, propio y rival, el portador recupera 20 de HP, o 40 si es Dragón o de Natura.",
+   "Sello de jade: una vez por turno, cuando el portador fuera a recibir una Maldición, no la recibe y gana Aura de Armadura del 30 % hasta el final del turno rival.",
+   "Orden del general: una vez por turno, en tu turno, puedes pagar 3 de mana. Todos tus monstruos ganan Aura de Armadura del 30 % hasta el final del turno rival y un enemigo a tu elección recibe daño igual al 40 % del HP máximo del portador, hasta 160."
+  ]
+ },
+ {
+  "nombre": "Behemor",
+  "tipo": "reliquia",
+  "costo": 4,
+  "img": "../imagenes/reliquias/behemor.jpg",
+  "efectos": [
+   "El portador gana 20 de ATK, o 30 si es Demonio o de Fuego.",
+   "Filo ardiente: una vez por turno, cuando el portador causa daño a un enemigo con un ataque, le aplica Quemadura por 2 turnos. Si ya la tenía, recibe 50 de daño.",
+   "Fuego voraz: una vez por turno, cuando el portador destruye a un enemigo con su ataque, los demás enemigos reciben 60 de daño y el portador recupera 20 % de su HP máximo.",
+   "Ofrenda infernal: una vez por turno, en tu turno y antes de atacar, puedes sacrificar otro monstruo tuyo. El portador gana el 50 % del ATK de ese monstruo mientras lleve a Behemor, hasta 100 en total, y este turno ataca 1 vez más."
+  ]
+ },
+ {
+  "nombre": "Zarcelion",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/zarcelion.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK, o 30 si es Mago o de Natura.",
+   "Savia antigua: una vez por turno, cuando lanzas un Hechizo, tu monstruo con menor porcentaje de HP recupera 60 de HP.",
+   "Raíces de sombra: una vez por turno, cuando el portador causa daño a un enemigo con un ataque, le aplica Encadenado por 1 turno.",
+   "Florecer de la gema: una vez por turno, en tu turno, puedes pagar 3 de mana para causar 60 de daño a todos los enemigos. Todos tus monstruos recuperan 60 de HP."
+  ]
+ },
+ {
+  "nombre": "Nevaskar",
+  "tipo": "reliquia",
+  "costo": 3,
+  "img": "../imagenes/reliquias/nevaskar.jpg",
+  "efectos": [
+   "El portador gana 10 de ATK y 40 de HP máximo.",
+   "Abrigo del norte: el portador recibe 10 % menos de daño y no puede recibir Congelación ni Debilidad.",
+   "Hombreras de púas: una vez por turno, cuando el portador recibe daño de un ataque, el atacante recibe 40 de daño y Agotamiento por 1 turno.",
+   "Grito del jefe de guerra: una vez por turno, en tu turno, puedes pagar 2 de mana. El portador gana Aura de Provocación y Aura de Armadura del 30 % hasta el final del turno rival, y todos tus monstruos ganan 20 de ATK hasta el final del turno."
+  ]
+ },
+ {
   "nombre": "Necromantis",
   "tipo": "hechizo",
   "costo": 1,
@@ -3069,6 +3304,54 @@ const CARTAS=[
    "Quita Aura de Escudo Sagrado y Aura de Armadura a todos los enemigos y les causa 100 de daño.",
    "Destruye a un enemigo a tu elección.",
    "Una vez por duelo: destruye todas las Reliquias rivales. Luego causa 150 de daño a todos los enemigos, más 30 por cada Reliquia destruida, hasta 240."
+  ]
+ },
+ {
+  "nombre": "Dados de Jade",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/dados-de-jade.jpg",
+  "efectos": [
+   "Lanza 1 dado: causa 30 de daño por punto a un enemigo a tu elección (de 30 a 180).",
+   "Lanza 2 dados: todos tus monstruos recuperan 10 de HP por punto (de 20 a 120). Si salen iguales, robas 2 cartas.",
+   "Lanza 2 dados: todos los enemigos reciben 10 de daño por punto (de 20 a 120). Si salen iguales, también reciben Encadenado por 1 turno.",
+   "Una vez por duelo: lanza 3 dados y cada uno te da un premio. Con 1 o 2, robas 2 cartas. Con 3 o 4, generas 3 de mana. Con 5 o 6, causas 120 de daño a todos los enemigos."
+  ]
+ },
+ {
+  "nombre": "Cepo Infernal",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/cepo-infernal.jpg",
+  "efectos": [
+   "Causa 50 de daño a un enemigo a tu elección y le aplica Encadenado por 1 turno.",
+   "Causa 80 de daño a un enemigo a tu elección y le aplica Sangrado y Quemadura por 2 turnos.",
+   "Arma un cepo: el primer enemigo que ataque en el próximo turno rival recibe antes 160 de daño. Si sobrevive, su ataque continúa.",
+   "Una vez por duelo: causa 120 de daño a hasta 2 enemigos a tu elección y les aplica Encadenado por 2 turnos."
+  ]
+ },
+ {
+  "nombre": "Lluvia de Gracia",
+  "tipo": "hechizo",
+  "costo": 2,
+  "img": "../imagenes/hechizos/lluvia-de-gracia.jpg",
+  "efectos": [
+   "Un monstruo tuyo a tu elección recupera 150 de HP.",
+   "Todos tus monstruos recuperan 60 de HP y tú recuperas 60 HP.",
+   "Quita todas las Maldiciones de tus monstruos y cada uno recupera 80 de HP.",
+   "Una vez por duelo: todos tus monstruos recuperan todo su HP y tú recuperas 150 HP."
+  ]
+ },
+ {
+  "nombre": "Orbe del Vendaval",
+  "tipo": "hechizo",
+  "costo": 3,
+  "img": "../imagenes/hechizos/orbe-del-vendaval.jpg",
+  "efectos": [
+   "Causa 80 de daño a un enemigo a tu elección y le quita todas sus Auras.",
+   "Un enemigo a tu elección de costo 5 o menos vuelve a la mano de su dueño.",
+   "Causa 70 de daño a todos los enemigos. Tus monstruos ganan Aura de Evasión hasta el final del turno rival.",
+   "Una vez por duelo: hasta 2 enemigos a tu elección, de cualquier costo, vuelven a la mano de su dueño."
   ]
  }
 ];

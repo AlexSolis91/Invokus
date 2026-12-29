@@ -18,7 +18,7 @@ const hechos={};
 /* Fuerza de una exclusiva según su %, en la misma escala que fuerza() */
 const FUERZA_JEFE={1:2,3:1,4:0,5:-1};
 /* Exclusivas que un duelista de ese nivel puede usar junto a s */
-const suerte=c=>typeof COFRES==='undefined'?0:suerteDe(c.nombre),permitida=(c,s,nivel)=>{const x=suerte(c);return c.raza!=='Deidad'&&(!x||x>1&&nivel>=(x===3?2:1)&&nivel<JEFE&&(c.tipo==='monstruo'?c.elemento===s.elemento||c.raza===s.raza:temas(c).some((x,i)=>x&&temas(s)[i])))};
+const suerte=c=>typeof COFRES==='undefined'?0:suerteDe(c.nombre),permitida=(c,s,nivel)=>{const x=suerte(c);return c.raza!=='Deidad'&&!(x&&guardada(c.nombre))&&(!x||x>1&&nivel>=(x===3?2:1)&&nivel<JEFE&&(c.tipo==='monstruo'?c.elemento===s.elemento||c.raza===s.raza:temas(c).some((x,i)=>x&&temas(s)[i])))};
 /* Cartas principales de un jefe: sus monstruos muy buenos (1 %); si solo tiene una, la alterna con la de JEFE_PROPIO */
 const principales=j=>{const D=COFRES[j]||{cartas:[]},m=[...(D.deidades||[]),...D.cartas.filter(x=>x[1]===1&&C(x[0]).tipo==='monstruo').map(x=>x[0])];return m.length>1?m:[...m,JEFE_PROPIO[j].mazo]};
 const principal=j=>{const l=principales(j);return l[Math.floor(Math.random()*l.length)]},jefeDe=n=>exclusivaDe(n)||Object.keys(JEFE_PROPIO).find(j=>JEFE_PROPIO[j].mazo===n);
@@ -49,5 +49,5 @@ addEventListener('message',e=>{if(marco&&e.source===marco.contentWindow){if(e.da
 /* suelto: mazo elegido en el Duelo rápido de la portada; no da premios ni cambia la partida */
 /* guia: duelo de práctica del tutorial, con los HP del rival */
 function duelo(n,k,serie,D,guia,suelto){cada=serie;BANDA.pausa();if(window.RAPIDO&&!window.DUELO_AUTO){const g=guia||Math.random()<.6?0:1;serie?.(g);BANDA.sigue();return Promise.resolve(serie?null:g)}const v=nivelDe(k,D);
- return new Promise(r=>{avisa=r;abreMarco('Duelo contra '+(D?.n||n),'duelo.html#reto='+encodeURIComponent(JSON.stringify({guia,suelto:!!suelto,mio:guia?Mazos.primero(G.inicial):MAZO.paraDuelo(suelto),yo:apodo(),cara:caraHeroe(),heroe:heroe(),rival:D?.n||n,caraRival:D?.img?'../imagenes/npc/'+D.img:'',cartas:mazo(n,v),auto:window.DUELO_AUTO||false,sigue:serie?PREMIOS.fijo.oro:0})))})}
+ return new Promise(r=>{avisa=r;abreMarco('Duelo contra '+(D?.n||n),'duelo.html#reto='+encodeURIComponent(JSON.stringify({guia,suelto:!!suelto,mio:guia?Mazos.primero(G.inicial):MAZO.paraDuelo(suelto),yo:apodo(),cara:caraHeroe(),heroe:heroe(),rival:D?.n||n,caraRival:D?.img?'../imagenes/npc/'+D.img:'',cartas:mazo(n,v),auto:window.DUELO_AUTO||false,sigue:serie?PREMIOS.fijo.oro:0,exp:guia||suelto?null:{g:EXP[k]||EXP.duelo,t:G.exp,s:Array.from({length:nivel()+40},(_,i)=>sumaNivel(i+1))}})))})}
 return {principal,principales,ARMA,hechos,duelo,rapido,mazo,nivelDe,DIFICULTAD,abierto:()=>!!marco}})();
