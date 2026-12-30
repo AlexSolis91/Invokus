@@ -13,7 +13,7 @@ const VENTAJA={Fuego:['Aire','Hielo'],Agua:['Fuego','Acero'],Tierra:['Fuego','Ra
    prueba de lógica (INVOKUS_BASE=1, con valores-base.json) y b el del juego. */
 const BASE=typeof process!=='undefined'&&process.env&&process.env.INVOKUS_BASE==='1',V=(a,b)=>BASE?a:b;
 if(BASE){const v=require('../../pruebas/valores-base.json');for(const n in v)if(DEF[n])DEF[n]={...DEF[n],atk:v[n][0],hp:v[n][1]}}
-const HP=1000,MANA=10,MANA_PRIMERO=8/* mana de quien empieza en su primer turno */,CONTROL=['Encadenado','Incitar','Congelación','Confusión','Posesión'];
+const HP=1000,MANA=10,MANA_PRIMERO=8/* mana de quien empieza en su primer turno */,MANA_TURNO=4,CARTAS_TURNO=2/* cartas que se pueden jugar de la mano en cada turno propio */,CONTROL=['Encadenado','Incitar','Congelación','Confusión','Posesión'];
 const LIMITE=['Necromantis','Cáliz de la Vida','Espíritu Yamikai','Orbe de Viridia','Pacto de Sangre y Muerte','Bola de Fuego','Aliento de la Destrucción','Oráculo del Destino','Irrupción Cristalina','Cartomancia Astral','Brindis Ponzoñoso','Zarpazo Salvaje','Esfera del Vacío','Danza del Dragón','Contragolpe Ígneo','Brazo de Hierro','Lanza del Ocaso','Plaga Subterránea','Decreto de Guerra','Calavera Maldita','Loto Fulminante','Espiral Esmeralda','Red de Plasma','Filo Quebrantacielos','Dados de Jade','Cepo Infernal','Lluvia de Gracia','Orbe del Vendaval'];
 const ORDEN=[2,1,3,0,4];
 const red=x=>BASE?Math.floor(x+.5+1e-9):x>0?Math.max(10,Math.floor(x/10+.5+1e-9)*10):0;
@@ -1285,7 +1285,9 @@ function* cenizas(E,p){const m=tiene(E,p,'Cinerath',3)[0],j=E.j[p],q=1-p,h=j.tum
  for(let i=0;i<l.length;i++){const v=mons(E,q);if(!v.length)return;const t=uno(E,v),f=t.f;yield* bola(E,m,t,n);if(t.f&&t.f===f)yield* maldecir(E,t,'Quemadura',{turnos:2})}}
 
 /* ---------- Acciones ---------- */
-function legales(E){const p=E.turno,q=1-p,j=E.j[p],o=[];
+const JUGAR=['invocar','equipar','hechizo'],quedan=(E,p)=>Math.max(0,CARTAS_TURNO-(E.usos[p+':cartas']||0)),juega=(E,p)=>{E.usos[p+':cartas']=(E.usos[p+':cartas']||0)+1};
+function legales(E){const l=posibles(E);return quedan(E,E.turno)?l:l.filter(o=>!JUGAR.includes(o.t))}
+function posibles(E){const p=E.turno,q=1-p,j=E.j[p],o=[];
  if(E.fase==='batalla'){
   for(const m of j.m){if(!m||!puedeAtacar(E,m))continue;
    if(m.f.mald.Confusión){if(objetivos(E,m).length||!mons(E,q).length)o.push({t:'atacar',id:m.id,a:'azar'});continue}
@@ -1453,9 +1455,9 @@ function* resolver(E,x){const p=E.turno,q=1-p,j=E.j[p];
  if(x.t==='equipar'||x.t==='hechizo'||x.t==='invocar'&&['normal','mitad'].includes(x.modo))usar(E,p+':jugadas');
  if(x.t==='invocar'){if(x.modo==='gratis')usar(E,p+':gamasil');if(x.modo==='sacrificio'){const [s]=yield* elegir(E,p,'Nautilus: elige qué monstruo de Agua sacrificar',mons(E,p).filter(tributo),{ia:'sacrificio'});if(!s)return;yield* sacrificar(E,s)}
   if(x.modo==='ofrenda'){const [s]=yield* elegir(E,p,'Dracodarkness: elige qué monstruo de Oscuridad o Dragón destruir',mons(E,p).filter(estirpe),{min:0,ia:'sacrificio'});if(!s||!(yield* destruir(E,s,{}))||!libres(j.m)||!j.mano.includes(c))return}
-  yield* mana(E,p,-x.costo);sacar(j.mano,c);yield* invocar(E,c,p,{mitad:x.modo==='mitad',pagado:x.modo==='normal',pos:x.pos});return}
- if(x.t==='equipar'){yield* mana(E,p,-x.costo);sacar(j.mano,c);yield* equipar(E,c,p,buscar(E,x.a));return}
- if(x.t==='hechizo'){E.usos[p+':conjuros']=(E.usos[p+':conjuros']||0)+1;yield* mana(E,p,-x.costo);sacar(j.mano,c);const i=hueco(j.a);c.f={de:p,pos:i,hechizo:true};j.a[i]=c;yield {ev:'hechizo',c:c.id,j:p,modo:x.modo};
+  juega(E,p);yield* mana(E,p,-x.costo);sacar(j.mano,c);yield* invocar(E,c,p,{mitad:x.modo==='mitad',pagado:x.modo==='normal',pos:x.pos});return}
+ if(x.t==='equipar'){juega(E,p);yield* mana(E,p,-x.costo);sacar(j.mano,c);yield* equipar(E,c,p,buscar(E,x.a));return}
+ if(x.t==='hechizo'){juega(E,p);E.usos[p+':conjuros']=(E.usos[p+':conjuros']||0)+1;yield* mana(E,p,-x.costo);sacar(j.mano,c);const i=hueco(j.a);c.f={de:p,pos:i,hechizo:true};j.a[i]=c;yield {ev:'hechizo',c:c.id,j:p,modo:x.modo};
   for(const m of tiene(E,p,'Dark Castus',2))if((m.f.paginas||0)<5){m.f.paginas=(m.f.paginas||0)+1;yield {ev:'contador',c:m.id,k:'Páginas'}}
   for(const m of tiene(E,p,'Fulgoroth',1)){if(!m.f||!mons(E,q).length||!usar(E,m.id+':runas',2))continue;yield {ev:'efecto',c:m.id};const [t]=yield* elegir(E,p,'Fulgoroth: elige a quién aplicar Agotamiento',mons(E,q),{ia:'agotar'});if(t)yield* maldecir(E,t,'Agotamiento',{turnos:2})}
   if(E.usos[p+':conjuros']===1)for(const k of tiene(E,q,'Runakhar',2).slice(0,1)){yield {ev:'efecto',c:k.id};yield* danarJ(E,p,50,{tipo:'efecto'});if(E.j[q].mazo.length)yield* robar(E,q,1)}
@@ -1680,7 +1682,7 @@ function* salirBatalla(E){const p=E.turno,q=1-p,j=E.j[p];
 function* inicioTurno(E){const p=E.turno,q=1-p,j=E.j[p];E.fase='inicio';E.usos={};E.invocados=[0,0];
  for(const m of mons(E,p)){m.f.ataques=0;m.f.extra=0;if(m.f.auras.Sigilo){delete m.f.auras.Sigilo;m.f.sinSigilo=E.num+1}}
  yield {ev:'turno',j:p,n:E.num};
- yield* mana(E,p,2);yield* robar(E,p,1);
+ yield* mana(E,p,MANA_TURNO);yield* robar(E,p,1);
  for(const m of tiene(E,p,'Vanargand'))yield* cadena(E,m);
  {const s=tiene(E,p,'Sylvaron',1)[0];if(s)yield* mana(E,p,Math.min(2,mons(E,p).filter(m=>elem(m)==='Natura').length-1))}
  for(const c of j.tumba.slice())if(E.partida[c.id+':jinete']===1){delete E.partida[c.id+':jinete'];yield* revivir(E,c,p,1)} /* Meltus Secreta */
@@ -1815,7 +1817,7 @@ function comprobar(E){const [a,b]=E.j;if(!E.fin&&(a.caido||b.caido))E.fin={gana:
 function crear(mazos,semilla,empieza,heroes=[]){const E={heroe:[0,1].map(p=>typeof heroes[p]==='string'?Object.hasOwn(PJ,heroes[p])?PJ[heroes[p]]:null:heroes[p]||null),sem:semilla|0,uid:0,num:1,turno:0,fase:'inicio',usos:{},invocados:[0,0],partida:{},alFinal:[],fin:null,
   j:[0,1].map(()=>({hp:HP,mana:MANA,veneno:0,caido:false,mazo:[],mano:[],tumba:[],m:Array(5).fill(null),a:Array(5).fill(null)}))};
  mazos.forEach((l,p)=>{E.j[p].mazo=l.map(x=>{if(!DEF[x.n])throw Error('Carta desconocida: '+x.n);return nueva(E,x.n,x.r||0,p)});mezclar(E,E.j[p].mazo)});
- E.turno=E.empezo=empieza!=null?empieza:azar(E)<.5?0:1;E.j[E.empezo].mana=MANA_PRIMERO-2;return E}
+ E.turno=E.empezo=empieza!=null?empieza:azar(E)<.5?0:1;E.j[E.empezo].mana=MANA_PRIMERO-MANA_TURNO;return E}
 function* partida(E){yield {ev:'moneda',j:E.empezo};
  for(const p of [E.empezo,1-E.empezo]){const j=E.j[p];for(let i=0;i<(p===E.empezo?4:5);i++)j.mano.push(j.mazo.pop())}
  yield {ev:'manos'};
@@ -1828,6 +1830,6 @@ function* partida(E){yield {ev:'moneda',j:E.empezo};
   E.num++;E.turno=1-E.turno}
  yield {ev:'fin',gana:E.fin.gana};return E}
 
-const api={merma,poderCastus,pj,pjListo,herida,afin,marcadores,precio,intocable,noMuerto,cobro,tiene,costoHechizo,salvaciones,ataquesDe,provoca,DEF,VENTAJA,HP,MANA,CONTROL,crear,partida,hacer,legales,comprobar,atk,hp,hpMax,critico,factor,relacion,buscar,mons,relis,equipadas,def,esMon,esRel,esHec,elem,mezclar,azar,inicioTurno,finTurno,entrarBatalla,salirBatalla,invocar,equipar,aura,maldecir,destruir,golpe,atacar,furioso,callado,listo,finRival,nueva,puedeAtacar,objetivos,robar,descartar,curarM,rafaga};
+const api={quedan,CARTAS_TURNO,MANA_TURNO,merma,poderCastus,pj,pjListo,herida,afin,marcadores,precio,intocable,noMuerto,cobro,tiene,costoHechizo,salvaciones,ataquesDe,provoca,DEF,VENTAJA,HP,MANA,CONTROL,crear,partida,hacer,legales,comprobar,atk,hp,hpMax,critico,factor,relacion,buscar,mons,relis,equipadas,def,esMon,esRel,esHec,elem,mezclar,azar,inicioTurno,finTurno,entrarBatalla,salirBatalla,invocar,equipar,aura,maldecir,destruir,golpe,atacar,furioso,callado,listo,finRival,nueva,puedeAtacar,objetivos,robar,descartar,curarM,rafaga};
 if(typeof module!=='undefined')module.exports=api;else raiz.Motor=api;
 })(typeof window!=='undefined'?window:globalThis);

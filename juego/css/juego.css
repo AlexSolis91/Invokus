@@ -382,7 +382,7 @@ b.bien,th.bien{color:#7df5a8}b.mal,th.mal{color:#ff9a9a}
 #pRival{right:calc(2px - var(--br));top:calc(2px - var(--bt));transform:scale(var(--bz));transform-origin:100% 0}
 .poder{left:calc(4px - var(--bl));top:calc(618px + var(--bb));transform:scale(var(--bz));transform-origin:-2px 138px}
 .fases{right:calc(14px - var(--br));transform:translateY(-50%) scale(var(--bz));transform-origin:100% 50%}
-.faltan{right:calc(14px - var(--br));transform:scale(var(--bz));transform-origin:100% 57px}
+.faltan{right:calc(14px - var(--br));top:calc(379px - (var(--hf,53px)/2 + 8px)*var(--bz));transform:translateY(-100%) scale(var(--bz));transform-origin:100% 100%}
 .utiles{right:calc(14px - var(--br));bottom:calc(14px - var(--bb));transform:scale(var(--bz));transform-origin:100% 100%}
 .vista{left:calc(14px - var(--bl));top:calc(14px - var(--bt));transform:scale(var(--bv));transform-origin:0 0;max-height:calc((736px + var(--bt) + var(--bb) - 134px*var(--bz))/var(--bv))}
 .placa-hp{left:calc(62px - var(--bl));bottom:calc(136px*var(--bz) - var(--bb))}.placa-hp.rival{right:calc(62px - var(--br));top:calc(138px*var(--bz) - var(--bt))}

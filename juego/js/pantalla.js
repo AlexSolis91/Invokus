@@ -465,13 +465,13 @@ function preguntar(q){espero=q;const pr=new Promise(r=>resolver=r);
  marcar();return pr}
 /* Práctica del tutorial: cada jugada nueva se explica la primera vez que se puede hacer. No detiene el juego */
 const visto=new Set(),CONSEJOS=[
- ['invocar',o=>o.invocar&&!Motor.mons(E,0).length,'Estas son tus cartas. La llama azul es su costo de mana. Toca un monstruo iluminado e invócalo.','#mano'],
+ ['invocar',o=>o.invocar&&!Motor.mons(E,0).length,'Estas son tus cartas. La llama azul es su costo de mana. Puedes jugar hasta 2 por turno. Toca un monstruo iluminado e invócalo.','#mano'],
  ['equipar',o=>o.equipar&&E.fase!=='batalla','Las Reliquias fortalecen a un monstruo: toca la carta y luego a quién dársela.','#mano'],
  ['hechizo',o=>o.hechizo&&E.fase!=='batalla','Los Hechizos hacen su efecto al momento y después van al cementerio.','#mano'],
  ['batalla',o=>o.batalla&&Motor.mons(E,0).length,'Cuando termines de preparar tu campo, toca «Ir a batalla».','#fases'],
  ['atacar',o=>o.atacar,'Toca a tu monstruo y luego a su objetivo. Si el rival no tiene monstruos, le pegas directo a su HP.','#mesa'],
  ['ganar',o=>o.principal2,'Ganas cuando el HP del rival llega a 0. Al terminar de atacar, sigue con el botón de la derecha.','#pRival'],
- ['fin',o=>o.fin,'Si ya no quieres jugar cartas, termina tu turno. En cada turno robas 1 carta y generas 2 de mana.','#fases']];
+ ['fin',o=>o.fin,'Si ya no quieres jugar cartas, termina tu turno. En cada turno robas 1 carta y generas 4 de mana.','#fases']];
 function guiar(q){const viejo=$('guiaD');if(q.q!=='accion')return;const o=Object.fromEntries(q.ops.map(x=>[x.t,1])),c=CONSEJOS.find(([k,f])=>!visto.has(k)&&f(o));document.querySelectorAll('.senalado').forEach(x=>x.classList.remove('senalado'));viejo?.remove();if(!c)return;visto.add(c[0]);
  const d=document.createElement('div');d.id='guiaD';d.setAttribute('role','status');d.innerHTML=`<img src="${RETO.caraRival}" alt=""><p></p>`;d.lastChild.textContent=c[2]+(c[3]==='#mano'&&matchMedia('(hover:none)').matches?' El primer toque la muestra; el segundo la juega.':'');campo.append(d);document.querySelector(c[3])?.classList.add('senalado')}
 function responde(x){const r=resolver;if(!r)return;ultimoAtaque={id:null,n:0};resolver=null;espero=null;sel=null;$('peticion').hidden=true;$('ventana').hidden=true;marcar();r(x)}
@@ -483,7 +483,10 @@ function estadoAtaque(c){if(!E||E.fin||E.turno!==0||E.fase!=='batalla'||!c.f||c.
 function marcarAtaques(){let faltan=0,hay=false;for(const p of piezas.values()){const e=estadoAtaque(p.c),cl=p.el.classList,k=e?e.join():'';if(e){hay=true;if(e[0]==='listo')faltan++}
   if(p.ataque===k)continue;p.ataque=k;p.el.querySelector('.turno-at')?.remove();for(const x of ['listo','ataco','nopuede'])cl.toggle(x,e?.[0]===x);if(!e)continue;
   p.el.insertAdjacentHTML('beforeend',`<span class="turno-at">${e[0]==='listo'?ESPADA+(e[1]>1?`<b>×${e[1]}</b>`:''):e[0]==='ataco'?'Ya atacó':'No puede'}</span>`)}
- const n=$('faltan');n.hidden=!hay;n.innerHTML=faltan?`${ESPADA}<b>${faltan}</b> por atacar`:'Nadie más puede atacar';n.classList.toggle('cero',!faltan)}
+ const n=$('faltan'),mia=E.turno===0&&!E.fin&&/^principal/.test(E.fase);if(mia&&!hay){const k=Motor.quedan(E,0);n.hidden=false;n.innerHTML=k?`<b>${k}</b> ${k>1?'cartas':'carta'} por jugar`:'Ya jugaste 2 cartas';n.classList.toggle('cero',!k);return}
+ n.hidden=!hay;n.innerHTML=faltan?`${ESPADA}<b>${faltan}</b> por atacar`:'Nadie más puede atacar';n.classList.toggle('cero',!faltan)}
+/* El aviso va siempre encima de los botones de la fase, sean uno o varios */
+new ResizeObserver(([e])=>campo.style.setProperty('--hf',e.target.offsetHeight+'px')).observe($('fases'));
 /* Resalta lo que se puede tocar en este momento */
 function marcar(){pintaPoder();marcarAtaques();campo.querySelectorAll('.pronostico').forEach(x=>x.remove());
  const ops=espero?.q==='accion'?espero.ops:[],en=espero?.q==='elegir'&&!$('peticion').hidden?new Set(espero.ops):null;
@@ -498,7 +501,7 @@ function tocarMano(c,b,ev){suena('toque');if(dedo(ev,c.id)){ver(c);return}if(esp
  if(!ops.length){b.animate([{marginLeft:0},{marginLeft:'-7px'},{marginLeft:'7px'},{marginLeft:0}],260);return porQueNo(c)}
  if(esRel(c)){b.classList.add('tomada');if(ops.length===1&&Motor.mons(E,0).length===1)return responde(ops[0]);sel={id:c.id,c,t:'equipar',ops};peticion(`¿A quién equipas ${c.n}?`,'Cancelar',soltar);return marcar()}
  if(ops.length===1&&ops[0].t==='invocar')return responde(ops[0]);menu(c,ops)}
-function porQueNo(c){const j=E.j[0],d={...defi(c)};if(Motor.esHec(c))d.costo=Motor.costoHechizo(E,c,0);else d.costo=Motor.cobro(E,0,Motor.precio(E,c));let t='No puedes jugarla ahora.';if(E.fase==='batalla')t='Las cartas se juegan en las fases principales.';else if(j.mana<d.costo)t=`Necesitas ${d.costo} de mana y tienes ${j.mana}.${recargo()?' Obsidrax encarece tu primera carta.':''}`;
+function porQueNo(c){const j=E.j[0],d={...defi(c)};if(Motor.esHec(c))d.costo=Motor.costoHechizo(E,c,0);else d.costo=Motor.cobro(E,0,Motor.precio(E,c));let t='No puedes jugarla ahora.';if(E.fase==='batalla')t='Las cartas se juegan en las fases principales.';else if(E.turno===0&&!Motor.quedan(E,0))t='Ya jugaste 2 cartas en este turno.';else if(j.mana<d.costo)t=`Necesitas ${d.costo} de mana y tienes ${j.mana}.${recargo()?' Obsidrax encarece tu primera carta.':''}`;
  else if(esMon(c)&&!j.m.includes(null))t='No tienes casillas de monstruo libres.';else if(!esMon(c)&&!j.a.includes(null))t='No tienes casillas libres en la segunda fila.';else if(esRel(c))t='Necesitas un monstruo para equiparla.';else if(!esMon(c))t='Ninguno de sus efectos se puede usar ahora.';
  peticion(t,null);clearTimeout(porQueNo.t);porQueNo.t=setTimeout(()=>{if(!sel&&espero?.q==='accion')$('peticion').hidden=true},1900)}
 function tocarCampo(p,ev){const id=p.c.id;if(!espero){if(ev.pointerType==='touch')ver(p.c);return}
