@@ -2,6 +2,8 @@
    La copia del navegador sigue siendo la principal mientras se juega; aquí se sube cada minuto si cambió, al ocultar la página y al cerrar sesión.
    konvokus.nube = {uid, rev: última versión de la cuenta que conoce este navegador, sucio: hay avance sin subir, equipo} */
 const NUBE=(()=>{
+/* La misma ?v= de esta página, para no juntar una conexión vieja con un juego nuevo */
+const VERSION=(document.currentScript?.src.match(/\?v=\d+/)||[''])[0];
 const K='konvokus.nube',lee=k=>{try{return localStorage.getItem(k)}catch{return null}},pon=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
 const falsa=location.protocol==='file:'&&location.search.includes('nubefalsa'),hay=falsa||!!NUBE_CONFIG&&location.protocol!=='file:';
 let M;try{M=JSON.parse(lee(K))||{}}catch{M={}}M.equipo??=Math.random().toString(36).slice(2,12);const anota=()=>pon(K,JSON.stringify(M));
@@ -18,7 +20,7 @@ const resumen=(g,t)=>`<b>${esc(g.nombre)}</b> · Nivel ${nivelDe(g.exp)}<br>${Ob
 const tranquila=()=>$('velo').hidden&&$('apertura').hidden&&!DUELOS.abierto()&&(libre||document.body.classList.contains('en-portada'));
 const calma=()=>new Promise(r=>{const ve=()=>tranquila()?r():setTimeout(ve,400);ve()});
 const recarga=()=>{cerrada=true;location.reload()};
-function pinta(){for(const b of document.querySelectorAll('[data-nube]'))b.textContent=yo?'Mi cuenta':'Entrar con Google';const b=$('bSesion');b.classList.toggle('conectada',!!yo)}
+function pinta(){for(const b of document.querySelectorAll('[data-nube]'))b.textContent=yo?'Mi cuenta':'Entrar con Google';const b=$('bSesion');b.classList.toggle('conectada',!!yo);CHAT.cambia()}
 /* La foto solo se usa cuando ya cargó, para que nunca quede un hueco */
 function traeFoto(){foto='';const u=yo?.foto;if(!u)return pintaCara();const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>{if(yo?.foto===u){foto=u;pintaCara()}};i.onerror=pintaCara;i.src=u}
 /* guarda() del tablero avisa aquí con lo de antes y lo de ahora */
@@ -59,10 +61,10 @@ async function abreVentana(portada){
  if(o===1){const ok=await sube();if(!espera)await ventana(ok?'<h2>Partida guardada</h2><p>Tu avance está seguro en tu cuenta.</p>':`<h2>No se guardó</h2><p>${estado||'Primero comienza tu aventura.'}</p>`,[['Continuar',1]])}
  if(o===2)await sale();if(o===3)alInicio()}
 async function inicia(){pinta();if(!hay)return avisaLista();
- try{if(falsa){await new Promise((r,x)=>{const s=document.createElement('script');s.src='../pruebas/nube-falsa.js';s.onload=r;s.onerror=x;document.head.append(s)});N=window.NUBE_FALSA}else N=await plazo((await import('./nube-supabase.js')).conecta(NUBE_CONFIG))}catch(e){console.warn('Cuenta:',e.message);estado='Sin conexión con tu cuenta.';return avisaLista()}
+ try{if(falsa){await new Promise((r,x)=>{const s=document.createElement('script');s.src='../pruebas/nube-falsa.js';s.onload=r;s.onerror=x;document.head.append(s)});N=window.NUBE_FALSA}else N=await plazo((await import('./nube-supabase.js'+VERSION)).conecta(NUBE_CONFIG))}catch(e){console.warn('Cuenta:',e.message);estado='Sin conexión con tu cuenta.';return avisaLista()}
  N.alCambiar(async u=>{yo=u;pinta();traeFoto();if(u)await intenta();avisaLista()});
  setInterval(()=>{if(M.sucio&&!document.hidden)sube()},6e4);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(M.sucio)sube()}else intenta()});addEventListener('online',()=>{if(!foto)traeFoto();intenta()})}
-return {hay,inicia,cambio,entra,abre:abreVentana,sube,pinta,empieza(){jugando=true},get cerrada(){return cerrada},get yo(){return yo},get foto(){return foto},
+return {hay,inicia,cambio,entra,abre:abreVentana,sube,pinta,empieza(){jugando=true},get cerrada(){return cerrada},get yo(){return yo},get foto(){return foto},get api(){return N},
  /* Abierto desde el disco es la copia de trabajo: ahí también se puede acelerar */
  get veloz(){return yo?CUENTAS_VELOCES.includes(yo.uid):location.protocol==='file:'&&!falsa},
  /* Antes de jugar: si este navegador tiene sesión, espera un momento a saber si hay avance de otro equipo */

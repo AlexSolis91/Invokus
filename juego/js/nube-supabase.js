@@ -10,4 +10,11 @@ export async function conecta({url,clave}){
   entra:async()=>ya(await s.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname.replace(/\/$/,'/index.html'),queryParams:{prompt:'select_account'}}})),
   sale:async()=>{const {error}=await s.auth.signOut({scope:'local'});if(error)throw error},
   lee:async uid=>fila(ya(await s.from('partidas').select('*').eq('uid',uid).maybeSingle())),
-  async guarda(uid,d,base){const r=ya(await s.rpc('guardar_partida',{p_datos:d.datos,p_nombre:d.nombre,p_heroe:d.heroe,p_nivel:d.nivel,p_equipo:d.equipo,p_base:base}));return 'choque' in r?{choque:fila(r.choque)}:r}}}
+  async guarda(uid,d,base){const r=ya(await s.rpc('guardar_partida',{p_datos:d.datos,p_nombre:d.nombre,p_heroe:d.heroe,p_nivel:d.nivel,p_equipo:d.equipo,p_base:base}));return 'choque' in r?{choque:fila(r.choque)}:r},
+  /* Chat global. Tablas y reglas: herramientas/supabase-chat.sql */
+  chat:(()=>{let canal;const pide=async(f,x)=>ya(await s.rpc(f,x));return {
+   lee:async()=>ya(await s.from('chat_mensajes').select('id,uid,nombre,heroe,nivel,texto,borrado,cuando').order('id',{ascending:false}).limit(80)),
+   envia:t=>pide('chat_enviar',{p_texto:t}),presente:l=>pide('chat_presente',{p_lista:l}),reporta:i=>pide('chat_reportar',{p_id:i}),modera:(i,m)=>pide('chat_moderar',{p_id:i,p_minutos:m}),
+   adios:()=>pide('chat_se_va').catch(()=>{}),
+   escucha(f,estado){canal=s.channel('chat-global').on('postgres_changes',{event:'*',schema:'public',table:'chat_mensajes'},x=>{if(x.new?.id)f(x.new)}).subscribe(e=>estado(e==='SUBSCRIBED'))},
+   para(){if(canal)s.removeChannel(canal);canal=null}}})()}}
