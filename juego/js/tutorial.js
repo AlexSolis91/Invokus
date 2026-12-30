@@ -19,7 +19,7 @@ async function practica(){const N=GUIA();if(await platica(N,'<p>«En los caminos
   if(await platica(N,'<p>«No pasa nada, para eso es la práctica. ¿Lo intentamos otra vez?»</p>',[['Otra vez',1],['Seguir adelante']]))return}}
 async function recorrido(){const chica=$('misiones').hidden;
  await senala('.fichas','El oro se gana en duelos, cofres y misiones de pelear: con 200 compras un sobre de 5 cartas. La plata sale de las misiones de explorar y sirve para comprar cartas sueltas.');
- await senala(chica?'#bMisiones':'#misiones','Habla con los personajes del mapa para recibir misiones. Aquí ves las que llevas; puedes tener 3 a la vez.');
+ await senala(chica?'#bMisiones':'#misiones','Habla con los personajes del mapa para recibir misiones. Aquí ves las que llevas; puedes tener 3 a la vez. Toca una y la brújula te dirá hacia dónde ir.');
  await senala('#bMazos','Aquí armas tu mazo con las cartas que consigas: de 20 a 30 cartas.');
  await senala('#bMapa','Con este botón ves el mapa completo. Las casillas verdes con espiral son pasadizos a otras tierras.');
  await platica(GUIA(),'<p>«Eso es todo. Con el oro, busca al Mercader en las casillas naranjas. Cuidado con las coronas rojas: ahí esperan los jefes. Y si necesitas trabajo, aquí me encuentras, junto a la plaza.»</p>',[['¡A la aventura!',1]])}

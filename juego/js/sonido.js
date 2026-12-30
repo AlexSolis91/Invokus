@@ -20,7 +20,7 @@ function tono(S,d,t,f,dur,vol,{tipo='sine',at=.005,filtro=0,vib=0}={}){const {c}
 function soplo(S,d,t,f,dur,vol,{tipo='bandpass',q=1,at=.005}={}){const {c}=S,s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain(),[a,z]=Array.isArray(f)?f:[f,f];s.buffer=S.ruido;s.loop=true;b.type=tipo;b.Q.value=q;b.frequency.setValueAtTime(a,t);if(z!==a)b.frequency.exponentialRampToValueAtTime(z,t+dur);
  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(b);b.connect(g);g.connect(d);s.start(t,semilla());s.stop(t+dur+.05)}
 /* Refuerzo de cada efecto para que todos se oigan a un nivel parecido según su importancia */
-const NIVEL={clic:3,toque:3,carta:4,mana:3.5,golpe:2.2,romper:2.4,hielo:3.5,fuego:2.4,veneno:1.5,trueno:5,critico:1.8,herida:2.2,aura:1.8,mejora:1.5,escudo:1.8,equipar:1.6,efecto:1.4,hechizo:1.3,maldicion:1.7,turno:1.5,turnoRival:1.5,moneda:1.8};
+const NIVEL={sobreSube:3.2,sobreCarta:1.6,sobreRara:2,sobreMisterio:1.4,sobreFin:2,clic:3,toque:3,carta:4,mana:3.5,golpe:2.2,romper:2.4,hielo:3.5,fuego:2.4,veneno:1.5,trueno:5,critico:1.8,herida:2.2,aura:1.8,mejora:1.5,escudo:1.8,equipar:1.6,efecto:1.4,hechizo:1.3,maldicion:1.7,turno:1.5,turnoRival:1.5,moneda:1.8};
 /* Archivos de sonido (sonidos-archivos.js): si existe uno con ese nombre, sustituye al generado */
 const archivos={};
 async function cargar(c){if(typeof SONIDOS==='undefined')return;await Promise.all(Object.entries(SONIDOS).map(async([k,v])=>{try{const b=await c.decodeAudioData(Uint8Array.from(atob(v.datos),x=>x.charCodeAt(0)).buffer);let ini=0;if(/^(dado|agregar|quitar|boton)/.test(k)){const d=b.getChannelData(0);while(ini<d.length&&Math.abs(d[ini])<.01)ini++;ini=Math.max(0,ini/b.sampleRate-.002)}archivos[k]={b,ini,nivel:v.nivel,pausa:v.pausa}}catch(e){console.warn('No se pudo cargar el sonido',k)}}))}
@@ -32,6 +32,18 @@ function toca(S,k,t,dato){const a=archivos[k];if(a){const f=S.c.createBufferSour
 const conteo=(n=100,v=1)=>({k:Math.max(7,Math.min(18,Math.round(6+n/16))),paso:.056/(v>1?1.6:1)});
 const BAJADA=[[1396.9,1174.7],[1318.5,1046.5],[1174.7,880],[1046.5,784]];
 const EFECTOS={
+ /* ---- Apertura de sobres ---- */
+ sobreSube:(S,t)=>{soplo(S,S.e,t,[380,1500],.42,.3,{q:1.1,at:.22});for(let i=0;i<5;i++)soplo(S,S.e,t+.1+i*.06,[5200,7400],.035,.12,{q:3})}, // el sobre llega y cruje
+ sobreRasga:(S,t)=>{for(let i=0;i<7;i++)soplo(S,S.e,t+i*.055+semilla()*.015,[4200+semilla()*2600,6500],.04,.26,{q:2.4}); // plástico que se aprieta
+  const r=t+.42;for(let i=0;i<20;i++)soplo(S,S.e,r+i*.016,[1900+i*170,2600+i*210],.032,.32+semilla()*.36,{q:1}); // rasgadura
+  soplo(S,S.e,r,[2400,7200],.36,.5,{q:.8,at:.03});soplo(S,S.e,r+.3,[1500,260],.55,.5,{tipo:'lowpass',at:.02});tono(S,S.e,r+.3,[150,46],.42,.6);[1175,1568,2349].forEach((f,i)=>tono(S,S.e,r+.34+i*.05,f,.8,.07,{tipo:'triangle'}))},
+ sobreCarta:(S,t)=>{soplo(S,S.e,t,[3400,1300],.15,.36,{q:.9,at:.03});soplo(S,S.e,t+.2,[2200,5600],.1,.3,{q:1.2,at:.05});tono(S,S.e,t+.3,[260,130],.07,.3,{tipo:'triangle'});soplo(S,S.e,t+.3,[4200,2000],.045,.36,{q:1})}, // desliza y voltea
+ sobreRara:(S,t)=>{[784,1175,1568,2349].forEach((f,i)=>tono(S,S.e,t+i*.06,f,.75,.13,{tipo:'triangle'}));soplo(S,S.e,t,[3200,7800],.5,.12,{q:2,at:.2})},
+ sobreMisterio:(S,t)=>{for(const f of [146.8,220,293.7])tono(S,S.e,t,f,1.7,.13,{tipo:'triangle',at:.35,vib:.004});[1760,2093,2637].forEach((f,i)=>tono(S,S.e,t+.15+i*.13,f,.7,.05));soplo(S,S.e,t,[900,3200],.8,.14,{q:3,at:.4})},
+ sobreCarga:(S,t)=>{tono(S,S.e,t,[55,220],2.3,.34,{tipo:'sawtooth',filtro:900,at:1.9});tono(S,S.e,t,[110,443],2.3,.14,{tipo:'sawtooth',filtro:1600,at:1.9});soplo(S,S.e,t,[240,5200],2.3,.42,{q:1.1,at:2});for(let i=0;i<17;i++)tono(S,S.e,t+2.2*(1-(1-i/17)**1.7),[95+i*7,55],.1,.26+i*.014)}, // tambor que acelera
+ sobreDorada:(S,t)=>{tono(S,S.e,t,[130,32],1,1);soplo(S,S.e,t,[4200,140],.8,.7,{tipo:'lowpass'});[293.7,370,440,587.3].forEach(f=>tono(S,S.e,t+.03,f,1.9,.13,{tipo:'sawtooth',filtro:2400,at:.02}));[1174.7,1480,1760,2349].forEach((f,i)=>tono(S,S.e,t+.12+i*.08,f,1.1,.09,{tipo:'triangle'}))},
+ sobreSecreta:(S,t)=>{tono(S,S.e,t,[150,26],1.5,1);soplo(S,S.e,t,[6000,110],1.2,.8,{tipo:'lowpass'});[146.8,293.7,370,440,587.3,740].forEach(f=>{tono(S,S.e,t+.03,f,3,.11,{tipo:'sawtooth',filtro:2800,at:.03});tono(S,S.e,t+.65,f*1.1225,2.6,.08,{tipo:'sawtooth',filtro:3000,at:.12})});[1174.7,1480,1760,2349,2960,3520,4699].forEach((f,i)=>tono(S,S.e,t+.15+i*.085,f,1.6,.08,{tipo:'triangle'}));soplo(S,S.e,t+.5,[2600,9000],1.6,.13,{q:2,at:.7})},
+ sobreFin:(S,t)=>{for(let i=0;i<5;i++)soplo(S,S.e,t+i*.06,[3000,1500],.08,.3,{q:1,at:.02});[587.3,740,880].forEach((f,i)=>tono(S,S.e,t+.3+i*.06,f,.9,.1,{tipo:'triangle'}))},
  hp:(S,t,{n,v}={})=>{const {k,paso}=conteo(n,v);for(let i=0;i<k;i++){const [a,b]=BAJADA[Math.floor(i/k*4)],f=i%2?b:a,x=t+i*paso;tono(S,S.e,x,f,.05,.2,{tipo:'square',filtro:3600,at:.002});tono(S,S.e,x,f*2,.075,.1,{tipo:'triangle',at:.002})}
   const x=t+k*paso;[[587.3,.2,.8],[880,.13,.7],[1174.7,.08,.55]].forEach(([f,g,d])=>tono(S,S.e,x,f,d,g,{tipo:'triangle',at:.004}));tono(S,S.e,x,[146.8,73.4],.45,.32)},
  clic:(S,t)=>{tono(S,S.e,t,[900,620],.06,.16,{tipo:'triangle'})},
