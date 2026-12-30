@@ -1,10 +1,13 @@
 /* Pantalla del duelo: dibuja el estado del motor, anima lo que pasa y pide las decisiones */
-const campo=$('campo'),mesa=$('mesa'),{def:defi,esMon,esRel,buscar}=Motor;
+const campo=$('campo'),mesa=$('mesa'),{def:defi,esMon,esRel}=Motor;
+/* En un duelo online algunas cartas solo se conocen por un suceso: las que se revelan de la mano o del mazo */
+const buscar=(E,id)=>Motor.buscar(E,id)||EN?.cartas.get(id)||null;
 let ajustes={musica:.5,efectos:.7,batalla:'completa'};try{Object.assign(ajustes,JSON.parse(localStorage.getItem('konvokus.ajustes')||'{}'))}catch{}
 Sonido.volumen(ajustes);const suena=(...a)=>Sonido.suena(...a);
 /* Sonido de todos los botones del menú y la interfaz. Las cartas no lo usan. El primer toque espera a que el audio despierte */
 Sonido.enciende();document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.disabled||b.matches('.pieza,.opcion-c,.naipe'))return;const k=b.closest('#ventana,#peticion')?'boton':'clic';if(Sonido.listo())suena(k);else setTimeout(suena,220,k)},{capture:true});
-let vel=1,auto=false,sinAvisos=false,E=null,partida=0,piezas=new Map(),espero=null,sel=null,diario=[],eleccion={mazo:'dragones',rival:'azar',rareza:'mezcla'}; // rareza: siempre mezclada para los jugadores; solo las pruebas la cambian
+/* EN: duelo online (ver remoto.js y tablero-online.js) */
+let EN=null,prisa=1,vel=1,auto=false,sinAvisos=false,E=null,partida=0,piezas=new Map(),espero=null,sel=null,diario=[],eleccion={mazo:'dragones',rival:'azar',rareza:'mezcla'}; // rareza: siempre mezclada para los jugadores; solo las pruebas la cambian
 const espera=ms=>new Promise(r=>Reloj.tras(r,ms/vel));
 /* Con la pestaña oculta el navegador detiene las animaciones: el reloj evita que el duelo se quede esperando */
 const anima=(el,k,ms,easing='ease-out')=>Promise.race([el.animate(k,{duration:ms/vel,easing}).finished.catch(()=>{}),espera(ms+60*vel)]);
@@ -522,7 +525,7 @@ function ventana(titulo,cuerpo,botones,d0){const v=$('ventana'),d=document.creat
 const cerrar=()=>{$('ventana').hidden=true};
 /* Con tamaño usa la carta reducida (cementerio); sin él, la carta grande sin botón */
 function naipe(c,e,pie){const b=document.createElement('button');b.className='opcion-c'+(e?'':' grande');b.append(e?ficha(c,e):carta(c,.38,true));b.onmouseenter=()=>ver(c);b.onfocus=()=>ver(c);if(e)b.insertAdjacentHTML('beforeend',`<strong>${c.n==='Yagumaki el Castigo'?'Yagumaki':c.n}</strong>`);if(pie)b.insertAdjacentHTML('beforeend',`<small>${pie}</small>`);return b}
-const donde=c=>c.f?(c.f.de?'Campo rival':'Tu campo'):E.j[0].mano.includes(c)?'':E.j[0].mazo.includes(c)?'Tu mazo':E.j[0].tumba.includes(c)?'Tu cementerio':'Cementerio rival';
+const donde=c=>c.f?(c.f.de?'Campo rival':'Tu campo'):E.j[0].mano.includes(c)?'':E.j[0].mazo.includes(c)?'Tu mazo':E.j[0].tumba.includes(c)?'Tu cementerio':c.zona&&!E.j[1].tumba.includes(c)?c.zona:'Cementerio rival';
 function ventanaCartas(q,cs){const l=document.createElement('div');l.className='lista';const el=new Set();let ok;
  const pinta=()=>{if(q.suma){const n=cs.reduce((s,c)=>s+(el.has(c.id)?Motor.def(c).costo:0),0);ok.disabled=el.size<2||n<q.suma;ok.textContent=`Confirmar (costo ${n} de ${q.suma})`;return}ok.disabled=el.size<Math.max(1,q.min);ok.textContent=q.max>1?`Confirmar (${el.size}/${q.max})`:'Confirmar'};
  for(const c of cs){const b=naipe(c,0,donde(c));b.onclick=()=>{if(el.has(c.id))el.delete(c.id);else{if(q.max===1){el.clear();l.querySelectorAll('.si').forEach(x=>x.classList.remove('si'))}if(el.size<q.max)el.add(c.id)}b.classList.toggle('si',el.has(c.id));pinta()};l.append(b)}
@@ -555,10 +558,10 @@ const guardar=()=>{try{localStorage.setItem('konvokus.ajustes',JSON.stringify(aj
 $('bAjustes').onclick=()=>{if(!$('ventana').hidden)return;const d=document.createElement('div');d.className='ajustes-v';
  for(const [k,t] of [['musica','Música'],['efectos','Efectos de sonido']]){const l=document.createElement('label');l.innerHTML=`<span>${t}</span><input type="range" min="0" max="1" step=".05" value="${ajustes[k]}"><b>${Math.round(ajustes[k]*100)} %</b>`;l.children[1].oninput=e=>{ajustes[k]=+e.target.value;l.children[2].textContent=Math.round(ajustes[k]*100)+' %';guardar()};l.children[1].onchange=()=>k==='efectos'&&suena('golpe');d.append(l)}
  const f=document.createElement('div');f.className='fila';f.innerHTML='<span>Animación de batalla</span><div class="seg">'+[['completa','Completa'],['rapida','Rápida'],['nada','Sin animación']].map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')+'</div>';const p=()=>f.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ajustes.batalla));f.querySelectorAll('button').forEach(b=>b.onclick=()=>{ajustes.batalla=b.dataset.v;guardar();p()});p();d.append(f);ventana('Ajustes',d,[['Listo',cerrar,true]])};
-$('bSalir').onclick=()=>{if(espero&&espero.q!=='accion'||!$('ventana').hidden)return;const d=document.createElement('p');d.textContent=RETO?(RETO.guia||RETO.suelto?'Es solo una práctica: no pierdes nada.':RETO.sigue?'Este duelo no dará premio. Volverás al mapa.':'Cuenta como derrota: volverás a tu último refugio.'):'Perderás el avance de este duelo.';ventana(RETO?'¿Rendirte?':'¿Salir al menú?',d,[['Seguir jugando',cerrar],RETO?['Rendirme',()=>alMapa(1),true]:['Salir',portada,true]])};
+$('bSalir').onclick=()=>{if(espero&&espero.q!=='accion'||!$('ventana').hidden)return;const d=document.createElement('p');d.textContent=RETO?(RETO.online?'Tu rival ganará este duelo. No pierdes nada más.':RETO.guia||RETO.suelto?'Es solo una práctica: no pierdes nada.':RETO.sigue?'Este duelo no dará premio. Volverás al mapa.':'Cuenta como derrota: volverás a tu último refugio.'):'Perderás el avance de este duelo.';ventana(RETO?'¿Rendirte?':'¿Salir al menú?',d,[['Seguir jugando',cerrar],RETO?['Rendirme',()=>{if(!EN)return alMapa(1);cerrar();parent.postMessage({konvokus:'rinde'},'*')},true]:['Salir',portada,true]])};
 /* Duelo pedido por el tablero: la página se abre dentro de él con #reto={mazo,yo,rival,cartas} y al terminar avisa quién ganó */
 const RETO=(()=>{if(parent===window||!location.hash.startsWith('#reto='))return null;try{return JSON.parse(decodeURIComponent(location.hash.slice(6)))}catch{return null}})();
-const VOLVER=RETO?.suelto?'Continuar':'Volver al mapa',alMapa=g=>{Sonido.escena('menu');partida++;parent.postMessage({konvokus:'duelo',gana:g},'*')};
+const VOLVER=RETO?.suelto||RETO?.online?'Continuar':'Volver al mapa',alMapa=g=>{Sonido.escena('menu');partida++;parent.postMessage({konvokus:'duelo',gana:g},'*')};
 /* Revancha automática (duelistas fijos del mapa): avisa el resultado y empieza otro duelo sin cerrar; con Auto sigue aunque la ventana esté minimizada */
 let serie=0;
 function revancha(g){const yo=partida,d=$('ventana').querySelector('.pie-v'),p=document.createElement('p');p.className='sigue';d.before(p);parent.postMessage({konvokus:'duelo',gana:g,sigue:true},'*');
@@ -568,8 +571,8 @@ let expRonda=0;
 function filaExp(g){const X=RETO?.exp,turnos=`<div><dt>Turnos</dt><dd>${E.num}</dd></div>`;if(!X)return `<dl class="sola">${turnos}</dl>`;const antes=X.t+expRonda,n=g===0?X.g:0;expRonda+=n;const t=antes+n,niv=x=>{let k=1;while(x>=X.s[k])k++;return k},k=niv(t),a=X.s[k-1],b=X.s[k],sube=k>niv(antes),de=sube?0:(antes-a)/(b-a)*100;
  return `<dl><div><dt>Experiencia</dt><dd class="exp-g">+${n}</dd></div>${turnos}<div><dt>${sube?`¡Subiste al nivel ${k}!`:'Nivel '+k}</dt><dd class="exp-n"><i style="--de:${de}%;--a:${(t-a)/(b-a)*100}%"></i><small>${t-a} / ${b-a}</small></dd></div></dl>`}
 /* Pantalla final: ocupa todo el campo y queda centrada. g: 0 victoria, 1 derrota, -1 empate */
-function final(g){Sonido.guerra(false);Sonido.escena('final');suena(g===0?'victoria':'derrota');const [yo,el]=E.j,f=perfiles[0],v=$('ventana'),d=document.createElement('div');
- const porque=g<0?'Ambos cayeron al mismo tiempo':g===0?(el.hp>0?'El rival se quedó sin cartas':'Derrotaste al rival'):(yo.hp>0?'Te quedaste sin cartas':'El rival te derrotó');
+function final(g,motivo){Sonido.guerra(false);Sonido.escena('final');suena(g===0?'victoria':'derrota');const [yo,el]=E.j,f=perfiles[0],v=$('ventana'),d=document.createElement('div');
+ const porque=motivo?{rinde:g===0?'Tu rival se rindió':'Te rendiste',ausente:g===0?'Tu rival abandonó el duelo':'Se acabó tu tiempo',error:'El duelo se canceló: no cuenta para nadie'}[motivo]:g<0?'Ambos cayeron al mismo tiempo':g===0?(el.hp>0?'El rival se quedó sin cartas':'Derrotaste al rival'):(yo.hp>0?'Te quedaste sin cartas':'El rival te derrotó');
  const runas=Array.from({length:24},(_,k)=>`<path transform="rotate(${k*15} 200 200) translate(200 22) scale(1.05)" d="${RUNAS[(k*5)%RUNAS.length]}"/>`).join('');
  const brasas=Array.from({length:g===0?34:16},()=>`<i style="left:${Math.random()*100}%;--t:${(3+Math.random()*4).toFixed(1)}s;--r:-${(Math.random()*7).toFixed(1)}s;--l:${(3+Math.random()*6).toFixed(0)}px;--x:${(Math.random()*120-60).toFixed(0)}px"></i>`).join('');
  d.className='resultado';d.innerHTML=`<div class="rayos"></div><div class="brasas">${brasas}</div>
@@ -586,10 +589,34 @@ function portada(){Sonido.escena('menu');partida++;E=null;espero=resolver=sel=nu
  P.innerHTML=`<button class="boton volver">Volver a la portada</button><div class="telon"></div><div class="chispas">${chispas}</div><div class="inicio"><h1>${LOGO}</h1><section><h2>Elige tu mazo</h2><div class="mazos">${mz.map(m=>`<button class="mazo-o" data-k="mazo" data-v="${m.id}"><div class="trio">${[2,0,1].map((i,k)=>`<img alt="" src="${foto(m.cartas[i][0])}" style="--d:${[-1,1,0][k]}">`).join('')}</div><strong>${m.nombre}</strong><span>${m.lema}</span></button>`).join('')}</div><p class="lema" aria-live="polite"></p></section>
  <section class="ajustes"><h2 id="tRival">Mazo del rival</h2><div class="seg" role="group" aria-labelledby="tRival">${[{id:'azar',nombre:'Al azar'},...mz].map(m=>`<button data-k="rival" data-v="${m.id}">${m.nombre}</button>`).join('')}</div></section><button class="jugar" id="bJugar">Comenzar duelo</button></div>`;
  const pinta=()=>{P.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',eleccion[b.dataset.k]===b.dataset.v));P.querySelector('.lema').textContent=mz.find(m=>m.id===eleccion.mazo)?.lema||''};P.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{eleccion[b.dataset.k]=b.dataset.v;pinta()});pinta();$('bJugar').onclick=()=>comenzar();P.querySelector('.volver').onclick=()=>parent!==window?parent.postMessage({konvokus:'portada'},'*'):location.href='index.html'}
-function comenzar(sem){Sonido.escena('duelo');const yo=++partida;sem=typeof sem==='number'?sem:Math.floor(Math.random()*2**31);const mz=Mazos.MAZOS,a=RETO?.mio||mz.find(m=>m.id===(RETO?RETO.mazo:eleccion.mazo))||mz[0],b=RETO?RETO.cartas:mz.find(m=>m.id===eleccion.rival)||mz[Math.floor(Math.random()*mz.length)];
+function comenzar(sem){if(RETO?.online)return comenzarOnline();Sonido.escena('duelo');const yo=++partida;sem=typeof sem==='number'?sem:Math.floor(Math.random()*2**31);const mz=Mazos.MAZOS,a=RETO?.mio||mz.find(m=>m.id===(RETO?RETO.mazo:eleccion.mazo))||mz[0],b=RETO?RETO.cartas:mz.find(m=>m.id===eleccion.rival)||mz[Math.floor(Math.random()*mz.length)];
  E=Motor.crear([Mazos.lista(a,eleccion.rareza),Mazos.lista(b,eleccion.rareza)],sem,RETO?.guia?0:undefined,[RETO?RETO.heroe:eleccion.heroe]);
  if(RETO?.guia){for(let i=1;i<300&&E.j[0].mazo.slice(-4).filter(c=>defi(c).tipo==='monstruo'&&defi(c).costo<=4).length<2;i++)E=Motor.crear([Mazos.lista(a,eleccion.rareza),Mazos.lista(b,eleccion.rareza)],sem+i,0,[RETO.heroe]);E.j[1].hp=RETO.guia.hp;$('guiaD')?.remove();visto.clear()}apagaCielo();huestes.clear();piezas.clear();mesa.replaceChildren();diario=[];sinAvisos=false;escena?.d.remove();escena=null;campo.querySelectorAll('.escena,.vuela,.muestra').forEach(x=>x.remove());reparto=null;campo.classList.remove('repartiendo');vista={c:null,firma:''};pintaAuto();firmaP=firmaM='';firmaJ=['',''];const cara=m=>{const c=CARTAS.find(c=>c.nombre===m.cartas[0][0]);return {foto:c.img,foco:foco(c).slice(16)}};const propia=x=>/^(\.\.\/imagenes\/(heroes|tablero|npc)\/[a-z-]+\.jpg|https:\/\/lh\d\.googleusercontent\.com\/[\w\/=.-]+)$/.test(x||'')?{foto:x,foco:'50% 50%'}:{};perfiles=[{nick:RETO?.yo||'Jugador',...cara(a),...propia(RETO?.cara)},{nick:RETO?.rival||'Rival',...cara(b),...propia(RETO?.caraRival)}];armarPaneles();espero=resolver=sel=null;$('portada').hidden=$('ventana').hidden=$('peticion').hidden=true;document.body.classList.add('duelo');todo();
  return correrDuelo(yo)}
+/* ---------- Duelo online ---------- */
+/* El tablero manda {online:'paso',e} con lo que decidió el servidor, {online:'reloj'} y {online:'red'}. Aquí se anima en orden y se devuelve cada decisión */
+function comenzarOnline(){const yo=++partida;EN={...Remoto.nuevo(RETO.heroes,PERSONAJES),cola:[],avisa:null,n:-1};E=EN.E;Sonido.escena('duelo');piezas.clear();mesa.replaceChildren();diario=[];reparto=null;vista={c:null,firma:''};firmaP=firmaM='';firmaJ=['',''];
+ perfiles=[[RETO.yo,RETO.cara],[RETO.rival,RETO.caraRival]].map(([nick,foto])=>({nick,foto,foco:'50% 50%'}));armarPaneles();espero=resolver=sel=null;$('portada').hidden=$('ventana').hidden=$('peticion').hidden=true;document.body.classList.add('duelo');const r=document.createElement('p');r.id='relojO';r.hidden=true;campo.append(r);
+ addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data||{};if(m.online==='paso'){EN.cola.push(m.e);EN.avisa?.()}if(m.online==='reloj'&&m.n===EN.n){marcaReloj(m.seg);EN.ausente=m.ausente==null?null:Date.now()+m.ausente*1e3}if(m.online==='red')EN.red=m.ok;pintaReloj()});
+ setInterval(pintaReloj,250);parent.postMessage({konvokus:'listo'},'*');return correrOnline(yo)}
+const marcaReloj=seg=>{EN.vence=seg==null?null:Date.now()+seg*1e3};
+/* El tiempo de quien decide; en el propio, lo que tardan las animaciones se ve como tiempo completo */
+function pintaReloj(){const r=$('relojO');if(!r||!EN)return;const s=EN.vence==null?null:Math.max(0,Math.ceil((EN.vence-Date.now())/1e3)),a=EN.ausente&&Math.max(0,Math.ceil((EN.ausente-Date.now())/1e3)),t=EN.fin?'':EN.red===false?'Sin conexión. Reconectando…':a!=null?`Tu rival se desconectó: ${a} s para volver`:s==null||EN.cola.length||EN.anima?'':EN.de?`Decide tu rival: ${Math.min(60,s)} s`:`Tu tiempo: ${Math.min(60,s)} s`;
+ r.hidden=!t;if(r.textContent!==t)r.textContent=t;r.classList.toggle('poco',!EN.de&&s!=null&&s<=10||EN.red===false)}
+async function correrOnline(yo){origen.clear();
+ for(;;){while(!EN.cola.length)await new Promise(r=>EN.avisa=r);if(yo!==partida)return;const e=EN.cola.shift();EN.anima=true;pintaReloj();
+  /* Si se atrasó, alcanza al duelo más rápido */
+  if(resolver){resolver=null;espero=sel=null;$('peticion').hidden=$('ventana').hidden=true}
+  if(e.foto||e.ini){Remoto.aplica(EN,e.foto||e.ini);if(e.foto){piezas.clear();mesa.replaceChildren();todo()}}
+  EN.n=e.n;EN.de=e.de;marcaReloj(e.seg);EN.ausente=null;let acabo=false;
+  /* Volvió de estar sin internet: lo viejo se pone al día sin animarse */
+  if(EN.cola.length>5){if(escena)await cerrarEscena();for(const p of e.pasos)Remoto.aplica(EN,p);if(EN.cola.length===6){origen.clear();todo()}continue}
+  for(const p of e.pasos){vel=prisa*(EN.cola.length>2?4:EN.cola.length?2:1);rastrear();Remoto.aplica(EN,p);if(!p.v)continue;if(p.v.de)origen.set(p.v.c,p.v.de);if(p.v.ev==='fin'){acabo=true;EN.fin=true}await pasa(p.v);if(yo!==partida)return}
+  vel=prisa;EN.anima=false;if(e.fin){EN.fin=true;pintaReloj();if(!acabo){if(escena)await cerrarEscena();todo();final(e.fin.gana,e.fin.motivo)}return}
+  for(const c of e.pregunta?.cartas||[])Remoto.pon(EN,c);pintaReloj();
+  if(!e.pregunta){if(escena)await cerrarEscena();todo();continue}
+  if(EN.cola.length)continue;if(escena)await cerrarEscena();if(EN.cola.length)continue;
+  preguntar(e.pregunta).then(x=>{if(yo!==partida)return;EN.vence=null;pintaReloj();parent.postMessage({konvokus:'responde',n:e.n,x},'*');todo()})}}
 async function correrDuelo(yo){const gen=Motor.partida(E);origen.clear();rastrear();let r=gen.next();
  while(!r.done){if(yo!==partida)return;const v=r.value;let x;if(v.q&&escena&&v.j===0&&!auto)await cerrarEscena();
   if(!v.q)await pasa(v);
@@ -600,5 +627,5 @@ async function correrDuelo(yo){const gen=Motor.partida(E);origen.clear();rastrea
 function escalar(){const e=Math.min(innerWidth/1344,innerHeight/756),x=(innerWidth/e-1344)/2,y=(innerHeight/e-756)/2,c=getComputedStyle($('muesca')),m=k=>(parseFloat(c[k])||0)/e;
  Object.assign(BORDE,{x,y,l:x-m('paddingLeft'),r:x-m('paddingRight'),t:y,b:y-m('paddingBottom')*.5,z:Math.max(1,Math.min(1.3,1+x/480))});for(const k in BORDE)campo.style.setProperty('--b'+k,BORDE[k]+(k==='z'?'':'px'));campo.style.setProperty('--bv',Math.min(BORDE.z,1.15));campo.style.transform=`scale(${e}) translate(-50%,-50%)`}
 $('bVel').hidden=RETO?!RETO.veloz:location.protocol!=='file:';
-addEventListener('resize',escalar);escalar();if(RETO){$('bSalir').textContent='Rendirse';if(RETO.auto){auto=true;vel=60;const f=final;final=g=>{f(g);if(RETO.sigue&&++serie<3)return;Reloj.tras(()=>[...$('ventana').querySelectorAll('button')].find(b=>b.textContent==='Volver al mapa'||b.textContent===VOLVER).click(),200)}}comenzar();if(RETO.auto==='rendirse'){auto=false;const r=setInterval(()=>{if(espero?.q==='accion'&&$('ventana').hidden)$('bSalir').click();const b=[...$('ventana').querySelectorAll('button')].find(b=>b.textContent==='Rendirme');if(b){clearInterval(r);b.click()}},150)}}else portada();requestAnimationFrame(cuadro);
+addEventListener('resize',escalar);escalar();if(RETO?.online)$('bAuto').hidden=$('bVel').hidden=true;if(RETO){$('bSalir').textContent='Rendirse';if(RETO.auto){auto=true;vel=60;const f=final;final=g=>{f(g);if(RETO.sigue&&++serie<3)return;Reloj.tras(()=>[...$('ventana').querySelectorAll('button')].find(b=>b.textContent==='Volver al mapa'||b.textContent===VOLVER).click(),200)}}comenzar();if(RETO.auto==='rendirse'){auto=false;const r=setInterval(()=>{if(espero?.q==='accion'&&$('ventana').hidden)$('bSalir').click();const b=[...$('ventana').querySelectorAll('button')].find(b=>b.textContent==='Rendirme');if(b){clearInterval(r);b.click()}},150)}}else portada();requestAnimationFrame(cuadro);
 document.fonts.ready.then(()=>document.querySelectorAll('.carta:not(.dorso)').forEach(ajustar));

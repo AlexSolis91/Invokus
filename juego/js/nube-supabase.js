@@ -17,4 +17,11 @@ export async function conecta({url,clave}){
    envia:t=>pide('chat_enviar',{p_texto:t}),presente:l=>pide('chat_presente',{p_lista:l}),reporta:i=>pide('chat_reportar',{p_id:i}),modera:(i,m)=>pide('chat_moderar',{p_id:i,p_minutos:m}),
    adios:()=>pide('chat_se_va').catch(()=>{}),
    escucha(f,estado){canal=s.channel('chat-global').on('postgres_changes',{event:'*',schema:'public',table:'chat_mensajes'},x=>{if(x.new?.id)f(x.new)}).subscribe(e=>estado(e==='SUBSCRIBED'))},
+   para(){if(canal)s.removeChannel(canal);canal=null}}})(),
+  /* Duelos online. Tablas y reglas: herramientas/supabase-duelos.sql; el duelo lo lleva la función «duelo» (servidor/) */
+  online:(()=>{let canal;const pide=async(f,x)=>ya(await s.rpc(f,x));return {
+   salas:()=>pide('salas_lee'),crea:c=>pide('sala_crea',{p_clave:c}),cierra:()=>pide('sala_cierra'),late:()=>pide('sala_late'),entra:(i,c)=>pide('sala_entra',{p_id:i,p_clave:c}),
+   desafia:u=>pide('desafia',{p_uid:u}),responde:(i,r)=>pide('desafio_responde',{p_id:i,p_resp:r}),cancela:i=>pide('desafio_cancela',{p_id:i}),no:b=>pide('desafios_no',{p_no:b}),
+   latido:d=>pide('duelo_late',{p_duelo:d}),pasos:async(d,n)=>ya(await s.from('duelo_pasos').select('datos').eq('duelo',d).gt('n',n).order('n')).map(x=>x.datos),pide:async x=>ya(await s.functions.invoke('duelo',{body:x})),
+   escucha(desafio,paso,estado){canal=s.channel('duelos').on('postgres_changes',{event:'*',schema:'public',table:'desafios'},x=>{if(x.new?.id)desafio(x.new)}).on('postgres_changes',{event:'INSERT',schema:'public',table:'duelo_pasos'},x=>paso(x.new)).subscribe(e=>estado(e==='SUBSCRIBED'))},
    para(){if(canal)s.removeChannel(canal);canal=null}}})()}}
