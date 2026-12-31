@@ -2,4 +2,5 @@
    Con null el juego funciona como antes, solo en este navegador. */
 const NUBE_CONFIG={url:'https://wgwgdsbvupjflerdvnba.supabase.co',clave:'sb_publishable_949lJZQ7hEYu04FdVajnJQ_I1btV_N2'};
 /* Cuentas con velocidad ×2 y ×4 en los duelos (número interno de Supabase, nunca el correo). El resto juega a velocidad normal hasta que exista el Pase Premium; ese deberá comprobarlo el servidor */
-const CUENTAS_VELOCES=['ea9c4709-04a2-402b-bb21-f85f95f21ab6'];
+/* Vacía desde el 2026-12-31 a petición del usuario, para medir cuánto oro se consigue a ×1. Para devolver ×2 y ×4 a su cuenta: ['ea9c4709-04a2-402b-bb21-f85f95f21ab6'] */
+const CUENTAS_VELOCES=[];
