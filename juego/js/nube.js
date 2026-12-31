@@ -63,9 +63,11 @@ async function abreVentana(portada){
 async function inicia(){pinta();if(!hay)return avisaLista();
  try{if(falsa){await new Promise((r,x)=>{const s=document.createElement('script');s.src='../pruebas/nube-falsa.js';s.onload=r;s.onerror=x;document.head.append(s)});N=window.NUBE_FALSA}else N=await plazo((await import('./nube-supabase.js'+VERSION)).conecta(NUBE_CONFIG))}catch(e){console.warn('Cuenta:',e.message);estado='Sin conexión con tu cuenta.';return avisaLista()}
  N.alCambiar(async u=>{yo=u;pinta();traeFoto();if(u)await intenta();avisaLista()});
- setInterval(()=>{if(M.sucio&&!document.hidden)sube()},6e4);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(M.sucio)sube()}else intenta()});addEventListener('online',()=>{if(!foto)traeFoto();intenta()})}
+ /* Minimizado solo se sube si hay un duelo abierto: es quien deja la revancha en Auto */
+ setInterval(()=>{if(M.sucio&&(!document.hidden||DUELOS.abierto()))sube()},6e4);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(M.sucio)sube()}else intenta()});addEventListener('online',()=>{if(!foto)traeFoto();intenta()})}
 return {hay,inicia,cambio,entra,abre:abreVentana,sube,calma,pinta,empieza(){jugando=true},get cerrada(){return cerrada},get yo(){return yo},get foto(){return foto},get api(){return N},
  /* Abierto desde el disco es la copia de trabajo: ahí también se puede acelerar */
- get veloz(){return yo?CUENTAS_VELOCES.includes(yo.uid):location.protocol==='file:'&&!falsa},
+ /* Velocidad más alta de los duelos: 1 gratis; aquí irán el Pase Premium (2) y el Pase Leyenda (4) cuando el servidor los compruebe */
+ get vmax(){return (yo?CUENTAS_VELOCES.includes(yo.uid):location.protocol==='file:'&&!falsa)?4:1},
  /* Antes de jugar: si este navegador tiene sesión, espera un momento a saber si hay avance de otro equipo */
  lista:()=>hay&&M.uid?Promise.race([lista,new Promise(r=>setTimeout(r,5000))]):Promise.resolve()}})();
