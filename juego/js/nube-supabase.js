@@ -11,6 +11,8 @@ export async function conecta({url,clave}){
   sale:async()=>{const {error}=await s.auth.signOut({scope:'local'});if(error)throw error},
   lee:async uid=>fila(ya(await s.from('partidas').select('*').eq('uid',uid).maybeSingle())),
   async guarda(uid,d,base){const r=ya(await s.rpc('guardar_partida',{p_datos:d.datos,p_nombre:d.nombre,p_heroe:d.heroe,p_nivel:d.nivel,p_equipo:d.equipo,p_base:base}));return 'choque' in r?{choque:fila(r.choque)}:r},
+  /* Oro, plata y cartas: servidor/boveda.js */
+  boveda:async x=>ya(await s.functions.invoke('boveda',{body:x})),
   /* Chat global. Tablas y reglas: herramientas/supabase-chat.sql */
   chat:(()=>{let canal;const pide=async(f,x)=>ya(await s.rpc(f,x));return {
    lee:async()=>ya(await s.from('chat_mensajes').select('id,uid,nombre,heroe,nivel,texto,borrado,cuando').order('id',{ascending:false}).limit(80)),
